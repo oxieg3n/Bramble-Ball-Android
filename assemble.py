@@ -1,6 +1,8 @@
 """Run with Python 3.9+ from the project, no third-party modules needed."""
 from base64 import b64encode
+from json import dumps
 from pathlib import Path
+from audio_import import CUES
 P=Path(__file__).resolve().parent
 G=P/'game'
 F=G/'fonts'
@@ -11,7 +13,14 @@ for f in sorted(F.glob('*.woff')):
     style='italic' if 'Italic' in f.name else 'normal'
     font_css+=f"@font-face{{font-family:{family};font-weight:{weight};font-style:{style};src:url(data:font/woff;base64,{b64encode(f.read_bytes()).decode()}) format('woff')}}\n"
 license_text='\n'.join(f.read_text(encoding='utf-8') for f in sorted(F.glob('*.txt')))
-source='\n'.join((G/(part+'.js')).read_text(encoding='utf-8') for part in ['sim','forge','units','paint','press','grindmaw','conquerors','arena','model','career','run','posters','market','menus','workshop','play'])
+audio={}
+for name in CUES:
+    data=(G/'sounds'/(name+'.ogg')).read_bytes()
+    if not data.startswith(b'OggS') or b'OpusHead' not in data[:80]:
+        raise ValueError('Missing or invalid offline recording '+name)
+    audio[name]=b64encode(data).decode('ascii')
+source='const recordings='+dumps(audio,separators=(',',':'))+';\n'
+source+='\n'.join((G/(part+'.js')).read_text(encoding='utf-8') for part in ['sim','forge','units','paint','press','grindmaw','conquerors','arena','model','career','run','posters','market','menus','workshop','audio','play'])
 cover=b64encode((G/'art'/'scrapjaw.webp').read_bytes()).decode()
 html='''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -23,7 +32,7 @@ html='''<!doctype html>
 *{margin:0;box-sizing:border-box;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 body,html{overflow:hidden;height:100%;background:#060919;color:#eef}
 canvas{position:absolute;left:50%;top:50%;outline:none}
-</style></head><body><img id="jacket" hidden alt="" src="data:image/webp;base64,'''+cover+'''"><canvas id="arena" aria-label="Bramble Ball. Drag to fire. Hold space to track the spike. Press E for your active power and Escape to pause." tabindex="0"></canvas>
+</style></head><body><img id="jacket" hidden alt="" src="data:image/webp;base64,'''+cover+'''"><canvas id="arena" aria-label="Bramble Ball. Drag to fire. Hold space to track the spike. Press R to reload, E for your active power and Escape to pause." tabindex="0"></canvas>
 <script>
 'use strict';
 '''+source+'''

@@ -92,7 +92,7 @@ function workshop(){
     for(let k=1;k<4;k++)el(x,371,lw*.14*k,24*k,null,'#45547e',1.8);
     let dummy={a:0,x:0,z:0,aim:sin(clock*1.3)*.23,id:0,grid:profile.grid,reload:Array(15).fill(0),shields:Array(15).fill(0)};
     collector(dummy,(px,z,h)=>[x+px*lw/8*(1+.062*z),437+z*39-h*30,46],true);
-    txt('Battle view   /   '+profile.grid.filter(gun).length+' launchers',x,514,22,mint,'center','d')
+    txt('MAGAZINE   '+ThornSim.magazineCapacity(profile.grid)+'   /   RELOAD   1.5s',x,514,22,mint,'center','d',lw-28)
   }
   let bw=(lw-46)/3;
   button(preview?'EDIT GRID':'VIEW RIG',l+15,542,bw,56,()=>{preview=!preview},preview?mint:'',23);
@@ -123,7 +123,8 @@ function workshop(){
     panel(r,501,rw,190,'#111d36','#3d5374',12);
     txt(t[0].toUpperCase(),r+17,528,29,a[2],'left','i',rw*.39);
     txt(a[0]+' POWER    '+profile.grid.filter(v=>v===id).length+' / '+a[1]+' FITTED',W-47,527,21,muted,'right','d',rw*.55);
-    wrap(t[3],r+17,563,rw-30,21,paper,'left',1.14);
+    const magazine=gun(id)?' Adds '+ThornSim.magazineCapacity([id])+' rounds.':'';
+    wrap(t[3]+magazine,r+17,563,rw-30,21,paper,'left',1.14);
     let place=['FRONT','MID','REAR'][floor(slot/5)]+'  '+(slot%5+1);
     txt(place,r+18,643,25,mint,'left','d',rw*.31);
     const locked=rank()<t[1];

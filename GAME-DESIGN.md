@@ -1,6 +1,6 @@
 # Bramble Ball • Game design and balance notes
 
-**Revision 0.5.0** • Solo, offline, landscape Android. Quick Battle offers a four-way fight. Missions offer eight individual challenges. Gauntlet gives you a nine-round campaign, a shorter Sprint and an Endless mode for the crew that took the crown.
+**Revision 0.6.0** • Solo, offline, landscape Android. Quick Battle offers a four-way fight. Missions offer eight individual challenges. Gauntlet gives you a nine-round campaign, a shorter Sprint and an Endless mode for the crew that took the crown.
 
 ## Scrapjaw Pit
 
@@ -15,6 +15,14 @@ The brushed lettering, panels, halftone tiles, clan insignia and hazard stripes 
 There are three urgent targets at once. An approaching spike threatens the collector. Enemy couriers can deny your next upgrade. A lane that is about to break through can silence a rival just long enough for a goal. Holding Track handles the basic return. Manual aim, lane focus and active timing let the player choose which threat to address.
 
 Consider a fallen mechanical hunter carrying four crystals. A normal wave orc drops one, its mechanical form adds one and the cargo adds four. A single pile of six appears where it died. Either crew can recover that pile. If a friendly scout grabs it, the player can keep shooting the ball or clear the scout’s return path. No card is earned until the load reaches home.
+
+## Reload timing
+
+The player has one magazine across all manual launchers. Each Pulse adds 16 charges, each Repeater adds 24 and each Hammer adds 8. One firing mount spends a single charge, even for a three-projectile Scatter fan. When more than one launcher fires on the last tick, the entire volley completes. Haste and Relays accelerate consumption as well as fire rate. Sentries run independently.
+
+An empty magazine triggers a 1.5-second reload. Tap Reload or press R to refill a partial magazine early. An ongoing refill ignores further requests. A jam and reload can overlap. Both must end before a manual launcher can fire. Shields, powers and army actions continue to work. Pauses, drafts and arena contraction freeze the timer. Each new round or restarted round begins full. Bots retain their existing burst timings.
+
+With the starter rig the first uninterrupted magazine lasts 408 ticks at 120 Hz. A controlled minute of continuous fire without outside interference produced 496 shots. The previous unlimited schedule produced 673.
 
 ## Arena rules
 

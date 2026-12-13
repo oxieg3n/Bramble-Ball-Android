@@ -32,9 +32,9 @@
   const FORMS = { Ward:'Bulwark Tank', Dart:'Tempest Bot', Wisp:'Nova Walker' };
   const COOLDOWNS = { burst:9, repair:16, haste:11 };
   const LAUNCHERS = {
-    pulse:   { delay:.29, speed:31, power:8.6, r:.16, damage:2 },
-    dartgun: { delay:.17, speed:35, power:5.1, r:.13, damage:1 },
-    heavy:   { delay:.61, speed:25, power:14,  r:.24, damage:4 }
+    pulse:   { delay:.29, speed:31, power:8.6, r:.16, damage:2, capacity:16 },
+    dartgun: { delay:.17, speed:35, power:5.1, r:.13, damage:1, capacity:24 },
+    heavy:   { delay:.61, speed:25, power:14,  r:.24, damage:4, capacity:8 }
   };
   const OPTIONS = [
     ['Ward',  'Ward',  'MINION', 'Ward',      'Larger guard orc. +2 HP and speed.'],
@@ -363,6 +363,14 @@
       p.shields=p.mounts.map(()=>0);
       p.reload=p.mounts.map(()=>0);
       p.relays=p.mounts.map(()=>0);
+      // Each manual launcher expands the shared magazine. Sentries have
+      // independent power. A fresh round always begins with a full load.
+      if (!p.id) {
+        p.capacity=ThornSim.magazineCapacity(p.mounts);
+        p.magazine=p.capacity;
+        p.reloadTime=1.5;
+        p.reloadLeft=0;
+      }
       p.mills=p.coils=0;
       if (!p.grid) return;
       for (let i=0;i<p.grid.length;i++) {
@@ -578,7 +586,19 @@
       const nearby=this.crystals.find(q=>dist2(m,q)<sq(.72));
       if (nearby) nearby.value+=value;
       else this.crystals.push({x:m.x,z:m.z,value,ready:this.time+.24,mask:0});
+      this.event('crystaldrop',nearby||m,m.team??-1);
       this.scanIn=0;
+    }
+
+    // Contact, a Vault Hauler sweep and a legendary vacuum each remove
+    // one physical pile at a time. Only deposit() awards crew energy.
+    collect(m,i) {
+      const q=this.crystals[i];
+      if (!q || !q.value) return;
+      m.cargo+=q.value;
+      q.value=0;
+      this.crystals.splice(i,1);
+      this.event('crystalpickup',q,m.team);
     }
 
     // Reserve per team, never globally. Rivals can race for the same loot.
@@ -944,17 +964,33 @@
       p.reload[slot] += weapon.delay;
     }
 
+    startReload(p) {
+      if (p.reloadLeft || p.magazine===p.capacity) return;
+      p.reloadLeft=p.reloadTime;
+      p.firing=false;
+      this.event('reloadstart',p,0);
+    }
+
     tickPlayer(p,dt,keys) {
       if (p.id) this.think(p,dt);
       else {
         p.aim=clamp(keys.aim || 0,-1.5,1.5);
-        p.firing=!!keys.fire;
+        if (p.reloadLeft>0) {
+          p.reloadLeft-=dt;
+          if (p.reloadLeft<=1e-9) {
+            p.reloadLeft=0;
+            p.magazine=p.capacity;
+            this.event('reloadend',p,0);
+          }
+        } else if (keys.reload) this.startReload(p);
+        p.firing=!!keys.fire && !p.reloadLeft;
         if (keys.active) this.cast(p);
       }
       p.jam=max(0,p.jam-dt);
       p.jamGuard=max(0,p.jamGuard-dt);
       p.cd=max(0,p.cd-dt);
       p.haste=max(0,p.haste-dt);
+      let spent=0;
       for (let i=0;i<p.mounts.length;i++) {
         p.shields[i]=max(0,p.shields[i]-dt);
         if (p.mounts[i]==='prism') {
@@ -966,8 +1002,17 @@
         if (!weapon) continue;
         const hive = p.boss && this.mode==='boss2';
         p.reload[i]-=dt*(p.haste>0 ? 2 : hive ? 1.65 : p.elite ? 1.1 : 1)*(1+.2*p.relays[i])*p.tempo;
-        if (!p.jam && p.firing && p.reload[i]<=0) this.shoot(p,i,weapon);
+        if (!p.jam && p.firing && p.reload[i]<=0) {
+          this.shoot(p,i,weapon);
+          spent++;
+        }
         else p.reload[i]=max(0,p.reload[i]);
+      }
+      // Charge per launcher discharge, including a full Scatter fan.
+      // Finish a synchronized volley even on the last remaining charge.
+      if (!p.id && spent) {
+        p.magazine=max(0,p.magazine-spent);
+        if (!p.magazine) this.startReload(p);
       }
       for (let i=p.respawns.length-1; i>=0; --i) {
         const u=p.respawns[i];
@@ -996,6 +1041,7 @@
       if (m.cover) dam*=.7;
       m.hp=max(0,m.hp-dam);
       if (m.hp>0) {
+        if (dam>0) this.event('orchit',m,by);
         this.event('spark',m,by);
         return;
       }
@@ -1078,9 +1124,7 @@
         for (let i=this.crystals.length-1;i>=0;--i) {
           const q=this.crystals[i];
           if (q.ready>this.time || dist2(q,m)>sq(2)) continue;
-          m.cargo+=q.value;
-          q.value=0;
-          this.crystals.splice(i,1);
+          this.collect(m,i);
         }
       }
     }
@@ -1158,10 +1202,7 @@
       if (m.kind==='Runner') this.raid(m);
       if (m.pickup && !m.pickup.value) m.pickup=null;
       if (m.pickup && m.pickup.ready<=this.time && dist2(m,m.pickup)<sq(m.r+.36)) {
-        const q=m.pickup;
-        m.cargo=q.value;
-        this.crystals.splice(this.crystals.indexOf(q),1);
-        q.value=0;
+        this.collect(m,this.crystals.indexOf(m.pickup));
         m.pickup=null;
         this.scanIn=0;
       }
@@ -1275,6 +1316,7 @@
           b.hot=.85;
           b.owner=s.team;
         } else if (!b.hot && sq(b.vx)+sq(b.vz) > sq(13.5)) b.hot=.31;
+        this.event('spikehit',s,s.team);
         this.event('spark',s,s.team);
         if (!s.team) this.stats.hits++;
         return false;
@@ -1515,7 +1557,7 @@
     }
 
     // Call once per fixed tick or pass a small elapsed interval in seconds.
-    // Inputs are relative aim in radians, and fire/active booleans.
+    // Inputs are relative aim in radians, held fire and one-tick active/reload commands.
     // Draft and terminal states are true freezes, with no accumulated debt.
     step(dt,keys={}) {
       if (this.state!=='play' || dt<=0) return;
@@ -1527,6 +1569,7 @@
       if (this.state!=='play') this.extra=0;
     }
   }
+  ThornSim.magazineCapacity=mounts=>mounts.reduce((n,key)=>n+(LAUNCHERS[key]?.capacity||0),0);
   ThornSim.branches=BRANCHES;
   globalThis.ThornSim=ThornSim;
 })();

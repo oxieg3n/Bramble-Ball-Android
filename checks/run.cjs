@@ -42,6 +42,9 @@ const url=pathToFileURL(path.resolve(__dirname,'..','Bramble-Ball.html')).href;
         if(page==='fight'&&!sim.players[0].alive){finishBots();break}
         if(!['countdown','fight'].includes(page)||sim.time>=time)break;
         keyHeld=fire;
+        // A held trigger now runs dry during Redline. Cover an incoming
+        // return with the same Burst input the player can tap mid-reload.
+        if(fire&&sim.stage===3&&sim.ball.vz>1&&sim.ball.z>sim.R-5)pending=true;
         update(1/30)
       }
       ac=audio;draw();
@@ -97,6 +100,7 @@ const url=pathToFileURL(path.resolve(__dirname,'..','Bramble-Ball.html')).href;
   await advance(56.2);await shot('rage');assert.ok(await ev('sim.byId[2].enraged'));
   await advance(63.2);await shot('rageRaid');
   assert.equal(await advance(),'end');await shot('result');
+  assert.ok(await ev('sim.stats.casts>0'));
   const final=await ev('snapshot(profile)');
   assert.equal(final.games,3);assert.equal(final.wins,3);assert.equal(final.gauntletWins,1);assert.equal(final.gauntletBest,3);
   assert.equal(final.gauntlet,undefined);

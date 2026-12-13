@@ -1,6 +1,6 @@
 # Bramble Ball • The Gauntlet
 
-**Offline Android preview 0.5.0** • December 13, 2026
+**Offline Android preview 0.6.0** • December 13, 2026
 
 Knock the orange spike into rival collectors. Only the spike can take HP from a collector. Protect the orcs bringing crystals home to earn upgrades. The last collector standing wins.
 
@@ -8,13 +8,19 @@ Knock the orange spike into rival collectors. Only the spike can take HP from a 
 
 ## Install or update
 
-If the APK came in a ZIP, extract it first. Open **Bramble-Ball-0.5.0.apk** on Android 8.0 or newer with a current system WebView. **Leave the earlier preview installed and choose Update.** If Android unexpectedly offers a fresh install or reports a conflict, keep your existing app and data intact. See android/README.md. A first-time player can choose Install.
+If the APK came in a ZIP, extract it first. Open **Bramble-Ball-0.6.0.apk** on Android 8.0 or newer with a current system WebView. **Leave the earlier preview installed and choose Update.** If Android unexpectedly offers a fresh install or reports a conflict, keep your existing app and data intact. See android/README.md. A first-time player can choose Install.
 
 Look for the green orc inside a brass spiked ball. Check your three rigs, branch choices, rank, scrap, mission clears and purchases after updating. An unfinished 0.4.0 Gauntlet continues as a **3-Round Sprint** with 40 bolts for each round already cleared. Finish that Sprint or use **Pause → End Run → Leave** during the fight to free the save slot for a new campaign.
 
 Earlier Bramble Ball and Thornshift previews use the same Android profile. From Thornshift 0.1.0, the three mounts move to the front row of Rig 1 in columns 1, 3 and 5. The other two rigs start with default layouts.
 
 The APK and browser game keep separate local saves. Browser storage can vary by file path. Clearing storage or uninstalling erases the save. If you see **Session only**, keep the game open. Progress may be lost on exit.
+
+## Reload and sound
+
+The meter above Track shows the shared magazine. The stock rig carries 40 rounds. Pulse adds 16 rounds, Repeater adds 24 and Hammer adds 8 per mount. Emptying the magazine starts a 1.5-second reload. Hold Track to resume automatically. Tap **Reload** while the spike is moving away to top up before the next return. Releasing and pressing Track again preserves the remaining rounds. Shields, Sentries, orcs and active powers still work while the launchers refill.
+
+The first tap starts the soundtrack if sound is enabled. The speaker on the home and pause screens toggles the entire mix. Three loops cover menus, battles and bosses. The warning plays 1.5 seconds before each boss attack. A friendly crystal pickup makes a small tick. The chime when that carrier gets home means the delivery has earned crew XP.
 
 ## Play a match
 
@@ -25,7 +31,7 @@ The APK and browser game keep separate local saves. Browser storage can vary by 
 5. Choose a **Path** to make your specialist bigger and give it a new ability. Take the matching **Fusion** to evolve it. Check your choices under **Pause → Field Roster**.
 6. The arena shrinks after knockouts. If you fall first, watch the bots finish or tap **Skip**. Finish the match to bank rank XP and scrap.
 
-On desktop, drag to aim, hold Space to track, press E for your active power, use 1–3 to reinforce a lane or choose a card, and press Escape to pause or go back.
+On desktop, drag to aim, hold Space to track, press R to reload, press E for your active power, use 1–3 to reinforce a lane or choose a card, and press Escape to pause or go back.
 
 ## Choose a run
 
@@ -98,7 +104,7 @@ A knockout clears the checkpoint. If bots are still playing, tap **Skip** or **P
 
 ## Source and tests
 
-Open Bramble-Ball.html locally to play in a browser. The Android asset at android/app/src/main/assets/index.html is identical. To change the game, edit game/ and run these commands from the extracted root.
+After cloning, run `python assemble.py` to generate both game pages. Open Bramble-Ball.html locally to play in a browser. The Android asset at android/app/src/main/assets/index.html is identical. To change the game, edit game/ and run these commands from the extracted root.
 
 ```powershell
 python assemble.py
@@ -107,6 +113,8 @@ node checks/expansion.js
 node checks/gauntlet.js
 node checks/campaign.js
 node checks/forge.js
+node checks/reload.js
+node checks/audio-events.js
 ```
 
 The assembler uses Python 3.9 or newer and its standard library. The simulation suites use Node’s built-ins. For the optional touch, artwork and run checks, use Playwright with Chromium. In PowerShell, set `$env:CHROME` to the path of an installed Chromium executable if needed.
@@ -116,9 +124,11 @@ node checks/browser.cjs
 node checks/ink.cjs
 node checks/run.cjs
 node checks/throne.cjs
+node checks/audio.cjs
+node checks/reload.cjs
 ```
 
-For a cross-version test with a previous HTML file, use `node checks/upgrade.cjs old.html Bramble-Ball.html`. To verify both saved checkpoint types from 0.4.0, also run `node checks/sprint-upgrade.cjs old-0.4.0.html Bramble-Ball.html`.
+To verify 0.5.0 pit, ready and relic checkpoints, run `node checks/audio-upgrade.cjs old-0.5.0.html Bramble-Ball.html`. For a cross-version test with a previous HTML file, use `node checks/upgrade.cjs old.html Bramble-Ball.html`. To verify both saved checkpoint types from 0.4.0, also run `node checks/sprint-upgrade.cjs old-0.4.0.html Bramble-Ball.html`.
 
 - GAME-DESIGN.md covers rules, shop prices, boss attacks, relics, legendary recipes, equipment, missions and balance values.
 - android/README.md explains the packaged preview and building the separate Android Studio edition. That edition uses its own app ID and signing key. Signing credentials are excluded.

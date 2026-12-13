@@ -1,7 +1,20 @@
 # Bramble Ball for Android
 
-Bramble Ball 0.5.0 is a solo offline arena game. Hold your gate, protect the orcs returning with crystals and drive the spike into opposing collectors.
+**0.6.0** brings recorded sound, three music loops and a shared magazine to Bramble Ball. Defend your collector, knock the spike into rival gates and escort crystal carriers home. Play against bots offline in Quick Battle, eight missions, Sprint, a nine-round Gauntlet or Endless.
 
-Run `python assemble.py` with Python 3.9 or newer before opening the standalone page or building Android. The assembler generates both identical HTML files from the source and bundled art and fonts.
+## Play from source
 
-See the [player guide](START-HERE.md), [game design](GAME-DESIGN.md), [Android build notes](android/README.md) and [verification record](VERIFICATION.md).
+Run `python assemble.py` from the project root using Python 3.9 or newer. Open the resulting `Bramble-Ball.html` locally. The same command creates the identical Android asset. Both generated files are excluded from Git. Run the assembler before the first Android Studio build and after game changes.
+
+Hold **Track** or Space to follow the spike. Drag to aim manually. Tap **Reload** or press **R** between volleys. A full stock magazine lasts 3.4 seconds under continuous fire. The launchers need 1.5 seconds to refill. Save **Burst** for a dangerous return while they are down.
+
+## Build and verify
+
+The [Android guide](android/README.md) covers Android Studio setup and the two app IDs. The preview signing key is private. A development build has separate save data. Audio, fonts and artwork are built into the game. No account, network permission or online service is used for play.
+
+- [Player guide and controls](START-HERE.md)
+- [Rules, campaign and balance](GAME-DESIGN.md)
+- [Audio pipeline and recording list](AUDIO.md)
+- [Checks and outstanding device tests](VERIFICATION.md)
+
+Keep WAV masters in the ignored `audio/` folder. Use [the recording importer](audio_import.py) only when changing the source recordings. Ordinary builds use the 22 compressed files in `game/sounds/`. Font licenses are under `game/fonts/` and the Gradle wrapper license is in `android/gradle/LICENSE`.

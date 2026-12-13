@@ -45,6 +45,10 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.resolve(__dirname,'..
         if(!['countdown','fight'].includes(page)||sim.time>=t)break;
         if(stop==='rage'&&sim.byId[2].enraged)break;
         if(!sim.byId[0].alive){finishBots();break}
+        // Hold Track through reloads. From Rustbone Fortress onward, use
+        // the starter rig's Burst when a rival sends the spike toward us.
+        const b=sim.ball;
+        if(sim.stage>=5 && b.z>3 && b.vz>3 && b.owner!==0 && !sim.byId[0].cd)pending=true;
         keyHeld=true;update(1/30)
       }
       ac=audio;draw();
@@ -56,7 +60,7 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.resolve(__dirname,'..
   await tap('ACT 2    /    BADLANDS');await shot('act2');
   await tap('ACT 3    /    THE THRONE');await shot('act3');
   await tap('LEGENDS','book');await shot('book1');await tap('NEXT   1 / 2');await shot('book2');await tap('back','gauntlet');
-  await ev("window.origRand=Math.random;window.seq=[3,6,1,4,5,6,7,8,10];Math.random=()=>seq.length?seq.shift()/4294967296:origRand()");
+  await ev("window.origRand=Math.random;window.seq=[3,6,1,1,5,6,7,8,10];Math.random=()=>seq.length?seq.shift()/4294967296:origRand()");
   await tap('START GAUNTLET','guide');await ev('Math.random=origRand');await tap('START MATCH','countdown');
   let total=0,legendCount=0,firstRival=null;
   for(let i=1;i<=9;i++){

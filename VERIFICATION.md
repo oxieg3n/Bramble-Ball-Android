@@ -1,4 +1,25 @@
-# Bramble Ball 0.5.0 • Verification
+# Bramble Ball 0.6.0 verification
+
+The preview uses Android version code 6, the existing app ID `com.oxieg3n.thornshift.preview` and the same certificate as 0.5.0. It has zero requested permissions. The ZIP contains one signed APK. The standalone HTML, Android source asset and HTML extracted from the signed package are identical.
+
+## Results for this release
+
+- Verified the source pack against all 22 supplied SHA-256 hashes. The offline playback test observed all 19 one-shots and all three stereo loops in native Chromium Web Audio. The analyser detected a nonzero output signal. Tests covered persistent mute, music transitions, warning recovery after a pause or a draft, and no HTTP requests.
+- All 72 groups across seven simulation suites passed. A single stock load lasted 3.4 seconds. Automatic fire resumed on reload tick 180. The tests also covered shared ammunition, Scatter, manual top-ups, Haste-independent refill timing, jamming, independent Sentries, active powers, drafts and round resets.
+- Offline Chromium exercised real touch and keyboard inputs, simultaneous Track and Reload, all eight missions, the Workshop, portrait controls, four layouts and 216 crew variants. The stock Sprint replay used Burst against incoming returns at Grindmaw. The packaged campaign replay forged three Legends, completed all nine rounds and launched Endless.
+- New firing cadence changed two old simulation replays and both run-through tests. The simulation runs use new seeds. The browser Sprint keeps its seeds and uses Burst for Grindmaw. The campaign browser replay uses a new round-four seed and defensive Burst from round five. Outcomes, earnings and health were simulated during play.
+- Disposable profiles from versions 0.1.0 to 0.5.0 preserved the tested rigs, gear, missions, rank and scrap. The 0.4.0 pit and ready states carried into Sprint. A separate 0.5.0 upgrade replay kept the full saved profile including a purchased core, the mute setting, the crew and pending pit, ready or relic state.
+- The command-line Android build verified the v2 and v3 signatures, signing identity, launcher resources, DEX, ABI-independent WebView host, ZIP alignment, asset, save origin and manifest. The compiler reported an existing deprecated API in the Java host.
+
+The [player guide](START-HERE.md) lists commands. The Android build needs a phone or emulator test for actual in-place installation, on-device audio latency and loop transitions, Android app switching, memory, performance and WebView save retention. The Android Studio and Windows Gradle build paths were not run.
+
+## Release SHA-256 digests
+
+    0b275b0ebedc12de1124ebe3715d6dfc8d1860d3caa992c841b5f1ad4b5b6971  Bramble-Ball-0.6.0.apk
+    e171e78a684686c9269e9c29ee36bfda5c905b4ab66b3b75a1fc154329baf72b  Bramble-Ball-0.6.0-APK.zip
+    5ad7a4ce449d27881bddfb18fc09920c7c65c0460170a15f666c52762685ddc1  Bramble-Ball.html
+
+# Archived verification for Bramble Ball 0.5.0
 
 The signed Android preview retains the existing com.oxieg3n.thornshift.preview application ID and save location. Version code 5. The Android Studio project uses a separate application ID. See android/README.md for the build steps.
 

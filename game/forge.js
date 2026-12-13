@@ -142,7 +142,7 @@ class PitSim extends ThornSim {
      for(let i=this.crystals.length-1;i>=0;--i){
        const q=this.crystals[i];
        if(q.ready<=this.time&&d2(q,m)<4.3**2){
-         m.cargo+=q.value;q.value=0;this.crystals.splice(i,1)
+         this.collect(m,i)
        }
      }
      m.vx*=1+dt*2;m.vz*=1+dt*2

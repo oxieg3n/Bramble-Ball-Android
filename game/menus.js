@@ -176,7 +176,7 @@ function guideView(){
   header('FIELD GUIDE',first?home:()=>go(helpFrom));
   const left=38, w=(W-106)*.51,right=left+w+31;
   const notes=[
-    ['AIM FOR THE SPIKE','Hold TRACK to follow and fire at the spike. Drag on the arena to aim manually. Only the spike can damage a collector.'],
+    ['AIM FOR THE SPIKE','Hold TRACK or drag to fire. Tap RELOAD early or wait for the 1.5s refill at empty. Only the spike damages rigs.'],
     ['ROUTE THE WAVE','Pick a lane for an extra orc. A breakthrough jams rival launchers. Tap your active power to turn a rally.'],
     ['BRING CRYSTALS HOME','Fallen orcs drop crystals. Escort your carriers. Only deliveries earn cards. Red spikes break through shields.']
   ];
@@ -340,6 +340,32 @@ function finishBots(){
   effects.length=0;
   if(sim.state==='loss')resolveMatch()
 }
+function magazineHud(p,x){
+  const busy=p.reloadLeft>0, low=p.magazine<=p.capacity*.25;
+  const ratio=busy?1-p.reloadLeft/p.reloadTime:p.magazine/p.capacity;
+  const y=405, color=busy?gold:low?'#ff826a':mint;
+  const [sx,sy,scale]=P(sim.ball.x,sim.ball.z,sim.ball.r);
+  // A spike grazing the near right rail can cross the HUD on a narrow screen.
+  c.save();
+  if(abs(sx-x)<109+scale&&abs(sy-y-38)<39+scale)c.globalAlpha=.32;
+  const hoverReload=hit(x-108,y-3,216,84,requestReload,'RELOAD');
+  slab(x-106,y,212,76,hoverReload?'#293354':'#11172e',ink,13,5,5,false);
+  slab(x-102,y+3,204,69,null,color,11,2,0,false);
+  const cx=x-79,cy=y+26;
+  c.save();c.translate(cx,cy);
+  if(busy)c.rotate(ratio*TAU);
+  arc(0,0,10,-.37,PI*1.48,color,4);
+  poly([[-4,-17],[7,-10],[-5,-5]],color);c.restore();
+  txt(busy?'LOADING':'RELOAD',x-59,cy,25,paper,'left','i',87);
+  txt(busy?(Math.ceil(p.reloadLeft*10)/10).toFixed(1)+'s':p.magazine+'/'+p.capacity,
+      x+89,cy,24,color,'right','d',58);
+  for(let i=0;i<12;i++){
+    const dx=x-89+i*15,k=clamp(ratio*12-i,0,1);
+    rect(dx,y+46,12,13,'#3a4261');
+    if(k>0)rect(dx,y+46,max(2,12*k),13,color)
+  }
+  c.restore()
+}
 function combatHud(){
   const p=sim.players[0],s=sim.stats,q=sim.players.find(v=>v.boss);
   const left=24;
@@ -408,7 +434,8 @@ function combatHud(){
   }
   let inReach=p.active!=='burst'||hypot(sim.ball.x,sim.ball.z-sim.R)<=sim.R+1;
   pad(bx,kit[p.active][0].toUpperCase(),p.cd>0?Math.ceil(p.cd)+'s':inReach?'TAP':'TOO FAR',p.cd>0||!inReach?muted:gold,'key',p.haste>0,cast);
-  pad(fx,'TRACK','HOLD',mint,'track',tracking(),'track');
+  magazineHud(p,fx);
+  pad(fx,'TRACK',p.reloadLeft>0?'RELOADING':'HOLD',p.reloadLeft>0?gold:mint,'track',tracking()&&!p.reloadLeft,'track');
   if(aimInput) {
     let {x,y}=aimInput;
     icon('track',x,y,22,paper)

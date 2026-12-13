@@ -1,0 +1,38 @@
+# Bramble Ball audio
+
+The first audio pack consists of 22 recordings supplied as 48 kHz, 16-bit PCM WAV sources. The release uses Ogg Opus copies, preserving stereo on music and results and mono on positional effects. The assembler embeds the compressed bytes directly in the HTML document. Playback requires a first tap or keypress. It makes no external requests.
+
+## Recording assignments
+
+| Use | Recording names without the extension |
+| --- | --- |
+| Menus, map, Workshop, pit and results | `music_title` |
+| Quick Battle and ordinary arena fights | `music_scrapjaw` |
+| Campaign bosses, Sprint boss, Endless bosses, Sentinel and The Hive | `music_grindmaw` |
+| End of a fight | `win`, `loss` |
+| Collector | `shot_pulse`, `active_burst` |
+| Projectile contact, rail and guard or shield saves | `spike_hit`, `spike_rail`, `shield_block` |
+| Rival hit, home hit and elimination | `goal_enemy`, `goal_home`, `rig_ko` |
+| Minion damage and defeat | `orc_hit`, `orc_down` |
+| Pile drop, allied pickup, delivery to your collector, level up | `crystal_drop`, `crystal_pickup`, `crystal_bank`, `crew_level` |
+| All eight boss powers | `boss_warning` |
+| Menu actions, equipment and reload accents | `ui_tap`, `ui_confirm` |
+
+Only the three music recordings loop. The mixer holds a single decoded music track and the short clips. During card selection, boss warnings and result sounds the music drops in volume. Pausing stops the track and saves its position in memory. The warning follows the boss timer so a draft or pause can interrupt it. A returning player resumes with a touch or keypress. The speaker toggle still uses the profile’s existing sound setting.
+
+Short synthesized accents support reloads, non-Burst powers, boss releases, rage and Furnace Heart. A 14-voice limit, cue priorities and minimum retrigger intervals keep volleys and waves from covering up scoring and warning sounds. Positional sounds pan across the arena. Playback never reads from or advances the random sequence used by the simulation.
+
+## Replacing recordings
+
+Use a folder containing exactly one WAV for each name above. Subfolders are fine. The root `audio/` directory is ignored by Git. Keep personal exports and the original WAVs there. Keep the boss warning at 1.5 seconds and export each music track with a clean loop boundary. For the optional conversion step, install FFmpeg with libopus support.
+
+```sh
+python audio_import.py audio
+python assemble.py
+node checks/audio-events.js
+node checks/audio.cjs
+node checks/reload.js
+node checks/reload.cjs
+```
+
+The browser tests need Playwright and a local Chromium browser. Set `CHROME` if needed. If replacing a loop with a track of a different length, update the expected durations in the playback test after checking the new recording. Check the actual loop seam on the target phone.

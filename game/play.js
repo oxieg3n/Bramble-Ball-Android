@@ -1,58 +1,25 @@
 // Pointer capture permits simultaneous targeting and active-power taps.
 // A draft always clears existing holds so it cannot choose itself.
-let dragging=null,ac=null,lastShot=-1,trackId=null,aimId=null,aimInput=null,keyHeld=false,pending=false,aim=0;
+let dragging=null,pendingReload=false,trackId=null,aimId=null,aimInput=null,keyHeld=false,pending=false,aim=0;
 let countdown=0,acc=0,effects=[],flash=0,then=0,lastFrame=0,screenAt=0;
 const tracking=()=>keyHeld||trackId!==null;
-function enableAudio(){
-  if(!profile.sound)return;
-  try{
-    if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();
-    if(ac.state==='suspended')ac.resume().catch(()=>{})
-  }catch(e){}
-}
-function note(a,b,t,vol,type='sine',delay=0) {
-  if(!ac||!profile.sound||ac.state!=='running')return;
-  const osc=ac.createOscillator(),env=ac.createGain(),now=ac.currentTime+delay;
-  osc.type=type;osc.frequency.setValueAtTime(a,now);osc.frequency.exponentialRampToValueAtTime(b,now+t);
-  env.gain.setValueAtTime(.0001,now);env.gain.exponentialRampToValueAtTime(vol,now+.006);
-  env.gain.exponentialRampToValueAtTime(.0001,now+t);
-  osc.connect(env);env.connect(ac.destination);osc.start(now);osc.stop(now+t+.01)
-}
-function sound(id){
-  if(id==='tap')note(510,260,.08,.09,'triangle');
-  if(id==='shot'&&clock-lastShot>.09){note(260,61,.108,.097,'triangle');lastShot=clock}
-  if(id==='bounce')note(375,167,.16,.075);
-  if(id==='goal'){note(103,25,.54,.29,'triangle');note(139,42,.36,.13,'sawtooth')}
-  if(id==='deposit'){note(880,870,.15,.072);note(1320,1340,.22,.044,'sine',.06)}
-  if(id==='active')note(180,680,.38,.09,'triangle');
-  if(id==='fit'){note(467,535,.16,.12);note(685,775,.25,.087,'triangle',.062)}
-  if(['win','loss','draft'].includes(id)){
-    let nums=id==='win'?[392,493,587,784,988]:id==='draft'?[523,659,784]:[247,220,164,110];
-    nums.forEach((n,i)=>note(n,n,.42,.146,'triangle',i*.106))
-  }
-}
-function toggleSound(){
-  profile.sound=!profile.sound;save();
-  if(profile.sound){enableAudio();sound('fit')}
-  else if(ac)ac.suspend().catch(()=>{})
-}
 function fullScreen(){
   try{
     if(!document.fullscreenEnabled)return tip('Fullscreen unavailable');
     (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>tip('Fullscreen unavailable'))
   }catch(e){tip('Fullscreen unavailable')}
 }
-function resetInput(){dragging=null;trackId=aimId=aimInput=null;keyHeld=pending=false;screenAt=clock}
+function resetInput(){dragging=null;trackId=aimId=aimInput=null;keyHeld=pending=pendingReload=false;screenAt=clock}
 function handle(e) {
   let {type,x,z,id,text}=e;
-  if(type==='shot'){if(!id)sound('shot');return}
+  if(combatAudio(e))return;
   if(type==='enrage'){
     announce(sim.byId[id].name+' ENRAGED!',1.85);
     note(138,32,.78,.23,'sawtooth');note(118,24,.62,.16,'triangle',.16)
   }
   if(type==='legend'){
     announce(PitSim.recipes[text][0].toUpperCase()+'!',1.74);
-    sound('win');return
+    sound('draft');return
   }
   if(type==='shock'){note(106,24,.35,.13,'sawtooth');}
   if(type==='ko'){
@@ -62,10 +29,7 @@ function handle(e) {
       if(run&&sim.state==='play'){delete profile.gauntlet;save()}
     }
   }
-  if(type==='goal'){sound('goal');if(!id)flash=.38}
-  if(type==='bounce'||type==='block')sound('bounce');
-  if(type==='deposit'&&!id)sound('deposit');
-  if(type==='active'||type==='special')sound('active');
+  if(type==='goal'&&!id)flash=.38;
   if(type==='evolve'&&!id)announce(String(text||'EVOLVED').toUpperCase(),1.26);
   if(type==='push'&&!id)announce('BREACH  /  '+String(text).toUpperCase(),.93);
   const col=type==='heal'?'#b1fe4c':type==='steal'?'#ffacf1':type==='deposit'?'#c8acff':type==='goal'?gold:colors[id]||ivory;
@@ -162,12 +126,8 @@ function update(dt) {
       let lead=.255*hypot(b.x,p.z-b.z)/31;
       aim=clamp(atan2(b.x+b.vx*lead,max(.1,p.z-b.z-b.vz*lead)),-1.48,1.48)
     }
-    const boss=sim.stage&&sim.byId[2]?.boss&&sim.byId[2],warn=boss&&boss.warning;
-    sim.step(1/120,{aim,active:pending,fire:tracking()||!!aimInput});
-    if(boss&&!warn&&boss.warning){
-      const a=boss.power==='REDLINE'?180:310;
-      note(a,a*2,.225,.12,'square');note(a,a*2,.225,.12,'square',.31)
-    }
+    sim.step(1/120,{aim,active:pending,fire:tracking()||!!aimInput,reload:pendingReload});
+    pendingReload=false;
     pending=false;acc-=1/120;
     for(let e of sim.events)handle(e);sim.events.length=0
   }
@@ -205,7 +165,7 @@ function frame(t){
   const dt=then?clamp((t-then)/1000,0,.09):0;
   then=t;
   if(!document.hidden){
-    update(dt);
+    update(dt);syncAudio();
     let moving=page==='fight'||page==='countdown';
     if(moving||t-lastFrame>=(page==='home'?32:50)||!buttons.length){draw();lastFrame=t}
   }
@@ -275,11 +235,16 @@ window.addEventListener('keydown',e=>{
   if(page==='fight'||page==='countdown'){
     if(e.code==='Space'){e.preventDefault();keyHeld=true}
     if(e.code==='KeyE')cast();
+    if(e.code==='KeyR')requestReload();
     if(/^[123]$/.test(e.key))sim.focus=min(sim.players[0].routes.length-1,+e.key-1);
   }
 });
 window.addEventListener('keyup',e=>{if(e.code==='Space')keyHeld=false});
-function park(){pause();if(ac)ac.suspend().catch(()=>{});then=0}
+function requestReload(){
+  const p=sim.players[0];
+  if(page==='fight'&&p.alive&&!sim.shrink&&!p.reloadLeft&&p.magazine<p.capacity)pendingReload=true
+}
+function park(){pause();quietAudio();then=0}
 window.addEventListener('blur',park);
 window.addEventListener('thornshiftpause',park);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)park()});

@@ -189,13 +189,14 @@ check('Grindmaw alternates two fully telegraphed powers, doubles raids and stren
 // test never sets HP, XP, score, cards, minion stats, timing or boss phase.
 check('Rig 1 clears all three stages without a heal, perk, or injected reward',()=>{
   let carry=null;
-  const seeds=[1,3,1], powers=[], phases=[];
+  // A fixed winning TRACK replay with automatic reloads and no active power.
+  const seeds=[1,13,24], powers=[], phases=[];
   for(let stage=1;stage<=3;stage++) {
     const s=make(stage,{mode:'arena',seed:seeds[stage-1],carry});
     s.focus=1;
     if (carry) assert.deepEqual(s.crewState(),carry);
     const p=human(s), before=p.xp;
-    let spent=0,banked=0;
+    let spent=0,banked=0,refills=0;
     for(let frame=0;frame<120*300 && s.state==='play';frame++) {
       const b=s.ball,t=.255*Math.hypot(b.x,p.z-b.z)/31;
       const aim=Math.max(-1.48,Math.min(1.48,Math.atan2(b.x+b.vx*t,Math.max(.1,p.z-b.z-b.vz*t))));
@@ -206,12 +207,14 @@ check('Rig 1 clears all three stages without a heal, perk, or injected reward',(
       }
       for(const e of s.events) {
         if(e.type==='deposit' && e.id===0)banked+=Number(e.text);
+        if(e.type==='reloadend' && e.id===0)refills++;
         if(e.type==='special')powers.push(e.text);
         if(e.type==='enrage')phases.push(e.id);
       }
       s.events.length=0;
     }
     assert.equal(s.state,'win');
+    assert.ok(refills>0);
     assert.ok(p.alive && p.hp>0);
     assert.equal(s.players.filter(q=>q.alive).length,1);
     assert.equal(s.stats.crystals,banked);

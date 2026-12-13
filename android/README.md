@@ -1,18 +1,18 @@
-# Bramble Ball 0.5.0 for Android
+# Bramble Ball 0.6.0 for Android
 
 This is an Android Studio source project for an offline game. The arena is bundled at `app/src/main/assets/index.html`. Its Java host launches it fullscreen in a hardware-accelerated system WebView. You can play the HTML edition separately while setting up Android. The two editions keep separate local saves.
 
-## Update the 0.4.0 preview and keep your profile
+## Update the 0.5.0 preview and keep your profile
 
-The expanded **Gauntlet** keeps the Android app ID, signing key and local save location from 0.4.0.
+This audio and reload update keeps the Android app ID, signing key and local save location from 0.5.0.
 
 1. Finish your match and return to the main menu. Note your rank, scrap balance, active rig and equipped parts so you can check them after the update.
-2. **Leave the existing app installed.** Extract the APK if it came in a ZIP. On the same Android device and user profile, open `Bramble-Ball-0.5.0.apk` and choose **Update**. For a first installation, choose **Install**.
+2. **Leave the existing app installed.** Extract the APK if it came in a ZIP. On the same Android device and user profile, open `Bramble-Ball-0.6.0.apk` and choose **Update**. For a first installation, choose **Install**.
 3. Open Bramble Ball and check your profile and all three rigs in the Workshop. An active 0.4.0 Gauntlet continues as a **3-Round Sprint**. Finish it before starting the new nine-round campaign. The green orc launcher icon is unchanged.
 
 If Android reports a conflict, a signature mismatch or an unexpected fresh installation, stop and check which edition is installed. Keep the existing app and its data intact. Uninstalling or clearing storage erases the local profile. The preview has no cloud save and requests no Android backup. After the app process ends, Gauntlet restores the pending pit stop or relic choice, or restarts the current round from its opening. An interrupted quick battle or mission cannot resume.
 
-The supplied previews share `com.oxieg3n.thornshift.preview`, the signing certificate, the local WebView origin `https://appassets.androidplatform.net/` and the save key `thornshift.profile.1`. Version code 5 supersedes version code 4. The Android Studio project uses `com.oxieg3n.thornshift` and a separate signing key. Each install has its own profile. The HTML edition also saves separately. The source archive excludes signing credentials.
+The supplied previews share `com.oxieg3n.thornshift.preview`, the signing certificate, the local WebView origin `https://appassets.androidplatform.net/` and the save key `thornshift.profile.1`. Version code 6 supersedes version code 5. The Android Studio project uses `com.oxieg3n.thornshift` and a separate signing key. Each install has its own profile. The HTML edition also saves separately. The source archive excludes signing credentials.
 
 ## Optional update with Android Platform-Tools
 
@@ -20,7 +20,7 @@ Connect one authorized Android device and open a shell beside the supplied APK. 
 
 ```powershell
 adb devices
-adb install -r Bramble-Ball-0.5.0.apk
+adb install -r Bramble-Ball-0.6.0.apk
 adb shell am start -n com.oxieg3n.thornshift.preview/com.oxieg3n.thornshift.MainActivity
 ```
 
@@ -28,7 +28,7 @@ The preview is a local development build. The in-place upgrade still needs a dev
 
 ## Build the separate Android Studio edition from Windows
 
-1. Extract the full archive before running anything. Find this `android` directory beside the other project files.
+1. Run `python assemble.py` from the repository root using Python 3.9 or newer. This builds the identical HTML editions from the bundled audio, scripts, art and fonts.
 2. Install [Android Studio](https://developer.android.com/studio). In **SDK Manager**, select **Android SDK Platform 36** under **SDK Platforms**. Under **SDK Tools**, check **Show Package Details** and select **Android SDK Build-Tools 35.0.0** and **Android SDK Platform-Tools**. Apply the selection.
 3. Open this `android` directory in Android Studio. Let Gradle sync with the bundled wrapper. Use a Gradle JDK of 17 or 21. The first build downloads Gradle and the Android build plugin. There are no third-party runtime libraries.
 4. Run on an Android 8.0 or newer phone with a current Android System WebView. Enable **USB debugging** for the test, connect by USB, approve your computer on the phone, select it in the device list, then click **Run**. Alternatively, create a recent phone in **Device Manager** with hardware graphics enabled. [Physical device setup](https://developer.android.com/studio/run/device)
@@ -36,7 +36,7 @@ The preview is a local development build. The in-place upgrade still needs a dev
 
 ## Build a debug APK with PowerShell
 
-With the SDK installed, open PowerShell in this directory. The script looks for `ANDROID_HOME` and `JAVA_HOME`, then the usual Windows SDK and Android Studio JDK locations.
+Run `python assemble.py` from the project root first. With the SDK installed, open PowerShell in this directory. The script looks for `ANDROID_HOME` and `JAVA_HOME`, then the usual Windows SDK and Android Studio JDK locations.
 
 ```powershell
 .\Build-Debug.ps1
@@ -60,6 +60,9 @@ For macOS or Linux use `sh gradlew :app:assembleDebug`. Run `:app:lintDebug` as 
 
 ## What to test
 
+- Listen on speakers and headphones. Check the three music loops, home and rival damage cues, and the sound switch across launches. Interrupt a boss warning with a pause and a draft.
+- Hold Track until the magazine empties. Verify 1.5 seconds of downtime, automatic restart and a manual top-up with a second finger. Confirm that Burst still works during a reload.
+
 - Compare the launcher icon on round and squircle masks. The brass spikes and central mark should remain intact. Some launchers apply a system color theme.
 - Start a Gauntlet run in airplane mode after installing. Check each arena transition and the return to Quick Battle. The arena should load without prompts. Try a long press, drag and a second finger on the active control. Watch for stuck fire and system zoom.
 - Check both landscape rotations, including a screen with a camera cutout. No action buttons should sit behind a cutout. Check that the HUD fits a narrow display and a tablet.
@@ -69,7 +72,7 @@ For macOS or Linux use `sh gradlew :app:assembleDebug`. Run `:app:lintDebug` as 
 
 ## Maintenance
 
-Keep the Android asset synchronized with the standalone game. The Java host reads one UTF-8 document, uses a stable HTTPS origin for local storage and blocks network, filesystem and content-provider loads. The manifest declares no permissions. JavaScript has no native interface. Audio requires a gesture. Keep `window`'s `thornshiftpause` listener idempotent and also observe page visibility. The system Back gesture keeps its normal Android behavior. The project's package name is `com.oxieg3n.thornshift` and the current version is `0.5.0` (code 5). Reserve a release ID and signing process before store submission.
+Keep the Android asset synchronized with the standalone game. The Java host reads one UTF-8 document, uses a stable HTTPS origin for local storage and blocks network, filesystem and content-provider loads. The manifest declares no permissions. JavaScript has no native interface. Audio requires a gesture. Keep `window`'s `thornshiftpause` listener idempotent and also observe page visibility. The system Back gesture keeps its normal Android behavior. The project's package name is `com.oxieg3n.thornshift` and the current version is `0.6.0` (code 5). Reserve a release ID and signing process before store submission.
 
 ## Toolchain and provenance
 

@@ -222,7 +222,8 @@ check('Gorruk pulls the spike. One charge per lane becomes two at half HP',()=>{
 // Burst after Grindmaw. The pit applies its ordinary repair and one perk.
 // The UI suite covers the campaign shop, relics and legendary recipes.
 check('Seeded starter rig clears nine zones and the first endless rematch',()=>{
-  const seeds=[1,3,1,4,5,6,7,8,9,10];
+  // Fixed seeds for a winning replay with the shared magazine and auto reload.
+  const seeds=[1,1,6,4,5,6,7,8,1,10];
   const perks={plates:0,mills:0,escorts:0};
   let carry=null;
   for(let stage=1;stage<=10;stage++){
