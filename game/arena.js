@@ -1,7 +1,7 @@
 // A fixed view behind the midpoint of the player rail. Inverting the same projection keeps
 // aiming aligned through ring contractions and tablet / phone aspect changes.
-let camera,skyTex,ringTex,ringKey,ringTime,sceneStage;
-function invalidateScene(){skyTex=ringTex=ringKey=null}
+let camera,ringTex,ringKey,ringTime,sceneStage;
+function invalidateScene(){ringTex=ringKey=null}
 function cameraAt(R) {
   let dist=R+10.8,high=12,L=hypot(dist,high);
   camera={R,L,co:dist/L,si:high/L,f:815+(12-R)*31-max(0,1260-W)*.15,wx:clamp(W/1160,.85,1.26),cy:310+(12-R)*7-max(0,1220-W)*.053};
@@ -780,15 +780,15 @@ function floorArt(sim){
 // Keep the expensive scuffs and print texture cached. Project the moving
 // gates and bumper separately so the scoring strips track the rig.
 function gateArt(sim){
-  const zone=arenaZone(sim),z=pitStyles[zone],R=sim.R,cold=zone===2,hot=zone===3;
+  const R=sim.R;
   c.save();cropPoly(circle3(R));
   for(let p of sim.players){
     if(!p.alive)continue;
     let C=colors[p.id],t=Math.asin(3.4/R),a=p.a;
     let q=P(sin(a)*R,cos(a)*R);
     glow(q[0],q[1],q[2]*6,C,.32,.8);
-    poly([...circle3(R,a-t,a+t,40),...circle3(R-2,a+t,a-t,40)],C+'18');
-    line(circle3(R-1.97,a-t,a+t,40),C+'9a',2);
+    poly([...circle3(R,a-t,a+t,18),...circle3(R-2,a+t,a-t,18)],C+'18');
+    line(circle3(R-1.97,a-t,a+t,18),C+'9a',2);
     for(let i of [-1,1]){
       let b=a+i*t;
       line([P(sin(b)*R,cos(b)*R),P(sin(b)*(R-2),cos(b)*(R-2))],C,3)
@@ -800,42 +800,54 @@ function gateArt(sim){
     }
   }
   c.restore();
+  // Only the illuminated gate edges travel along the bumper.
+  for(const p of sim.players)if(p.alive){
+    const t=Math.asin(3.4/R),lo=Math.ceil((p.a-t)*64/TAU-.5),hi=floor((p.a+t)*64/TAU-.5);
+    for(let i=lo;i<=hi;i++){
+      const k=bumper[(i+64)%64],col=colors[p.id];
+      line(k.top,col,5);line(k.foot,col+'94',2.4)
+    }
+  }
+}
+const bumper=[];
+function stationaryRail(sim){
+  const zone=arenaZone(sim),z=pitStyles[zone],R=sim.R,cold=zone===2,hot=zone===3;
   // A raised far bumper and a low, unobstructed foreground rail.
   for(let j=0;j<64;j++){
     let a=(j+.5)*TAU/64,t=PI/64-.0025;
     let h=.17+.67*max(0,-cos(a)*1.55);
     let A=P(sin(a-t)*R,cos(a-t)*R),B=P(sin(a+t)*R,cos(a+t)*R);
     let L=P(sin(a-t)*R,cos(a-t)*R,h),M=P(sin(a+t)*R,cos(a+t)*R,h);
-    let own=sim.players.find(p=>p.alive&&cos(p.a-a)>0&&abs(sin(p.a-a))*R<3.4);
-    let col=own?colors[own.id]:z?(j%4===0?z.shine:z.rim):hot?(j%4===0?'#ffe373':'#ff6a32'):cold?(j%4===0?'#9afcff':'#9b98ff'):j%4===0?'#ffd79e':'#9591bb';
+    bumper[j]={top:[L,M],foot:[A,B]};
+    let col=z?(j%4===0?z.shine:z.rim):hot?(j%4===0?'#ffe373':'#ff6a32'):cold?(j%4===0?'#9afcff':'#9b98ff'):j%4===0?'#ffd79e':'#9591bb';
     const face=z?(j%4===0?z.floor[0]:z.shadow):hot?(j%4===0?'#95282a':'#421933'):cold?(j%4===0?'#52449d':'#181d48'):j%4===0?'#72323e':'#22213c';
     poly([A,B,M,L],face,ink,3.3);
-    line([L,M],col,own?5:3);line([A,B],col+'94',2.4);
+    line([L,M],col,3);line([A,B],col+'94',2.4);
     let inset=.06;
     const lamp=z?(j%4===0?z.shine:z.rim+'bc'):hot?(j%4===0?'#ffe46b':'#f34418'):cold?(j%4===0?'#9cf7ff':'#5e6dbc'):j%4===0?gold:'#555778';
     if(cos(a)<-.2)line([P(sin(a-t*.69)*(R-inset),cos(a-t*.69)*(R-inset),h*.54),P(sin(a+t*.69)*(R-inset),cos(a+t*.69)*(R-inset),h*.54)],lamp,3)
   }
 }
-function arenaArt(sim){
+// Combine the static scenery and neutral bumper in one opaque canvas.
+// Keep the board in world coordinates, including during contractions.
+function preparePit(sim){
   cameraAt(sim.R);
-  const stage=arenaZone(sim);
-  // Stage changes must bypass the contraction redraw throttle, including
-  // returning to homeSim or starting a regular match with the same radius.
-  if(stage!==sceneStage){invalidateScene();sceneStage=stage}
-  if(!skyTex){
-    skyTex=sheet(W*D,H*D);c=skyTex.getContext('2d');c.scale(D,D);
-    if(pitStyles[stage])newPit(stage);
-    else if(stage===2||stage===3)leagueBackdrop(stage===3);
-    else sky();
-    c=ctx
-  }
-  c.drawImage(skyTex,0,0,W,H);
-  let key=sim.R.toFixed(2);
-  if(!ringTex || key!==ringKey&&(!sim.shrink||clock-ringTime>.045)){
-    if(!ringTex)ringTex=sheet(W*D,H*D);c=ringTex.getContext('2d');
-    c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W+2,H+2);c.lineJoin='round';
-    floorArt(sim);c=ctx;ringKey=key;ringTime=clock
-  }
-  c.drawImage(ringTex,0,0,W,H)
+  const stage=arenaZone(sim)||1,key=sim.R.toFixed(2);
+  if(ringTex&&stage===sceneStage&&(key===ringKey||(sim.shrink&&clock-ringTime<.045)))return;
+  if(!ringTex)ringTex=sheet(cv.width,cv.height);
+  const dest=c;
+  c=ringTex.getContext('2d',{alpha:false});
+  c.setTransform(D,0,0,D,0,0);c.lineJoin='round';
+  const skyImage=document.getElementById('p-sky'+stage);
+  if(skyImage?.complete&&skyImage.naturalWidth)c.drawImage(skyImage,0,0,W,H);
+  else if(pitStyles[stage])newPit(stage);
+  else if(stage===2||stage===3)leagueBackdrop(stage===3);
+  else sky();
+  floorArt(sim);stationaryRail(sim);
+  c=dest;sceneStage=stage;ringKey=key;ringTime=clock
+}
+function arenaArt(sim){
+  preparePit(sim);
+  c.drawImage(ringTex,0,0,ringTex.width/D,ringTex.height/D);
   gateArt(sim)
 }

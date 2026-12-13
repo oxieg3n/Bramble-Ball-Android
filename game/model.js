@@ -45,14 +45,36 @@ function collector(p,project=P,show=false) {
   const t=king?(p.enraged?'#e55aff':'#9759ff'):butcher?(p.enraged?'#ff9033':'#f3284a'):
     maw?(p.enraged?'#ff7713':'#fb382d'):colors[p.id];
   const black=rigInk,metal='#415581',cream=rigIvory;
-  const F=(x,z,h)=>project(p.x+x*cos(a)-z*sin(a),p.z-z*cos(a)-x*sin(a),h);
+  const ca=cos(a),sa=sin(a);
+  const F=(x,z,h)=>project(p.x+x*ca-z*sa,p.z-z*ca-x*sa,h);
   let sw=clamp(F(0,0,0)[2]*.057,1.65,3.8);
   function parts(offset,yaw=0,v=0,rise=0) {
-    const to=(x,z,h)=>F(offset+x*cos(yaw)+z*sin(yaw),v+z*cos(yaw)-x*sin(yaw),h+rise);
+    const cy=cos(yaw),sy=sin(yaw);
+    const to=(x,z,h)=>F(offset+x*cy+z*sy,v+z*cy-x*sy,h+rise);
     function hull(w,d,x,z,h,l,top,front,bevel=.12,outline=black){
-      let k=min(w*.43,d*.43,bevel),r=w*.5,q=d*.5;
+      const r=w*.5,q=d*.5;
+      // Narrow bands have subpixel bevels. Use four projected corners and
+      // omit hidden bottom faces on painted strips. Main plates keep all
+      // eight faces and their detail, including in the Workshop preview.
+      if(!show&&(w<.54||d<.38)){
+        const a=x-r,b=x+r,Y=z-q,Z=z+q;
+        const topFace=[to(a,Z,h+l),to(b,Z,h+l),to(b,Y,h+l),to(a,Y,h+l)];
+        if(l>.07){
+          const base=[to(a,Z,h),to(b,Z,h),to(b,Y,h),to(a,Y,h)];
+          for(let j=0;j<4;j++){
+            const i=(j+1)%4,U=base[j],V=base[i],T=topFace[j];
+            if((V[0]-U[0])*(T[1]-U[1])-(V[1]-U[1])*(T[0]-U[0])>=0)
+              poly([U,V,topFace[i],T],front,outline,sw*.54)
+          }
+        }
+        poly(topFace,top,outline,sw*.60);
+        return
+      }
+      const k=min(w*.43,d*.43,bevel);
       const pts=[[-r+k,q],[r-k,q],[r,q-k],[r,-q+k],[r-k,-q],[-r+k,-q],[-r,-q+k],[-r,q-k]];
-      let B=pts.map(([u,v])=>to(x+u,z+v,h)),T=pts.map(([u,v])=>to(x+u,z+v,h+l));
+      const T=pts.map(([u,v])=>to(x+u,z+v,h+l));
+      if(!show&&l<=.07){poly(T,top,outline,sw*.60);return}
+      const B=pts.map(([u,v])=>to(x+u,z+v,h));
       const broad=w>.57&&l>.11, deep=rigTint(front,-.34),lit=rigTint(front,.23);
       for(let j=0;j<8;j++){
         let i=(j+1)%8;
@@ -715,6 +737,19 @@ function lanes(sim,focus){
     c.setLineDash([]);c.lineDashOffset=0;
   }
 }
+// Only the battle uses the sprite sheets. Cards, the Workshop and the
+// roster can still draw the original 240 px ink portraits at full size.
+const crewSheets=[0,1,2].map(i=>document.getElementById('p-crew'+i));
+function drawCrew(kind,t,view,stage,x,y,u){
+  const box=crewIndex[kind+'/'+t+'/'+view+'/'+stage];
+  const image=box&&crewSheets[box[0]];
+  if(image?.complete&&image.naturalWidth){
+    c.drawImage(image,box[1],box[2],box[3],box[3],x,y,u,u)
+  }else{
+    const portrait=stage===3?legendArt(kind,t,view):unitArt(kind,stage===2,t,view,stage===1);
+    c.drawImage(portrait,x,y,u,u)
+  }
+}
 function world(sim,home,playing) {
   const b=sim.ball,p=sim.players[0];
   arenaArt(sim);
@@ -797,7 +832,7 @@ function world(sim,home,playing) {
     let v=y-u*.91+sin(clock*5+m.lane)*u*.04;
     const view=m.team===0&&!m.cargo?1:0;
     if(m.kind==='Porter')drawPorter(m,x,y,u,v);
-    else c.drawImage(m.legendary?legendArt(m.kind,t,view):unitArt(m.kind,m.evolved,t,view,big),x-u/2,v,u,u);
+    else drawCrew(m.kind,t,view,m.legendary?3:m.evolved?2:big?1:0,x-u/2,v,u);
     if(m.cargo){
       const r=clamp(u*.24,8,15);
       disc(x,v-13,r*1.52,'#160d34',rigInk,4);

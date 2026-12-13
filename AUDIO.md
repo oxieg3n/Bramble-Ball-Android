@@ -4,6 +4,8 @@ The first audio pack consists of 22 recordings supplied as 48 kHz, 16-bit PCM WA
 
 The 0.7.0 arsenal reuses the 22 original recordings with pitch changes and short synthesized accents. Arc Coil, Flame Jet, poison impacts, crate pickup and delivery have their own mixes. Stereo placement follows world X in the fixed view. The supply delivery cue is separate from crystal banking.
 
+In 0.7.1 the first tap starts the audio context and prioritizes menu, shot and warning sounds. The loader yields between batches of four effects and every 128 KiB of encoded music. It drops obsolete music requests before native decoding if the player changes screens. Run `node checks/soundperf.cjs` to verify the decoded bytes for all recordings and the cancellation path.
+
 ## Recording assignments
 
 | Use | Recording names without the extension |

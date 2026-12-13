@@ -1,6 +1,6 @@
 # Bramble Ball • The Gauntlet
 
-**Offline Android preview 0.7.0** • December 13, 2026
+**Offline Android preview 0.7.1** • December 13, 2026
 
 Knock the orange spike into rival collectors. Only the spike can take HP from a collector. Protect the orcs bringing crystals home to earn upgrades. The last collector standing wins.
 
@@ -8,7 +8,7 @@ Knock the orange spike into rival collectors. Only the spike can take HP from a 
 
 ## Install or update
 
-If the APK came in a ZIP, extract it first. Open **Bramble-Ball-0.7.0.apk** on Android 8.0 or newer with a current system WebView. **Leave the earlier preview installed and choose Update.** If Android unexpectedly offers a fresh install or reports a conflict, keep your existing app and data intact. See android/README.md. A first-time player can choose Install.
+If the APK came in a ZIP, extract it first. Open **Bramble-Ball-0.7.1.apk** on Android 8.0 or newer with a current system WebView. **Leave the earlier preview installed and choose Update.** If Android unexpectedly offers a fresh install or reports a conflict, keep your existing app and data intact. See android/README.md. A first-time player can choose Install.
 
 Look for the green orc inside a brass spiked ball. Check your three rigs, branch choices, rank, scrap, mission clears and purchases after updating. An unfinished 0.4.0 Gauntlet continues as a **3-Round Sprint** with 40 bolts for each round already cleared. Finish that Sprint or use **Pause → End Run → Leave** during the fight to free the save slot for a new campaign.
 
@@ -158,7 +158,11 @@ node checks/reload.cjs
 node checks/controller.cjs
 node checks/rail.cjs
 node checks/workshop7.cjs
+node checks/opening.cjs
+node checks/soundperf.cjs
 ```
+
+To time the opening on the same machine, run `node checks/frame-times.cjs old-0.7.0.html Bramble-Ball.html` with the previous game page. Close other tests, reverse the file order between trials and compare several runs. The values measure browser callbacks in milliseconds. Use a phone to check actual touch latency and frame presentation.
 
 To test a saved 0.6.0 run with the new gear, run `node checks/workshop7.cjs Bramble-Ball.html old-0.6.0.html`. To verify 0.5.0 pit, ready and relic checkpoints, run `node checks/audio-upgrade.cjs old-0.5.0.html Bramble-Ball.html`. For a cross-version test with a previous HTML file, use `node checks/upgrade.cjs old.html Bramble-Ball.html`. To verify both saved checkpoint types from 0.4.0, also run `node checks/sprint-upgrade.cjs old-0.4.0.html Bramble-Ball.html`.
 

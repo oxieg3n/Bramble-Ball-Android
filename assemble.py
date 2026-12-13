@@ -1,6 +1,6 @@
 """Run with Python 3.9+ from the project, no third-party modules needed."""
 from base64 import b64encode
-from json import dumps
+from json import dumps, loads
 from pathlib import Path
 from audio_import import CUES
 P=Path(__file__).resolve().parent
@@ -19,7 +19,18 @@ for name in CUES:
     if not data.startswith(b'OggS') or b'OpusHead' not in data[:80]:
         raise ValueError('Missing or invalid offline recording '+name)
     audio[name]=b64encode(data).decode('ascii')
-source='const recordings='+dumps(audio,separators=(',',':'))+';\n'
+# Pre-rendered battle layers are produced from the same vector sources by
+# tools/bake-art.cjs. Only ordinary Python is needed for a game build.
+cache=G/'art'/'cache'
+images=[]
+for key in ['crew0','crew1','crew2']+['sky'+str(i) for i in range(1,10)]:
+    data=(cache/(key+'.webp')).read_bytes()
+    if data[:4]!=b'RIFF' or data[8:12]!=b'WEBP':
+        raise ValueError('Invalid battle art '+key)
+    images.append(f'<img id="p-{key}" hidden alt="" decoding="async" src="data:image/webp;base64,{b64encode(data).decode()}">')
+index=loads((cache/'crew.json').read_text(encoding='utf-8'))
+source='const crewIndex='+dumps(index,separators=(',',':'))+';\n'
+source+='const recordings='+dumps(audio,separators=(',',':'))+';\n'
 source+='\n'.join((G/(part+'.js')).read_text(encoding='utf-8') for part in ['sim','arsenal','forge','units','paint','press','grindmaw','conquerors','arena','model','career','run','posters','market','menus','workshop','audio','rail','controller','play'])
 cover=b64encode((G/'art'/'scrapjaw.webp').read_bytes()).decode()
 html='''<!doctype html>
@@ -32,7 +43,7 @@ html='''<!doctype html>
 *{margin:0;box-sizing:border-box;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 body,html{overflow:hidden;height:100%;background:#060919;color:#eef}
 canvas{position:absolute;left:50%;top:50%;outline:none}
-</style></head><body><img id="jacket" hidden alt="" src="data:image/webp;base64,'''+cover+'''"><canvas id="arena" aria-label="Bramble Ball. Drag to fire. Move with A and D or the left stick. Aim with the right stick and fire with RT. Hold space to track the spike. Press R to reload, E for your active power and Escape to pause." tabindex="0"></canvas>
+</style></head><body><img id="jacket" hidden alt="" src="data:image/webp;base64,'''+cover+'''">'''+''.join(images)+'''<canvas id="arena" aria-label="Bramble Ball. Drag to fire. Move with A and D or the left stick. Aim with the right stick and fire with RT. Hold space to track the spike. Press R to reload, E for your active power and Escape to pause." tabindex="0"></canvas>
 <script>
 'use strict';
 '''+source+'''

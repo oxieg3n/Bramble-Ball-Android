@@ -55,7 +55,10 @@ function resize(){
   const sw=port?innerHeight:innerWidth,sh=port?innerWidth:innerHeight;
   W=clamp(sw/sh*H,1040,1680);mid=W/2;
   const scale=min(sw/W,sh/H);
-  D=clamp(scale*window.devicePixelRatio,.75,1.65);
+  // A dense phone display can otherwise make the WebView rasterize over
+  // 2.5 million pixels per frame. Keep the same logical view and hit boxes.
+  const cap=navigator.maxTouchPoints ? min(1.65,sqrt(1250000/(W*H))) : 1.65;
+  D=clamp(scale*window.devicePixelRatio,.75,cap);
   cv.style.width=W*scale+'px';cv.style.height=H*scale+'px';
   cv.style.transform='translate(-50%,-50%)'+(port?' rotate(90deg)':'');
   cv.width=round(W*D);cv.height=round(H*D);

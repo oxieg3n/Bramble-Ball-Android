@@ -509,6 +509,8 @@
     deploy(p,kind,atStart=false,temp=false,unit=null,route=null,rank=0) {
       const n=unit ? unit.n : p.roster.filter(u=>u.kind===kind).length;
       if (!temp && !unit && !route) p.roster.push({kind,n});
+      // Initialize optional fields here so upgrades, frost and knockouts
+      // keep the same object layout in the inner collision loops.
       const m={
         team:p.id,kind,n,x:p.x,z:p.z,vx:0,vz:0,r:.34,
         hp:0,maxHp:0,evolved:false,action:.3+this.random()*.5,block:0,
@@ -518,7 +520,8 @@
         armored:!!p.id && this.zone===5 && (kind==='Brute'||kind==='Ward'),
         venom:!!p.id && this.zone===4 && (kind==='Runner'||kind==='Wisp'),
         electric:!!p.id && this.zone===7 && (kind==='Mech'||kind==='Dart'),
-        poison:0,poisonIn:0,poisonBy:-1,
+        poison:0,poisonIn:0,poisonBy:-1,chilledUntil:0,
+        big:false,ammoBox:false,legendary:false,legendTimer:0,oldX:0,oldZ:0,
         path:p.branches[kind]?.path ?? -1,skill:0,lock:0,banner:false,drums:false,cover:false
       };
       if (isGuard(m)) {
@@ -1061,9 +1064,11 @@
 
     nearest(source,team,range,except,route) {
       let best=range*range, unit=null;
-      for (const m of this.minions) {
-        if (m.team===team || m.hp<=0 || m===except) continue;
-        const d=dist2(source,m);
+      const units=this.minions,x=source.x,z=source.z;
+      for (let i=0;i<units.length;i++) {
+        const m=units[i],dx=x-m.x;
+        if (abs(dx)>range || m.team===team || m.hp<=0 || m===except) continue;
+        const dz=z-m.z,d=dx*dx+dz*dz;
         if (route && m.route && m.route!==route && d>1.2) continue;
         if (d<best) { best=d; unit=m; }
       }
@@ -1357,13 +1362,17 @@
       const d=sqrt(dx*dx+dz*dz);
       const step = min(speed/max(.001,d),4.4);
       dx*=step; dz*=step;
-      for (const n of this.minions) {
-        if (n===m || n.hp<=0) continue;
-        const d2=dist2(m,n), rad=m.r+n.r+.16;
+      // Most pairs are farther than one radius in X alone. Skip the
+      // full distance for these, maintaining the order of nearby pushes.
+      const units=this.minions,mx=m.x,mz=m.z,mr=m.r;
+      for (let i=0;i<units.length;i++) {
+        const n=units[i],rad=mr+n.r+.16,ax=mx-n.x;
+        if (abs(ax)>=rad || n===m || n.hp<=0) continue;
+        const az=mz-n.z,d2=ax*ax+az*az;
         if (d2<rad*rad) {
           const pull=12*(rad/max(.01,sqrt(d2))-1);
-          dx+=pull*(m.x-n.x);
-          dz+=pull*(m.z-n.z);
+          dx+=pull*ax;
+          dz+=pull*az;
         }
       }
       m.vx+=(dx-m.vx)*dt*10;
@@ -1401,8 +1410,12 @@
         if (!s.team) this.stats.hits++;
         return false;
       }
-      for (const m of this.minions) {
-        if (m.hp<=0 || m.team===s.team || m===s.skip || dist2(m,s)>sq(m.r+s.r)) continue;
+      const units=this.minions,team=s.team,shotX=s.x,shotZ=s.z,sr=s.r;
+      for (let i=0;i<units.length;i++) {
+        const m=units[i],dx=m.x-shotX,r=m.r+sr;
+        if (abs(dx)>r || m.team===team || m.hp<=0 || m===s.skip) continue;
+        const dz=m.z-shotZ;
+        if (dx*dx+dz*dz>r*r) continue;
         this.wound(m,s.damage,s.team);
         if (s.frost) Arsenal.freeze(this,s,m);
         if (s.venom) this.poison(m,s.team);

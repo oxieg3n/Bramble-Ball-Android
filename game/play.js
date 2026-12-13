@@ -149,15 +149,16 @@ function update(dt) {
   if(sim.state==='draft'){acc=0;go('draft');sound('draft')}
   else if(sim.state==='win'||sim.state==='loss')resolveMatch()
 }
+function openingWord(){return countdown>1.1?'READY':countdown>.53?'SET':'FIRE!'}
 function draw(){
   c=ctx;buttons.length=0;
+  ctx.imageSmoothingQuality=page==='fight'||page==='countdown'?'low':'medium';
   if(page==='home')homeView();
   else if(page==='fight'||page==='countdown'){
     world(sim,false,true);particles();combatHud();
     if(page==='countdown'){
       rect(0,0,W,H,'#060a1f42');
-      let label=countdown>1.1?'READY':countdown>.53?'SET':'FIRE!';
-      openingStrip(label)
+      openingStrip(openingWord())
     }
   } else {
     const menu=['shop','relic','book'].includes(page)||page==='gauntlet'||page==='pit'||page==='garage'||page==='jobs'||page==='guide'||page==='army';
@@ -177,13 +178,18 @@ function draw(){
   }
   padDraw()
 }
+let lastWord='';
 function frame(t){
   const dt=then?clamp((t-then)/1000,0,.09):0;
   then=t;
   if(!document.hidden){
     padPoll();update(dt);syncAudio();
-    let moving=page==='fight'||page==='countdown';
-    if(moving||t-lastFrame>=(page==='home'?32:50)||!buttons.length){draw();lastFrame=t}
+    const word=page==='countdown'?openingWord():'';
+    // The countdown freezes gameplay. Repaint its three distinct frames,
+    // still polling pads, updating the clock and accepting new touches.
+    const repaint=word?word!==lastWord||!ringTex||lastFrame<0:
+      page==='fight'||t-lastFrame>=(page==='home'?32:50);
+    if(repaint||!buttons.length){draw();lastFrame=t;lastWord=word}
   }
   requestAnimationFrame(frame)
 }
@@ -270,5 +276,17 @@ window.addEventListener('thornshiftpause',park);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)park()});
 window.addEventListener('resize',resize);
 resize();save();draw();
+// Warm just the common first pit and basic crew sheet when the menu is
+// idle. Never replace the camera or an arena after a match has started.
+function warmStart(){
+  if(page!=='home'||document.hidden)return;
+  const bg=document.getElementById('p-sky1');
+  if(!bg?.decode)return;
+  Promise.all([bg.decode(),crewSheets[0].decode()]).then(()=>{
+    if(page==='home'&&!document.hidden&&!ringTex)preparePit(homeSim)
+  }).catch(()=>{})
+}
+if(window.requestIdleCallback)requestIdleCallback(warmStart);
+else setTimeout(warmStart,140);
 if(document.fonts)Promise.all(['italic 700 32px Cond','700 32px Cond','400 24px Grotesk','700 24px Grotesk'].map(s=>document.fonts.load(s))).then(()=>{lastFrame=-1e6}).catch(()=>{});
 requestAnimationFrame(frame);

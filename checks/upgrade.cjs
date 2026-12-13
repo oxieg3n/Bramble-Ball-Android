@@ -14,7 +14,9 @@ if(!previous)throw Error('Use node checks/upgrade.cjs old.html new.html');
   const page=await ctx.newPage();
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.addInitScript(()=>{Math.random=()=>100/4294967296});
+  // The stationary and moving rival versions need different winning duels
+  // to earn the Hammer before the save comparison. Keep the same input.
+  await page.addInitScript(()=>{Math.random=()=>(typeof window.railInput==='function'?359:100)/4294967296});
   await fs.copyFile(previous,dest);
   await page.goto(pathToFileURL(dest).href);
   const priorTitle=await page.title();

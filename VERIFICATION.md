@@ -1,3 +1,40 @@
+# Bramble Ball 0.7.1 verification
+
+This preview reduces the work at the start of a match. Nine bundled backdrops and three crew sheets replace most first-frame drawing. The menu can prepare the first pit while idle. The countdown checks input every frame but only redraws when its word, view or controls change. Touch devices render at up to roughly 1.25 million canvas pixels. On dense screens, fine outlines can look slightly softer. The extra artwork increases the signed APK from 5.8 MB to 9.6 MB. Gameplay still runs at 120 fixed steps per simulated second.
+
+## Opening performance
+
+The test used the pages extracted from both signed APKs in offline Chromium, emulating an 850 × 393 touch viewport at 2.75× pixel density. Each trial opened a fresh browser context, enabled audio, waited half a second on the menu, tapped Quick Battle with seed 100 and held Track. The first countdown sample measures synchronous work inside one animation callback. The opening combat samples measure intervals between callback starts during the first 1.5 seconds of simulated play. Browser timings exclude some GPU work and do not establish on-device frame rates or touch latency.
+
+In five paired trials with the included `checks/frame-times.cjs` benchmark, test order alternated on successive trials. Figures below are medians across the five trials for each version. Lower values mean less time spent or shorter intervals.
+
+| Measurement | 0.7.0 | 0.7.1 |
+| --- | ---: | ---: |
+| First countdown callback | 484.2 ms | 35.0 ms |
+| Opening combat, median interval | 41.6 ms | 24.3 ms |
+| Opening combat, 95th percentile interval | 64.4 ms | 41.3 ms |
+| Combat from 1.5 to 4.25 seconds, median interval | 43.0 ms | 25.5 ms |
+
+The first callback took 388.3–617.0 ms on 0.7.0 and 21.1–58.1 ms on 0.7.1. Some long intervals remained. In one trial the opening 95th percentile increased from 49.6 to 82.1 ms. A separate three-pair profiling pass with individual draw and audio functions instrumented measured 404.4 and 20.8 ms for the median first callback.
+
+## Regression checks
+
+- All 95 groups in ten Node suites passed, including all 12 knockout orders and 2,266,081 crew separation checks. The tests exercised all three campaign bosses, movement, weapons, reloads, cards, relics and rewards.
+- Offline Chromium passed the opening, browser, ink, rail, controller, reload, Workshop, run, throne, audio and sound startup checks. The opening check covered the three countdown words, held movement and fire, resizing, nine arenas, Endless and 164 sprite entries. The campaign replay completed all nine stages and relaunched Endless.
+- All 22 recordings played offline. The audio tests compared the converted bytes, exercised the older WebView fallback, checked cancellation of obsolete music requests and verified music and warning behavior on pause.
+- Disposable profiles preserved all three rigs, purchases, mission progress and balances across 0.7.0 to 0.7.1. The save fixture uses seed 359 for moving rivals because the previous test input lost the duel with seed 100 before earning the purchase. Save assertions are unchanged. The Workshop checks covered 0.6.0 and 0.7.0 checkpoints. Separate tests passed for the 0.4.0 Sprint migration and 0.5.0 pit, ready and relic checkpoints.
+
+## Android package
+
+The signed preview uses version code 8 and the existing app ID `com.oxieg3n.thornshift.preview`. Its certificate matches 0.7.0. Verification covered v2 and v3 signatures, ZIP alignment, the launcher icon, DEX, local origin, backup flag and zero manifest permissions. The APK page matches both assembled pages and a clean build from the Git index byte for byte. The delivery ZIP contains one signed APK.
+
+See [test commands](START-HERE.md) and the [device checklist](android/README.md). The preview was built with Android command-line tools. The Java host still produces a deprecation warning. Physical Android installation over 0.7.0, save retention on-device, WebView audio, memory, phone frame pacing, hardware controllers and Windows Gradle builds remain untested.
+
+## SHA-256
+
+    1a84e902e024d0ba693b4b1f455e7aa6e307d348d30426af82fcc9cd936b055e  Bramble-Ball-0.7.1.apk
+    48b2f5b89ffcacaa348c804839237d96bc9718658891d65d9142d98a9161be40  Bramble-Ball-0.7.1-APK.zip
+
 # Bramble Ball 0.7.0 verification
 
 The Android preview uses version code 7 and `com.oxieg3n.thornshift.preview`. The signing certificate matches 0.6.0. The build passed v2 and v3 signature verification, ZIP alignment, DEX, launcher resource, local origin and manifest checks. The manifest requests zero permissions. The HTML extracted from the signed APK matches both assembled pages byte for byte. The delivery ZIP contains one signed APK.

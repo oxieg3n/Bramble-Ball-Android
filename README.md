@@ -1,6 +1,8 @@
 # Bramble Ball for Android
 
-**0.7.0** gives you a moving collector, a fixed view of the pit and a choice of four new weapons. Rivals and bosses move too. Defend your collector, knock the spike into rival gates and escort crystal carriers home. Play against bots offline in Quick Battle, eight missions, Sprint, a nine-round Gauntlet or Endless.
+**0.7.1** speeds up the start of a match. The game reuses arena and crew art, draws the countdown only when it changes and prepares music in smaller batches.
+
+Drive your collector around the rim from a fixed view. Rivals and bosses move too. Defend your collector, knock the spike into rival gates and escort crystal carriers home. Play against bots offline in Quick Battle, eight missions, Sprint, a nine-round Gauntlet or Endless.
 
 ## Play from source
 
@@ -20,3 +22,5 @@ The [Android guide](android/README.md) covers Android Studio setup and the two a
 - [Checks and outstanding device tests](VERIFICATION.md)
 
 Keep WAV masters in the ignored `audio/` folder. Use [the recording importer](audio_import.py) only when changing the source recordings. Ordinary builds use the 22 compressed files in `game/sounds/`. Font licenses are under `game/fonts/` and the Gradle wrapper license is in `android/gradle/LICENSE`.
+
+The battle uses the checked-in artwork under `game/art/cache/`. After changing crew or skyline art, run `node tools/bake-art.cjs` with Playwright and Chromium, then rebuild with `python assemble.py`. Ordinary builds use the supplied files directly.

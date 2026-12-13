@@ -19,14 +19,55 @@ const soundProfile={
 };
 const cueNames={fit:'ui_confirm',tap:'ui_tap',draft:'crew_level',shot:'shot_pulse',
   bounce:'spike_rail',deposit:'crystal_bank',active:'active_burst'};
-async function decodeRecording(name){
-  const raw=atob(recordings[name]), bytes=new Uint8Array(raw.length);
-  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+// A task boundary lets the WebView paint or process a touch between batches.
+// Awaiting a resolved Promise alone would keep everything in the same frame.
+function audioYield(){
+  return globalThis.scheduler?.yield ? scheduler.yield() : new Promise(done=>setTimeout(done,0))
+}
+async function decodeRecording(name,followTrack=false){
+  const data=recordings[name];
+  if(followTrack){
+    await audioYield();
+    if(name!==mix.target)return null
+  }
+  // The assembler emits padded, unbroken base64. Convert directly into
+  // a single array in small blocks (including on older Android WebViews).
+  const size=data.length/4*3-(data.endsWith('==')?2:data.endsWith('=')?1:0);
+  const bytes=new Uint8Array(size),block=128*1024;
+  for(let i=0;i<data.length;i+=block){
+    if(i){
+      await audioYield();
+      if(followTrack&&name!==mix.target)return null
+    }
+    const part=data.slice(i,i+block),offset=i/4*3;
+    if(bytes.setFromBase64)bytes.subarray(offset).setFromBase64(part);
+    else{
+      const raw=atob(part);
+      for(let j=0;j<raw.length;j++)bytes[offset+j]=raw.charCodeAt(j)
+    }
+  }
   return mix.context.decodeAudioData(bytes.buffer)
 }
 function decodingFailed(name){
   mix.failed.add(name);
   console.warn('Could not decode bundled audio',name)
+}
+async function loadEffects(){
+  // Put taps and the first volley ahead of result sounds. Keep the
+  // gesture synchronous for unlocking audio, then yield every four cues.
+  const first=['ui_tap','ui_confirm','shot_pulse','boss_warning'];
+  const names=first.concat(Object.keys(soundProfile).filter(name=>!first.includes(name)));
+  for(let i=0;i<names.length;i++){
+    if(i&&i%4===0)await audioYield();
+    const name=names[i];
+    decodeRecording(name).then(buffer=>{
+      mix.buffers.set(name,buffer);
+      const request=mix.pending.get(name);
+      mix.pending.delete(name);
+      if(request&&performance.now()-request.time<300&&name!=='boss_warning')
+        sound(name,...request.args)
+    }).catch(()=>decodingFailed(name))
+  }
 }
 function enableAudio(){
   if(!profile.sound||document.hidden)return;
@@ -38,15 +79,7 @@ function enableAudio(){
       limit.attack.value=.003;limit.release.value=.18;
       mix.master=ac.createGain();mix.master.gain.value=.88;
       mix.master.connect(limit);limit.connect(ac.destination);
-      for(const name of Object.keys(soundProfile)){
-        decodeRecording(name).then(buffer=>{
-          mix.buffers.set(name,buffer);
-          const request=mix.pending.get(name);
-          mix.pending.delete(name);
-          if(request&&performance.now()-request.time<300&&name!=='boss_warning')
-            sound(name,...request.args)
-        }).catch(()=>decodingFailed(name))
-      }
+      loadEffects()
     }
     mix.parked=false;
     if(ac.state==='suspended'||ac.state==='interrupted')ac.resume().catch(()=>{});
@@ -130,8 +163,8 @@ function playTrack(name){
     // Never decode two long tracks in parallel. On a fast screen change discard
     // the obsolete one, then let the next frame request the current track.
     mix.loading=name;
-    decodeRecording(name).then(buffer=>{
-      if(mix.target===name)mix.cached={name,buffer}
+    decodeRecording(name,true).then(buffer=>{
+      if(buffer&&mix.target===name)mix.cached={name,buffer}
     }).catch(()=>decodingFailed(name)).finally(()=>{mix.loading=''});
     return
   }

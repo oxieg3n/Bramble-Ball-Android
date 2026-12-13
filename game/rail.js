@@ -119,7 +119,7 @@ function drawPorter(m,x,y,u,v){
   const width=clamp(u*1.08,45,91);
   c.save();c.translate(x,y);
   c.rotate(.045*sin(clock*18+m.lane));
-  c.drawImage(unitArt('Runner',false,'#ffc333',m.ammoBox?0:1),-width*.5,-width,width,width);
+  drawCrew('Runner','#ffc333',m.ammoBox?0:1,0,-width*.5,-width,width);
   if(m.ammoBox){
     glow(0,-width*1.08,width*.55,'#ffb531',.49);
     supplyBox(0,-width*1.06,width*.69)
