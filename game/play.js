@@ -3,6 +3,18 @@
 let dragging=null,pendingReload=false,trackId=null,aimId=null,aimInput=null,keyHeld=false,pending=false,aim=0;
 let countdown=0,acc=0,effects=[],flash=0,then=0,lastFrame=0,screenAt=0;
 const tracking=()=>keyHeld||trackId!==null||pad.track;
+let volumeDrag=null;
+function dragVolume(x){
+  const {channel,start,span}=volumeDrag;
+  setVolume(channel,(x-start)*100/span);
+  lastFrame=-1e6
+}
+function endVolumeDrag(preview=false){
+  if(!volumeDrag)return;
+  const {channel}=volumeDrag;
+  volumeDrag=null;save();lastFrame=-1e6;
+  if(preview)previewVolume(channel)
+}
 function fullScreen(){
   try{
     if(!document.fullscreenEnabled)return tip('Fullscreen unavailable');
@@ -10,6 +22,7 @@ function fullScreen(){
   }catch(e){tip('Fullscreen unavailable')}
 }
 function resetInput(){
+  endVolumeDrag();
   dragging=null;trackId=aimId=aimInput=null;keyHeld=pending=pendingReload=false;
   resetRail();padReset();screenAt=clock
 }
@@ -195,7 +208,7 @@ function frame(t){
 }
 function inside(p,b){return p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h}
 cv.addEventListener('pointerdown',e=>{
-  if(e.button!==0)return;
+  if(e.button!==0||volumeDrag)return;
   e.preventDefault();enableAudio();cv.setPointerCapture(e.pointerId);
   const xy=coords(e),b=buttons.find(b=>inside(xy,b));
   if(b){
@@ -208,7 +221,9 @@ cv.addEventListener('pointerdown',e=>{
     }
     if(page==='draft'&&clock-screenAt<.27)return;
 
-    if(b.act==='move'){railPointer=e.pointerId;railTouch=railAxis(xy.x)}
+    if(b.act==='volume'){
+      volumeDrag={...b,id:e.pointerId};dragVolume(xy.x)
+    }else if(b.act==='move'){railPointer=e.pointerId;railTouch=railAxis(xy.x)}
     else if(b.act==='track'){trackId=e.pointerId}
     else{sound('tap');b.act()}
   }else if(page==='fight'||page==='countdown'){
@@ -218,6 +233,7 @@ cv.addEventListener('pointerdown',e=>{
 });
 cv.addEventListener('pointermove',e=>{
   const xy=coords(e);if(e.pointerId===aimId)aimInput=xy;
+  if(volumeDrag?.id===e.pointerId)dragVolume(xy.x);
   if(e.pointerId===railPointer)railTouch=railAxis(xy.x);
   if(dragging&&e.pointerId===dragging.id)dragging.xy=xy;
   hover=e.pointerType==='mouse'?xy:null;
@@ -225,6 +241,10 @@ cv.addEventListener('pointermove',e=>{
 });
 for(let event of ['pointerup','pointercancel','lostpointercapture']){
   cv.addEventListener(event,e=>{
+    if(volumeDrag?.id===e.pointerId){
+      if(event==='pointerup')dragVolume(coords(e).x);
+      endVolumeDrag(event==='pointerup')
+    }
     if(dragging&&e.pointerId===dragging.id){
       if(page==='garage'&&event==='pointerup'){
         let dest=buttons.find(b=>b.label.startsWith('slot ')&&inside(coords(e),b));

@@ -5,7 +5,7 @@ const {pad,padPoll,padDraw,padReset}=(()=>{
   const UP=4096,DOWN=8192,LEFT=16384,RIGHT=32768;
   const pad={move:0,aim:null,fire:false,track:false};
   let android=false,native=null,taps=0,browserId=null,disabled=false;
-  let active=false,last=0,locked=0,heldDir=0,again=0,focus=-1;
+  let active=false,keyboard=false,last=0,locked=0,heldDir=0,again=0,focus=-1;
   let leftHeld=false,rightHeld=false,lockLeft=false,lockRight=false;
 
   function clear(){
@@ -14,6 +14,7 @@ const {pad,padPoll,padDraw,padReset}=(()=>{
   // A held button must never pick a card, resume play or buy a part.
   function padReset(){
     clear();taps=0;locked=last;lockLeft=leftHeld;lockRight=rightHeld;
+    if(keyboard)active=keyboard=false;
     focus=-1;heldDir=0;again=0
   }
   function disconnect(){
@@ -84,6 +85,12 @@ const {pad,padPoll,padDraw,padReset}=(()=>{
   }
   function navigate(dir){
     const from=current(),horizontal=dir===LEFT||dir===RIGHT;
+    if(from.act==='volume'&&horizontal){
+      const before=volumeLevel(from.channel);
+      const after=setVolume(from.channel,before+(dir===LEFT?-5:5));
+      if(after!==before){save();previewVolume(from.channel)}
+      return
+    }
     let best=Infinity,chosen=focus;
     for(const [i,b] of buttons.entries()){
       const dx=b.x+b.w/2-from.x-from.w/2,dy=b.y+b.h/2-from.y-from.h/2;
@@ -120,11 +127,23 @@ const {pad,padPoll,padDraw,padReset}=(()=>{
     if(page==='garage'&&edge&X&&b.label.startsWith('slot ')){
       swapCells(slot,Number(b.label.slice(5)));return
     }
+    if(edge&A&&b.act==='volume')previewVolume(b.channel);
     if(edge&A&&typeof b.act==='function'&&(page!=='draft'||clock-screenAt>=.27)){
       sound('tap');b.act()
     }
   }
 
+  // Arrow keys share the pause menu focus and five-point slider steps.
+  window.addEventListener('keydown',e=>{
+    if(page!=='pause'||!buttons.length||volumeDrag)return;
+    const dir={ArrowUp:UP,ArrowDown:DOWN,ArrowLeft:LEFT,ArrowRight:RIGHT}[e.code];
+    if(!dir&&e.code!=='Enter'&&e.code!=='Tab')return;
+    e.preventDefault();
+    if(e.repeat&&!dir)return;
+    enableAudio();active=keyboard=true;lastFrame=-1e6;
+    if(dir)navigate(dir);
+    else menu(e.code==='Enter'?A:e.shiftKey?LB:RB,0,0,0)
+  });
   function padPoll(){
     clear();
     const state=sample();
@@ -136,9 +155,9 @@ const {pad,padPoll,padDraw,padReset}=(()=>{
     leftHeld=hypot(x,y)>.2;rightHeld=hypot(u,v)>.21;
     if(!leftHeld)lockLeft=false;
     if(!rightHeld)lockRight=false;
-    if(!down&&!edge&&!leftHeld&&!rightHeld){heldDir=0;return}
+    if(volumeDrag||(!down&&!edge&&!leftHeld&&!rightHeld)){heldDir=0;return}
     if(!active||edge){enableAudio();lastFrame=-1e6}
-    active=true;
+    active=true;keyboard=false;
     if(page!=='fight'&&page!=='countdown'){
       menu(edge,down,lockLeft?0:x,lockLeft?0:y);return
     }
@@ -174,6 +193,8 @@ const {pad,padPoll,padDraw,padReset}=(()=>{
       const X=home?mid-4:mid,Y=home?505:40;
       slab(X-w/2,Y-21,w,42,ink,mint,9,2,2,false);
       const hint=home?'D-PAD   MOVE     A   SELECT     B   BACK':
+        keyboard?'TAB   SELECT      LEFT / RIGHT   VOLUME      ENTER   CONFIRM      ESC   RESUME':
+        current().act==='volume'?'LEFT / RIGHT   VOLUME      UP / DOWN   SELECT      A   PREVIEW      START   RESUME':
         'L   MOVE     R   AIM     RT   FIRE     A   TRACK     B   POWER     X   RELOAD     LB / RB   LANE';
       txt(hint,X,Y-1,home?22:24,paper,'center','d',w-28)
     }

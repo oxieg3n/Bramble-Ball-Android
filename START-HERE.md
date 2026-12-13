@@ -1,6 +1,6 @@
 # Bramble Ball • The Gauntlet
 
-**Offline Android preview 0.7.1** • December 13, 2026
+**Offline Android preview 0.7.2** • December 13, 2026
 
 Knock the orange spike into rival collectors. Only the spike can take HP from a collector. Protect the orcs bringing crystals home to earn upgrades. The last collector standing wins.
 
@@ -8,7 +8,7 @@ Knock the orange spike into rival collectors. Only the spike can take HP from a 
 
 ## Install or update
 
-If the APK came in a ZIP, extract it first. Open **Bramble-Ball-0.7.1.apk** on Android 8.0 or newer with a current system WebView. **Leave the earlier preview installed and choose Update.** If Android unexpectedly offers a fresh install or reports a conflict, keep your existing app and data intact. See android/README.md. A first-time player can choose Install.
+If the APK came in a ZIP, extract it first. Open **Bramble-Ball-0.7.2.apk** on Android 8.0 or newer with a current system WebView. **Leave the earlier preview installed and choose Update.** If Android unexpectedly offers a fresh install or reports a conflict, keep your existing app and data intact. See android/README.md. A first-time player can choose Install.
 
 Look for the green orc inside a brass spiked ball. Check your three rigs, branch choices, rank, scrap, mission clears and purchases after updating. An unfinished 0.4.0 Gauntlet continues as a **3-Round Sprint** with 40 bolts for each round already cleared. Finish that Sprint or use **Pause → End Run → Leave** during the fight to free the save slot for a new campaign.
 
@@ -46,7 +46,11 @@ On a stock **Rig 1**, replace the front-row Pulse in column 2 with **Parts → A
 
 The meter above Track shows the shared magazine. The stock rig carries 40 rounds. Pulse adds 16 rounds, Repeater adds 24 and Hammer adds 8 per mount. Emptying the magazine starts a 1.5-second reload. Hold Track to resume automatically. Tap **Reload** while the spike is moving away to top up before the next return. Releasing and pressing Track again preserves the remaining rounds. Shields, Sentries, orcs and active powers still work while the launchers refill.
 
-The first tap starts the soundtrack if sound is enabled. The speaker on the home and pause screens toggles the entire mix. Three loops cover menus, battles and bosses. The warning plays 1.5 seconds before each boss attack. A friendly crystal pickup makes a small tick. The chime when that carrier gets home means the delivery has earned crew XP.
+Open **Pause → Audio** and drag the gold **Music** or mint **Sound Effects** slider. Tap the track to jump to a percentage. Release to save and hear a short preview when the recording is ready. Both controls start at 100%. Set either to 0% to silence only that channel. The home speaker and **Mute All** silence both channels without changing your levels. **Unmute** restores them.
+
+On a controller, cycle with LB and RB or move between the sliders with Up and Down. Left and Right adjust the selected slider by five percentage points. A previews it. On a keyboard, use Tab, the arrow keys and Enter.
+
+The first tap starts the soundtrack if sound is enabled. Battle and boss music are about 4 dB louder than in 0.7.1 at the same setting. The menu level is unchanged. Three loops cover menus, battles and bosses. The warning plays 1.5 seconds before each boss attack. A friendly crystal pickup makes a small tick. The chime when that carrier gets home means the delivery has earned crew XP.
 
 ## Play a match
 
@@ -160,9 +164,10 @@ node checks/rail.cjs
 node checks/workshop7.cjs
 node checks/opening.cjs
 node checks/soundperf.cjs
+node checks/volume.cjs
 ```
 
-To time the opening on the same machine, run `node checks/frame-times.cjs old-0.7.0.html Bramble-Ball.html` with the previous game page. Close other tests, reverse the file order between trials and compare several runs. The values measure browser callbacks in milliseconds. Use a phone to check actual touch latency and frame presentation.
+To time the opening on the same machine, run `node checks/frame-times.cjs old-0.7.1.html Bramble-Ball.html` with the previous game page. Close other tests, reverse the file order between trials and compare several runs. The values measure browser callbacks in milliseconds. Use a phone to check actual touch latency and frame presentation.
 
 To test a saved 0.6.0 run with the new gear, run `node checks/workshop7.cjs Bramble-Ball.html old-0.6.0.html`. To verify 0.5.0 pit, ready and relic checkpoints, run `node checks/audio-upgrade.cjs old-0.5.0.html Bramble-Ball.html`. For a cross-version test with a previous HTML file, use `node checks/upgrade.cjs old.html Bramble-Ball.html`. To verify both saved checkpoint types from 0.4.0, also run `node checks/sprint-upgrade.cjs old-0.4.0.html Bramble-Ball.html`.
 

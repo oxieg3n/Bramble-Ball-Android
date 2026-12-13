@@ -249,30 +249,76 @@ function draft(){
     },gold,26)
   }else txt(run?'Battle paused   /   '+sim.cores+(sim.cores===1?' legend core':' legend cores'):'Battle paused during the pick',mid,679,21,paper,'center','b')
 }
+function volumeSlider(channel,x,y,width){
+  const music=channel==='music',label=music?'MUSIC':'SOUND EFFECTS';
+  const col=profile.sound?(music?gold:mint):muted;
+  const value=volumeLevel(channel),at=x+width*value/100;
+  // The hit area extends beyond either stop so a thumb can reach 0 and 100.
+  const hot=hit(x-26,y-39,width+52,78,'volume',label);
+  Object.assign(buttons[buttons.length-1],{channel,start:x,span:width});
+  const active=volumeDrag?.channel===channel;
+  const cy=y-65;
+  if(music){
+    poly([[x-10,cy-10],[x+10,cy-15],[x+10,cy-7],[x-10,cy-2]],col);
+    for(const side of [-1,1]){
+      const X=x+side*8,Y=cy+8-side*2;
+      line([[X,cy-8],[X,Y]],col,4);el(X-5,Y,7.5,5.5,col)
+    }
+  }else{
+    [6,11,16,8,4].forEach((h,i)=>rect(x-17+i*7,cy-h,4,h*2,col))
+  }
+  txt(label,x+31,cy,30,paper,'left','i',width-101);
+  txt(value+'%',x+width+13,cy,32,col,'right','d',80);
+  panel(x-9,y-12,width+18,24,ink,'#56618a',7,2);
+  rect(x,y-6,width,12,'#30395b');
+  if(value)rect(x,y-6,at-x,12,col);
+  for(let i=1;i<10;i++)rect(x+i*width/10-1.5,y-6,3,12,'#090e2459');
+  for(let i=0;i<=10;i++)rect(x+i*width/10-1.5,y+17,3,i%5?5:9,'#7882a4');
+  const grip=active?23:20;
+  slab(at-grip,y-grip-2,grip*2,grip*2+4,active||hot?ivory:col,ink,7,4,3,false);
+  for(let i=-1;i<=1;i++)line([[at+i*6-2,y+8],[at+i*6+2,y-8]],ink,3)
+}
+function pauseAudio(x,w){
+  panel(x+3,209,w,380,ink,ink,21,6);
+  panel(x,202,w,380,'#101831','#6c789f',21,3);
+  panel(x+5,207,w-10,91,'#253459',ink,17,2);
+  tone(x+22,210,w-45,83,ink,.27,8,.2);
+  txt(profile.sound?'AUDIO':'MUTED',x+29,252,38,profile.sound?ivory:red,'left','i',w-239);
+  const bx=x+w-201;
+  const hot=hit(bx,217,184,70,toggleSound,'sound');
+  slab(bx,217,184,70,hot?'#42547e':ink,profile.sound?muted:red,12,2,2);
+  icon('sound',bx+36,252,21,paper);
+  txt(profile.sound?'MUTE ALL':'UNMUTE',bx+116,252,25,ivory,'center','d',106);
+  volumeSlider('music',x+47,398,w-94);
+  line([[x+26,440],[x+w-26,440]],'#384368',2);
+  volumeSlider('effects',x+47,533,w-94)
+}
 function paused(){
-  roar('TIME OUT!',mid,136,82,gold,550,-.043);
-  let x=mid-245;
-  centerButton('RESUME',mid,226,490,85,()=>go(backTo),mint,38);
-  button('FIELD GUIDE',x,336,307,71,()=>guide('pause'));
-  icoButton('sound',x+365,371,toggleSound,35);
-  icoButton('full',x+456,371,fullScreen,35);
+  roar('TIME OUT!',mid,123,82,gold,550,-.043);
+  const x=mid-461,w=420,half=(w-16)/2;
+  button('RESUME',x,202,w,85,()=>go(backTo),mint,38);
+  button('FIELD GUIDE',x,308,w-94,76,()=>guide('pause'));
+  icoButton('full',x+w-38,346,fullScreen,38);
   if(run){
-    button('FIELD ROSTER',x,432,237,69,()=>army('pause'),'',27);
-    button('LEGENDS',x+253,432,237,69,()=>openBook('pause'),'',27)
-  }else centerButton('FIELD ROSTER',mid,432,490,69,()=>army('pause'),'',29);
+    button('FIELD ROSTER',x,407,half,76,()=>army('pause'),'',27);
+    button('LEGENDS',x+half+16,407,half,76,()=>openBook('pause'),'',27)
+  }else button('FIELD ROSTER',x,407,w,76,()=>army('pause'),'',29);
+  let hint;
   if(run){
     if(!sim.players[0].alive){
-      centerButton('FINISH MATCH',mid,526,490,69,()=>{go(backTo);finishBots()},gold);
-      txt('Your collector is out. Finish to bank rewards.',mid,634,22,muted,'center','p');
-      return
+      button('FINISH MATCH',x,506,w,76,()=>{go(backTo);finishBots()},gold);
+      hint='Your collector is out. Finish to bank rewards.'
+    }else{
+      button('SAVE & EXIT',x,506,half,76,home,'',28);
+      button('END RUN',x+half+16,506,half,76,()=>go('leave'),'',28);
+      hint='Resume from the start of round '+run.stage+'.'
     }
-    button('SAVE & EXIT',x,526,237,69,home,'',28);
-    button('END RUN',x+253,526,237,69,()=>go('leave'),'',28);
-    txt(saved?'Resume from the start of round '+run.stage+'.':'Session only. Storage unavailable.',mid,634,22,muted,'center','p');
-    return
+  }else{
+    button('LEAVE MATCH',x,506,w,76,()=>go('leave'),'',29);
+    hint='Leaving forfeits this match’s rewards.'
   }
-  centerButton('LEAVE MATCH',mid,526,490,69,()=>go('leave'),'',29);
-  txt('Leaving forfeits this match’s rewards.',mid,634,21,muted,'center','p')
+  pauseAudio(mid-10,471);
+  txt(saved?hint:'Session only. Storage unavailable.',mid,645,23,muted,'center','p')
 }
 function leave(){
   txt(run?'END THIS GAUNTLET?':'LEAVE THIS MATCH?',mid,225,56,paper,'center','i');

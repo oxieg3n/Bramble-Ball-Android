@@ -1,6 +1,6 @@
 # Bramble Ball • Game design and balance notes
 
-**Revision 0.7.1** • Solo, offline, landscape Android. Quick Battle offers a four-way fight. Missions offer eight individual challenges. Gauntlet gives you a nine-round campaign, a shorter Sprint and an Endless mode for the crew that took the crown.
+**Revision 0.7.2** • Solo, offline, landscape Android. Quick Battle offers a four-way fight. Missions offer eight individual challenges. Gauntlet gives you a nine-round campaign, a shorter Sprint and an Endless mode for the crew that took the crown.
 
 ## Scrapjaw Pit
 

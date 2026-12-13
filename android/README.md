@@ -1,18 +1,18 @@
-# Bramble Ball 0.7.1 for Android
+# Bramble Ball 0.7.2 for Android
 
 This is an Android Studio source project for an offline game. The arena is bundled at `app/src/main/assets/index.html`. Its Java host launches it fullscreen in a hardware-accelerated system WebView. You can play the HTML edition separately while setting up Android. The two editions keep separate local saves.
 
-## Update the 0.7.0 preview and keep your profile
+## Update the 0.7.1 preview and keep your profile
 
-This performance update keeps the Android app ID, signing key and local save location from 0.7.0.
+This audio update keeps the Android app ID, signing key and local save location from 0.7.1.
 
 1. Finish your match and return to the main menu. Note your rank, scrap balance, active rig and equipped parts so you can check them after the update.
-2. **Leave the existing app installed.** Extract the APK if it came in a ZIP. On the same Android device and user profile, open `Bramble-Ball-0.7.1.apk` and choose **Update**. For a first installation, choose **Install**.
+2. **Leave the existing app installed.** Extract the APK if it came in a ZIP. On the same Android device and user profile, open `Bramble-Ball-0.7.2.apk` and choose **Update**. For a first installation, choose **Install**.
 3. Open Bramble Ball and check your profile and all three rigs in the Workshop. An active 0.4.0 Gauntlet continues as a **3-Round Sprint**. Finish it before starting the new nine-round campaign. The green orc launcher icon is unchanged.
 
 If Android reports a conflict, a signature mismatch or an unexpected fresh installation, stop and check which edition is installed. Keep the existing app and its data intact. Uninstalling or clearing storage erases the local profile. The preview has no cloud save and requests no Android backup. After the app process ends, Gauntlet restores the pending pit stop or relic choice, or restarts the current round from its opening. An interrupted quick battle or mission cannot resume.
 
-The supplied previews share `com.oxieg3n.thornshift.preview`, the signing certificate, the local WebView origin `https://appassets.androidplatform.net/` and the save key `thornshift.profile.1`. Version code 8 supersedes version code 7. The Android Studio project uses `com.oxieg3n.thornshift` and a separate signing key. Each install has its own profile. The HTML edition also saves separately. The source archive excludes signing credentials.
+The supplied previews share `com.oxieg3n.thornshift.preview`, the signing certificate, the local WebView origin `https://appassets.androidplatform.net/` and the save key `thornshift.profile.1`. Version code 9 supersedes version code 8. The Android Studio project uses `com.oxieg3n.thornshift` and a separate signing key. Each install has its own profile. The HTML edition also saves separately. The source archive excludes signing credentials.
 
 ## Optional update with Android Platform-Tools
 
@@ -20,7 +20,7 @@ Connect one authorized Android device and open a shell beside the supplied APK. 
 
 ```powershell
 adb devices
-adb install -r Bramble-Ball-0.7.1.apk
+adb install -r Bramble-Ball-0.7.2.apk
 adb shell am start -n com.oxieg3n.thornshift.preview/com.oxieg3n.thornshift.MainActivity
 ```
 
@@ -60,7 +60,8 @@ For macOS or Linux use `sh gradlew :app:assembleDebug`. Run `:app:lintDebug` as 
 
 ## What to test
 
-- Listen on speakers and headphones. Check the three music loops, home and rival damage cues, and the sound switch across launches. Interrupt a boss warning with a pause and a draft.
+- In Pause, drag Music and Sound Effects to different levels. Check the samples, mute each slider separately at zero, toggle Mute All and resume. Restart the app and check both percentages. Test controller adjustments too.
+- Listen on speakers and headphones. Compare the louder battle and boss loops against the unchanged menu level. Check the three music loops, home and rival damage cues, and the sound switch across launches. Interrupt a boss warning with a pause and a draft.
 - Test a paired Android controller. Move with the left stick, point the right stick at a moving rig, fire with RT and check X, B, A, both shoulders and Start. Check disconnect, reconnect, card choice and pause. Test analog triggers and controllers with either Z/RZ or RX/RY right-stick axes.
 - Hold Move and Track together. Sweep both ends of the rail. Check the view remains fixed and the scoring strips, shields and rival decks stay apart. Check a boss warning, a crate drop-off and Quick Reload.
 - Hold Track until the magazine empties. Verify 1.5 seconds of downtime, automatic restart and a manual top-up with a second finger. Confirm that Burst still works during a reload.
@@ -69,13 +70,13 @@ For macOS or Linux use `sh gradlew :app:assembleDebug`. Run `:app:lintDebug` as 
 - Start a Gauntlet run in airplane mode after installing. Check each arena transition and the return to Quick Battle. The arena should load without prompts. Try a long press, drag and a second finger on the active control. Watch for stuck fire and system zoom.
 - Check both landscape rotations, including a screen with a camera cutout. No action buttons should sit behind a cutout. Check that the HUD fits a narrow display and a tablet.
 - Background the app mid-match and return. The match should pause, input should reset and audio should stay quiet until you resume. Repeat with the notification shade and screen lock. End the app process after a pit purchase, at a pending relic choice and during a round. Confirm that purchases persist and restarting the round never duplicates the previous rewards.
-- With sound on, launch a first Quick Battle immediately after opening the app. Hold Move and Track during the countdown. Check input response at FIRE and the first wave of enemies. Repeat in a saved boss round and a second match. Compare 0.7.0 on the same device if available.
+- With sound on, launch a first Quick Battle immediately after opening the app. Hold Move and Track during the countdown. Check input response at FIRE and the first wave of enemies. Repeat in a saved boss round and a second match. Compare 0.7.1 on the same device if available.
 - Complete a match, change a loadout, close and reopen the game. The profile and selected parts should persist. Clear the app's data only on a disposable test profile when testing a clean first launch.
 - Test on the lowest target phone with an up-to-date WebView. Check frame pacing and overheating through several matches. The minimum SDK is a packaging choice. The game still depends on the installed WebView's JavaScript and graphics support.
 
 ## Maintenance
 
-Keep the Android asset synchronized with the standalone game. The Java host reads one UTF-8 document, uses a stable HTTPS origin for local storage and blocks network, filesystem and content-provider loads. The manifest declares no permissions. JavaScript has no native interface. The host forwards numeric controller state through the one-way `bramblepad` event and releases it on focus loss. The browser edition can use the standard Gamepad API. Audio requires a gesture. Keep `window`'s `thornshiftpause` listener idempotent and also observe page visibility. The system Back gesture keeps its normal Android behavior. The project's package name is `com.oxieg3n.thornshift` and the current version is `0.7.1` (code 8). Reserve a release ID and signing process before store submission.
+Keep the Android asset synchronized with the standalone game. The Java host reads one UTF-8 document, uses a stable HTTPS origin for local storage and blocks network, filesystem and content-provider loads. The manifest declares no permissions. JavaScript has no native interface. The host forwards numeric controller state through the one-way `bramblepad` event and releases it on focus loss. The browser edition can use the standard Gamepad API. Audio requires a gesture. Keep `window`'s `thornshiftpause` listener idempotent and also observe page visibility. The system Back gesture keeps its normal Android behavior. The project's package name is `com.oxieg3n.thornshift` and the current version is `0.7.2` (code 9). Reserve a release ID and signing process before store submission.
 
 ## Toolchain and provenance
 

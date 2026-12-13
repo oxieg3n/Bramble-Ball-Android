@@ -1,3 +1,26 @@
+# Bramble Ball 0.7.2 verification
+
+The pause screen now has Music and Sound Effects sliders, each ranging from 0% to 100%. The default menu level stays at 0.31. Regular battles and boss rounds use 0.38 instead of 0.24, an increase of 3.99 dB before the existing limiter. Card picks, boss warnings and result cues still lower the music to 0.105.
+
+## Audio and controls
+
+- The offline Chromium mixer test used the signed APK's game page and real Web Audio buffers. It measured the two output channels separately, checked brief previews, silenced each channel independently, and verified master mute, unmute and the resumed music position.
+- Tests covered a captured touch drag, tapping the endpoints, a simulated Android controller, keyboard input, an interrupted drag and reload. Preferences survived, the live match remained paused and the active Sprint checkpoint stayed unchanged. A preview requires the selected recording to have decoded.
+- The audio playback and startup tests exercised all 22 recordings, including mission and campaign boss warnings, drafts, backgrounding and recovery. I inspected the pause layout on a phone-sized viewport, a narrow tablet and a widescreen layout with master mute and controller focus.
+
+## Regression and packaging
+
+All 95 groups in ten Node suites passed. The browser, ink, opening, reload, rail, controller, Workshop, run and throne checks passed. The upgrade suites preserved a 0.7.1 profile and active checkpoint, 0.4.0 Sprint saves and 0.5.0 pit, ready and relic saves in disposable browser profiles.
+
+The Android preview has version code 9 and the same app ID, signing certificate, icon, local origin and backup policy as 0.7.1. The build passed v2 and v3 signature verification, ZIP alignment and manifest checks. The manifest declares zero permissions. Both assembled pages match the APK asset byte for byte. The ZIP contains one signed APK.
+
+The command-line build reports an existing deprecation warning in the Java host. Physical Android installation, save retention on a phone, speaker and headphone balance, hardware controller input and the Windows Gradle build still need device testing. See [the Android checklist](android/README.md).
+
+## SHA-256
+
+    64ae028287eae71c001e2287d26ba2b50f8c7a215ad4c8dcfea50d3c1d23dc1a  Bramble-Ball-0.7.2.apk
+    2d6deb53dcdc8e2767990634acc6412c61e168a5772f4682b856724fd913d5d2  Bramble-Ball-0.7.2-APK.zip
+
 # Bramble Ball 0.7.1 verification
 
 This preview reduces the work at the start of a match. Nine bundled backdrops and three crew sheets replace most first-frame drawing. The menu can prepare the first pit while idle. The countdown checks input every frame but only redraws when its word, view or controls change. Touch devices render at up to roughly 1.25 million canvas pixels. On dense screens, fine outlines can look slightly softer. The extra artwork increases the signed APK from 5.8 MB to 9.6 MB. Gameplay still runs at 120 fixed steps per simulated second.

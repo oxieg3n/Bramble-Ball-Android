@@ -6,6 +6,14 @@ The 0.7.0 arsenal reuses the 22 original recordings with pitch changes and short
 
 In 0.7.1 the first tap starts the audio context and prioritizes menu, shot and warning sounds. The loader yields between batches of four effects and every 128 KiB of encoded music. It drops obsolete music requests before native decoding if the player changes screens. Run `node checks/soundperf.cjs` to verify the decoded bytes for all recordings and the cancellation path.
 
+## Pause controls in 0.7.2
+
+The mixer has two gain nodes before the existing master and limiter. Music controls the three loops. Sound Effects controls positional cues, UI taps, win and loss recordings, boss warnings and synthesized accents. `profile.musicVolume` and `profile.effectsVolume` are optional integer percentages. Missing or malformed values use 100. A normal read of an older profile adds neither field. `profile.sound` remains the master switch.
+
+The menu gain stays at 0.31. Regular and boss battles use 0.38, up from 0.24, a 3.99 dB increase. The music falls to 0.105 during boss warnings, card picks and result cues. The Music slider multiplies all these values, including the reduced level.
+
+Pausing stops the loop and retains its playback position. Releasing a slider or changing it on a controller plays a short independent sample when the audio is ready. A music sample uses the current decoded track. The preview never starts a download or an extra music decode. Muting, leaving pause and backgrounding stop previews.
+
 ## Recording assignments
 
 | Use | Recording names without the extension |
@@ -35,6 +43,7 @@ python audio_import.py audio
 python assemble.py
 node checks/audio-events.js
 node checks/audio.cjs
+node checks/volume.cjs
 node checks/reload.js
 node checks/reload.cjs
 ```

@@ -1,12 +1,61 @@
 // All recordings live inside the game page. Only a user gesture starts Web Audio.
-// Keep a single decoded music bed and short effects. No audio state enters a save.
+// Keep a single decoded music bed and short effects. Only preferences enter a save.
+const musicLevels={menu:.31,battle:.38,duck:.105};
 let ac=null;
 const mix={
   context:null, master:null, music:null, track:'', loading:'', cached:null, cursor:0,
   target:'', parked:true, buffers:new Map(), pending:new Map(), live:new Set(),
   recent:new Map(), failed:new Set(), warning:null, warningBoss:null, resultUntil:0,
-  blockAt:-1, blockSim:null, pitchIndex:0
+  blockAt:-1, blockSim:null, pitchIndex:0, notes:new Set(),
+  musicGain:null, effectsGain:null, preview:null
 };
+// These optional settings must leave old profiles unchanged until adjusted.
+function volumeLevel(channel){
+  const n=profile[channel+'Volume'];
+  return Number.isInteger(n)&&n>=0&&n<=100?n:100
+}
+function setVolume(channel,percent){
+  if((channel!=='music'&&channel!=='effects')||!Number.isFinite(percent))return;
+  const level=clamp(Math.round(percent),0,100);
+  if(level!==volumeLevel(channel)){
+    stopVolumePreview();
+    profile[channel+'Volume']=level
+  }
+  const bus=mix[channel+'Gain'];
+  if(bus)bus.gain.value=level/100;
+  return level
+}
+function stopVolumePreview(){
+  const sample=mix.preview;
+  if(!sample)return;
+  mix.preview=null;
+  sample.node.stop();sample.node.disconnect();sample.amp.disconnect()
+}
+function previewVolume(channel){
+  stopVolumePreview();
+  if(page!=='pause'||!ac||mix.parked||document.hidden||!profile.sound||
+      (channel!=='music'&&channel!=='effects')||!volumeLevel(channel))return;
+  // An independent one-shot leaves the loop and its saved position alone.
+  // If music has not decoded yet, avoid starting a new decoder while paused.
+  const music=channel==='music';
+  const buffer=music ? mix.cached?.buffer : mix.buffers.get('ui_confirm');
+  if(!buffer)return;
+  const node=ac.createBufferSource(),amp=ac.createGain(),t=ac.currentTime;
+  const len=min(music?.92:.28,buffer.duration),offset=music?min(11,buffer.duration-len):0;
+  const gain=music?musicLevels.battle:soundProfile.ui_confirm[0];
+  node.buffer=buffer;
+  node.connect(amp);amp.connect(mix[channel+'Gain']);
+  amp.gain.setValueAtTime(0,t);
+  amp.gain.linearRampToValueAtTime(gain,t+min(.012,len*.1));
+  amp.gain.setValueAtTime(gain,t+len*.8);
+  amp.gain.linearRampToValueAtTime(0,t+len);
+  mix.preview={node,amp,channel};
+  node.onended=()=>{
+    if(mix.preview?.node===node)mix.preview=null;
+    node.disconnect();amp.disconnect()
+  };
+  node.start(t,offset,len)
+}
 // Gain, minimum interval (seconds), priority. A payoff or warning can take a
 // voice from a crowd effect. Extra orc hits never evict a player cue.
 const soundProfile={
@@ -79,7 +128,13 @@ function enableAudio(){
       limit.attack.value=.003;limit.release.value=.18;
       mix.master=ac.createGain();mix.master.gain.value=.88;
       mix.master.connect(limit);limit.connect(ac.destination);
+      mix.musicGain=ac.createGain();mix.musicGain.connect(mix.master);
+      mix.effectsGain=ac.createGain();mix.effectsGain.connect(mix.master);
       loadEffects()
+    }
+    if(mix.parked){
+      mix.musicGain.gain.value=volumeLevel('music')/100;
+      mix.effectsGain.gain.value=volumeLevel('effects')/100
     }
     mix.parked=false;
     if(ac.state==='suspended'||ac.state==='interrupted')ac.resume().catch(()=>{});
@@ -90,6 +145,9 @@ function stopVoice(v){
   v.node.stop();mix.live.delete(v)
 }
 function clearVoices(){
+  stopVolumePreview();
+  for(const osc of mix.notes)osc.stop();
+  mix.notes.clear();
   for(const v of mix.live)stopVoice(v);
   mix.recent.clear();mix.pending.clear();mix.warning=null;mix.warningBoss=null;
   mix.resultUntil=0
@@ -144,8 +202,8 @@ function sound(id,x=0,scale=1,rate=1,offset=0){
   if(x&&ac.createStereoPanner&&buffer.numberOfChannels===1){
     const pan=ac.createStereoPanner();
     pan.pan.value=clamp(x/15,-.72,.72);
-    amp.connect(pan);pan.connect(mix.master)
-  }else amp.connect(mix.master);
+    amp.connect(pan);pan.connect(mix.effectsGain)
+  }else amp.connect(mix.effectsGain);
   const voice={node,name,priority};
   mix.live.add(voice);
   node.onended=()=>{mix.live.delete(voice);node.disconnect();amp.disconnect()};
@@ -170,13 +228,14 @@ function playTrack(name){
   }
   const src=ac.createBufferSource(),vol=ac.createGain();
   src.buffer=mix.cached.buffer;src.loop=true;vol.gain.value=0;
-  src.connect(vol);vol.connect(mix.master);
+  src.connect(vol);vol.connect(mix.musicGain);
   src.onended=()=>{src.disconnect();vol.disconnect()};
   mix.music=src;mix.volume=vol;mix.track=name;
   mix.since=ac.currentTime-mix.cursor;mix.gain=-1;
   src.start(0,mix.cursor);mix.cursor=0
 }
 function syncAudio(){
+  if(mix.preview&&page!=='pause')stopVolumePreview();
   if(!ac||mix.parked||!profile.sound)return;
   const playing=['countdown','fight','draft'].includes(page);
   const paused=page==='pause'||page==='leave'||(page==='army'&&armyFrom==='pause')||
@@ -192,6 +251,8 @@ function syncAudio(){
   }
   if(paused){
     if(mix.music||mix.target)stopMusic(true);
+    for(const osc of mix.notes)osc.stop();
+    mix.notes.clear();
     for(const v of mix.live)if(!v.name.startsWith('ui_'))stopVoice(v);
     return
   }
@@ -204,7 +265,7 @@ function syncAudio(){
   playTrack(name);
   if(mix.music){
     const duck=page==='draft'||warning||ac.currentTime<mix.resultUntil;
-    const gain=duck ? .105 : playing ? .24 : .31;
+    const gain=duck ? musicLevels.duck : playing ? musicLevels.battle : musicLevels.menu;
     if(gain!==mix.gain){
       mix.volume.gain.setTargetAtTime(gain,ac.currentTime,gain<.2?.055:.18);
       mix.gain=gain
@@ -218,7 +279,9 @@ function note(a,b,t,vol,type='sine',delay=0){
   osc.type=type;osc.frequency.setValueAtTime(a,now);osc.frequency.exponentialRampToValueAtTime(b,now+t);
   env.gain.setValueAtTime(.0001,now);env.gain.exponentialRampToValueAtTime(vol,now+.006);
   env.gain.exponentialRampToValueAtTime(.0001,now+t);
-  osc.connect(env);env.connect(mix.master);osc.start(now);osc.stop(now+t+.01)
+  mix.notes.add(osc);
+  osc.onended=()=>{mix.notes.delete(osc);osc.disconnect();env.disconnect()};
+  osc.connect(env);env.connect(mix.effectsGain);osc.start(now);osc.stop(now+t+.01)
 }
 function combatAudio(e){
   const {type,x,id,text}=e,own=id===0;

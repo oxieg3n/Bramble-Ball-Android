@@ -1,6 +1,6 @@
 # Bramble Ball for Android
 
-**0.7.1** speeds up the start of a match. The game reuses arena and crew art, draws the countdown only when it changes and prepares music in smaller batches.
+**0.7.2** adds separate **Music** and **Sound Effects** sliders on the pause screen. Both remember your levels. Battles and bosses have louder music by default. The menu keeps its previous level.
 
 Drive your collector around the rim from a fixed view. Rivals and bosses move too. Defend your collector, knock the spike into rival gates and escort crystal carriers home. Play against bots offline in Quick Battle, eight missions, Sprint, a nine-round Gauntlet or Endless.
 
