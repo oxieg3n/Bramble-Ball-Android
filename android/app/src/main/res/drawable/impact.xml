@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Offset ink, speed lines and an asymmetric impact burst behind the brass ball. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#26DDCE" android:pathData="M0,0 H108 V108 H0 Z" />
+    <path android:fillColor="#008E94"
+        android:pathData="M54,59 L0,70 V82 Z M54,59 L0,18 V34 Z M54,59 L29,0 H19 Z M54,59 L74,0 H62 Z M54,59 L108,19 V6 Z M54,59 L108,56 V67 Z M54,59 L108,95 V108 Z M54,59 L69,108 H62 Z M54,59 L24,108 H8 Z" />
+    <path android:fillColor="#8FFFE3"
+        android:pathData="M54,56 L0,54 V48 Z M54,56 L25,0 H33 Z M54,56 L49,0 H44 Z M54,56 L108,23 V27 Z M54,56 L108,80 V84 Z M54,56 L46,108 H37 Z M54,56 L0,87 V91 Z" />
+    <path android:fillColor="#101221"
+        android:pathData="M36,38 L28,17 L48,32 L55,4 L63,31 L91,13 L76,40 L96,36 L80,52 L106,66 L76,67 L86,88 L65,77 L58,102 L45,77 L16,94 L30,70 L7,72 L23,57 L3,36 L32,45 Z" />
+    <path android:fillColor="#FFF0C5"
+        android:pathData="M39,38 L33,23 L49,36 L55,11 L62,35 L85,19 L72,43 L90,39 L76,53 L99,64 L73,65 L82,84 L64,74 L58,96 L46,74 L21,89 L34,67 L13,70 L27,56 L10,40 L33,47 Z" />
+    <path android:fillColor="#FF3636"
+        android:pathData="M39,40 L35,28 L50,39 L55,19 L62,38 L81,24 L69,46 L86,41 L73,53 L92,62 L69,63 L78,79 L62,71 L57,88 L47,71 L26,85 L39,64 L18,68 L31,55 L16,43 L35,50 Z" />
+    <path android:fillColor="#BF163B"
+        android:pathData="M36,62 L63,46 L73,54 L84,61 L68,61 L74,75 L61,69 L57,82 L48,68 L32,80 L42,62 L23,67 Z" />
+    <path android:fillColor="#141222"
+        android:pathData="M22,29 L40,44 L24,35 Z M69,20 L64,33 L74,18 Z M80,51 L96,44 L92,49 Z M72,81 L67,74 L67,84 Z M38,80 L31,91 L42,80 Z M23,61 L4,67 L11,60 Z" />
+    <path android:fillColor="#FFF8DA"
+        android:pathData="M29,31 L37,38 L32,37 Z M68,23 L64,35 L69,27 Z M81,50 L93,45 L91,48 Z M22,60 L8,63 L14,60 Z M71,84 L68,78 L69,86 Z" />
+</vector>

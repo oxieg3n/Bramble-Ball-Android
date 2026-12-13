@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The scavenger orc wears a spiked brass helmet. Eight teeth stay within its 66 dp safe circle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:rotation="-13" android:pivotX="54" android:pivotY="54">
+        <!-- The silhouette joins the cast teeth to the ring. -->
+        <path android:fillColor="#101020" android:strokeColor="#101020"
+            android:strokeWidth="1.6" android:strokeLineJoin="round"
+            android:pathData="M54,22 L60,34 L64,36 L76,32 L72,44 L74,48 L86,54 L74,60 L72,64 L76,76 L64,72 L60,74 L54,86 L48,74 L44,72 L32,76 L36,64 L34,60 L22,54 L34,48 L36,44 L32,32 L44,36 L48,34 Z" />
+        <path android:fillColor="#DB651F"
+            android:pathData="M54,26 L59,37 L64,39 L73,35 L69,45 L72,50 L82,54 L72,59 L70,64 L73,73 L64,70 L59,72 L54,82 L49,72 L44,70 L35,73 L38,64 L36,59 L26,54 L36,49 L39,44 L35,35 L44,39 L49,37 Z" />
+        <path android:fillColor="#FFD148"
+            android:pathData="M54,26 L54,39 L48,39 Z M73,35 L64,45 L62,39 Z M82,54 H68 L69,48 Z M73,73 L64,67 L69,62 Z M54,82 L48,69 H54 Z M35,73 L39,62 L45,63 Z M26,54 L39,48 L40,54 Z M35,35 L46,40 L43,44 Z" />
+        <path android:fillColor="#FFFBDF"
+            android:pathData="M54,26 L52,36 L49,36 Z M73,35 L67,40 L64,39 Z M82,54 L72,53 L71,50 Z M35,73 L39,64 L41,66 Z M26,54 L36,50 L36,52 Z M35,35 L44,39 L41,41 Z" />
+        <path android:fillColor="#161224"
+            android:pathData="M54,34 A20,20 0,1 1,54,74 A20,20 0,1 1,54,34 Z" />
+        <path android:fillColor="#FBAC28"
+            android:pathData="M54,36 A18,18 0,1 1,54,72 A18,18 0,1 1,54,36 Z" />
+        <path android:fillColor="#FFDC51"
+            android:pathData="M36,54 C36,42 50,30 65,40 L52,57 L37,60 Z" />
+        <path android:fillColor="#FFF6CA"
+            android:pathData="M36,55 C36,42 48,33 60,37 Q45,37 40,51 Z M39,58 L39,53 L42,50 L41,56 Z M64,40 L67,43 L66,44 L63,42 Z" />
+        <path android:fillColor="#BC4A22"
+            android:pathData="M39,63 Q63,72 70,47 C76,65 54,82 39,63 Z" />
+        <path android:fillColor="#FFCC3E"
+            android:pathData="M45,69 Q63,73 71,56 Q68,67 57,70 Q50,72 45,69 Z" />
+        <path android:fillColor="#151221"
+            android:pathData="M54,40 A14,14 0,1 1,54,68 A14,14 0,1 1,54,40 Z" />
+        <!-- Rivet shadows and highlight glints -->
+        <path android:fillColor="#1F1622"
+            android:pathData="M52,38 L54,36.5 L56,38 L54,39.5 Z M68,54 L70,52 L72,54 L70,56 Z M38,52 L40,54 L38,56 L36,54 Z M52,70 L54,68 L56,70 L54,72 Z" />
+        <path android:fillColor="#FFF9DC"
+            android:pathData="M52,38 L54,36 L56,38 Z M68,54 L70,52 L72,54 Z M36,54 L38,52 L40,54 Z M52,70 L54,68 L56,70 Z" />
+        <!-- A chipped enamel orc crest, riveted onto the brass. -->
+        <path android:fillColor="#151221" android:strokeColor="#151221" android:strokeWidth="2.3" android:strokeLineJoin="round"
+            android:pathData="M43,49 L40,44 L46,46 L50,43 L59,42 L63,47 L70,45 L65,54 L64,62 L57,67 L49,66 L44,61 L43,55 L37,45 Z" />
+        <path android:fillColor="#13826C"
+            android:pathData="M44,51 L39,46 L47,49 L48,45 L58,43 L63,48 L69,46 L63,55 L63,61 L57,65 L50,65 L45,61 Z" />
+        <path android:fillColor="#8CE642"
+            android:pathData="M44,51 L38,46 L46,48 L49,44 L58,43 L61,48 L69,46 L62,52 L59,53 L60,55 L57,56 L50,56 L48,54 L44,54 Z M45,58 L58,57 L60,60 L56,64 L50,64 L46,61 Z" />
+        <path android:fillColor="#DCF56D"
+            android:pathData="M38,46 L46,48 L49,44 L56,43 L51,46 L48,50 Z M54,52 L56,55 L51,54 Z M46,60 L49,62 L56,62 L53,64 L50,64 Z" />
+        <path android:fillColor="#151221"
+            android:pathData="M44,47 L53,51 L51,55 L47,54 Z M55,51 L65,47 L61,54 L57,55 Z M49,56 L52,55 L53,57 Z M55,57 L56,55 L59,56 Z M44,56 Q54,60 64,55 L61,61 L56,60 L54,61 L50,60 L46,61 Z" />
+        <path android:fillColor="#FFF6BD"
+            android:pathData="M47,50 L51,52 L50,53 L48,53 Z M57,52 L62,50 L60,53 L58,53 Z" />
+        <path android:fillColor="#FFF9DC" android:strokeColor="#151221" android:strokeWidth="1.1" android:strokeLineJoin="round"
+            android:pathData="M49,59 Q45,58 43,53 Q42,62 48,62 Z M58,59 Q62,58 65,52 Q66,62 59,62 Z" />
+        <path android:fillColor="#D94B2B" android:pathData="M55,43 L58,43 L56,46 L58,46 L53,50 L55,47 L53,47 Z" />
+        <path android:fillColor="#151221" android:pathData="M49,46 L52,48 L48,47 Z M61,46 L58,48 L60,45 Z" />
+    </group>
+    <!-- Star glint, slightly beyond the upper left edge of the casting. -->
+    <path android:fillColor="#FFFBE0" android:strokeColor="#151221" android:strokeWidth="0.85" android:strokeLineJoin="round"
+        android:pathData="M40,30 Q40,39 47,40 Q39,40 38,48 Q38,41 30,40 Q38,39 40,30 Z" />
+</vector>

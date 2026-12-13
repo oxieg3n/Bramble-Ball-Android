@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bramble Ball</string>
+    <string name="game_error">Could not open the arena. Reopen Bramble Ball. If the problem continues, check that Android System WebView is up to date and the app contains the game file.</string>
+    <color name="ink">#090D1D</color>
+    <color name="mint">#56FFDB</color>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ink</item>
+        <item name="android:colorAccent">@color/mint</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

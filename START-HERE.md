@@ -1,0 +1,125 @@
+# Bramble Ball • The Gauntlet
+
+**Offline Android preview 0.5.0** • December 13, 2026
+
+Knock the orange spike into rival collectors. Only the spike can take HP from a collector. Protect the orcs bringing crystals home to earn upgrades. The last collector standing wins.
+
+**For a first game**, try **Missions → First strike → Deploy** for a duel against Zoggin, or **Quick Battle** for a four-way brawl. Open **Gauntlet** to take your crew through three acts, forge legendary units and challenge Gorruk for the crown.
+
+## Install or update
+
+If the APK came in a ZIP, extract it first. Open **Bramble-Ball-0.5.0.apk** on Android 8.0 or newer with a current system WebView. **Leave the earlier preview installed and choose Update.** If Android unexpectedly offers a fresh install or reports a conflict, keep your existing app and data intact. See android/README.md. A first-time player can choose Install.
+
+Look for the green orc inside a brass spiked ball. Check your three rigs, branch choices, rank, scrap, mission clears and purchases after updating. An unfinished 0.4.0 Gauntlet continues as a **3-Round Sprint** with 40 bolts for each round already cleared. Finish that Sprint or use **Pause → End Run → Leave** during the fight to free the save slot for a new campaign.
+
+Earlier Bramble Ball and Thornshift previews use the same Android profile. From Thornshift 0.1.0, the three mounts move to the front row of Rig 1 in columns 1, 3 and 5. The other two rigs start with default layouts.
+
+The APK and browser game keep separate local saves. Browser storage can vary by file path. Clearing storage or uninstalling erases the save. If you see **Session only**, keep the game open. Progress may be lost on exit.
+
+## Play a match
+
+1. Hold **Track** to follow the spike and fire. Drag on the arena to aim manually. Keep one finger on Track and aim with another to pick off a courier. Lift the aiming finger to follow the spike again.
+2. Your orcs wear mint. Tap **Left**, **Mid** or **Right** to reinforce a lane on the next wave. When an orc breaches a gate, the rival’s launchers jam. Send the spike through the gap.
+3. Use **Burst** when the spike gets close. An overloaded red spike goes through guards and shields. **KRAK!** marks a goal and **CLANG!** signals a block.
+4. Fallen orcs drop crystals. Watch for a diamond over a carrier and clear its route home. A purple gem and number show what arrived. At six crew energy, play pauses for your first choice of three cards. Hold Track again after choosing.
+5. Choose a **Path** to make your specialist bigger and give it a new ability. Take the matching **Fusion** to evolve it. Check your choices under **Pause → Field Roster**.
+6. The arena shrinks after knockouts. If you fall first, watch the bots finish or tap **Skip**. Finish the match to bank rank XP and scrap.
+
+On desktop, drag to aim, hold Space to track, press E for your active power, use 1–3 to reinforce a lane or choose a card, and press Escape to pause or go back.
+
+## Choose a run
+
+Pick your rig in **Workshop** and starting specialist in **Army**. A run uses a copy of that setup. You can still edit rigs, play Quick Battle or take on Missions without changing your saved crew.
+
+| From Gauntlet | What to expect |
+| --- | --- |
+| **Start Gauntlet** | Nine rounds. Browse the three Act tabs to preview the fights. Everyone starts in Scrapjaw Pit. |
+| **3-Round Sprint** | Two brawls and a duel with Grindmaw. A shorter way to try the shop and forge a Legend. |
+| **Endless** | Unlock by claiming Gorruk’s crown. Start at the round 10 Pit Stop with your last crowned crew. The last six arenas repeat with tougher enemies. |
+
+### Know what you’re earning
+
+| Resource | What to do with it |
+| --- | --- |
+| **Crystals** | Any team can grab a loose pile. Only a delivery gives crew energy toward your next card. A fallen courier spills its load. |
+| **Bolts** | Spend these at **Pit Stop → Shop** on Sprocket’s Scrap Truck. Purchases and unused bolts travel with this crew. |
+| **Legend cores** | Buy one for 40 bolts or win one from a campaign boss. Spend a core on a **Forge!** card once you have the recipe. |
+| **Scrap and rank XP** | Every finished round pays your permanent profile. Rank opens new equipment and raises your power budget. Spend scrap in Workshop to unlock parts for all rigs. |
+
+### Make your first Legend
+
+1. Start with **Rig 1 • Infantry**. Pick **Cleave** or **Frenzy** for your Brute and then **Bloodstone** to turn it into a War Chief.
+2. At the Pit Stop, tap **Shop**, select **Legend Core**, then **Buy** if you have 40 bolts. Return with **Back to Pit**. In the nine-round campaign, defeating Grindmaw also earns you a core.
+3. Take the **Ironhide** crew card. With War Chief, Ironhide and a core ready, look for **Ironjaw Colossus → Forge!** in a level-up draft. The Colossus pounds nearby foes. Each forge costs one core.
+4. Open **Legends** from Gauntlet, a Pit Stop or a paused run to see all six recipes. The book remembers discoveries. You build the actual units afresh on a new campaign or Sprint.
+
+### Use your pit stops
+
+The pit repairs up to two HP automatically. Your crew keeps its level, energy toward the next card, recruits, paths and evolutions. Visit the shop before starting the next fight. A **Patch Job** costs 17 bolts and repairs up to two more HP. With a healthy collector, try **Fresh Hand** for 14 bolts to reroll a draft or pay 28 bolts for a **Loan Mount**. It adds a Hammer to an empty slot for the next round.
+
+Choose a free perk and tap **Fight Round** or **Face** the boss. **Pit Armor** adds one current HP and raises your maximum by one. **Dart Escort** adds a Dart to the roster. **Crystal Mill** adds 25% crew energy per delivery. A returning rival may have learned from your last fight. Check their grudge and new ability on the pit poster.
+
+### Get through the three acts
+
+| Act | What to watch for |
+| --- | --- |
+| **1 • Scrapjaw** | Build your crew in Scrapjaw Pit and Iron League. Against **Grindmaw**, wait for the Redline smash, then tap Burst when the spike is in reach. During Raid, pick off the crystal thieves. |
+| **2 • Badlands** | Escort carriers past poison scavengers in Toxic Wasteland. Jam an armored flank at Rustbone Fortress. The **Scrap Butcher** curves the spike toward alternating sides with Hook. Cleave cuts a path through your orcs. |
+| **3 • The Throne** | Clear the electric bots in Thunder Dome and bring your Legends to Black Forge. Save Burst to break **Gorruk’s** Gravity pull. During Stampede, Riders charge down every lane. |
+
+Bosses alternate two moves and enrage at half health. Each boss win pays an extra **100 scrap and 25 rank XP**. Sprint ends at Grindmaw. In the campaign, choose one relic after each boss. When Gorruk falls, pick your final relic and tap **Claim the Crown**. Tap **Play Endless** to bring it into round 10.
+
+## Take a break or start over
+
+One local checkpoint serves the campaign, Sprint and Endless. Open **Gauntlet** to return to it.
+
+| Action | What happens |
+| --- | --- |
+| Pause → Resume | Continue the live fight while it stays in memory. |
+| Pause → Save & Exit | **Resume Round** starts the round over with your saved crew and equipment. You lose progress within the interrupted attempt. |
+| Pit Stop → Save & Exit | Return to the same perk choice. Confirmed shop purchases stay bought. Change the highlighted perk until the next fight starts. |
+| Back from Boss Loot | Return to the pending relic choice. Select the relic and confirm to continue. |
+| Pause → End Run → Leave | Discard the active crew and checkpoint. Keep banked profile rewards, discoveries and your last crowned crew for Endless. |
+
+A knockout clears the checkpoint. If bots are still playing, tap **Skip** or **Pause → Finish Match** to bank that round’s rewards. Quick Battle and Missions have no restart checkpoint.
+
+## Build a collector
+
+1. Open **Workshop**. Tap a rig number to load and activate it. Each saves its own grid, ammo, active power, passive bonus and specialist.
+2. Tap one of the 15 mounts, a part and **Fit Part** or **Buy & Fit**. Drag an owned part to place it directly. Drag a mounted part to swap positions. **Remove** clears the selected mount. **Undo** restores the previous layout and keeps purchases.
+3. The top row faces the arena. A shield covers its column. A Relay speeds up launchers directly above, below or beside it. Gold lightning marks show connections. Tap **View Rig** to inspect your setup from behind.
+4. Keep one to four launchers within the power budget. Rank 1 gives you 15 power, rising to 24 by rank 6. Choose any of six starting branches in **Army**. Others can join through Recruit cards.
+
+| Starter rig | Try this |
+| --- | --- |
+| 1 • Infantry | The Relay boosts the Pulse and Repeater. Try the Ironjaw Colossus recipe above. |
+| 2 • Scavenging | Get Fleetfoot for fast returns or Cutpurse to shake cargo loose. Add Lodestone to scoop up extra crystals on the way home. |
+| 3 • Engineering | Two Hull plates protect the collector. Pick Rampart so the Smith can turn back the spike, then Forge Bell for group repairs. |
+
+## Source and tests
+
+Open Bramble-Ball.html locally to play in a browser. The Android asset at android/app/src/main/assets/index.html is identical. To change the game, edit game/ and run these commands from the extracted root.
+
+```powershell
+python assemble.py
+node checks/simtest.js
+node checks/expansion.js
+node checks/gauntlet.js
+node checks/campaign.js
+node checks/forge.js
+```
+
+The assembler uses Python 3.9 or newer and its standard library. The simulation suites use Node’s built-ins. For the optional touch, artwork and run checks, use Playwright with Chromium. In PowerShell, set `$env:CHROME` to the path of an installed Chromium executable if needed.
+
+```powershell
+node checks/browser.cjs
+node checks/ink.cjs
+node checks/run.cjs
+node checks/throne.cjs
+```
+
+For a cross-version test with a previous HTML file, use `node checks/upgrade.cjs old.html Bramble-Ball.html`. To verify both saved checkpoint types from 0.4.0, also run `node checks/sprint-upgrade.cjs old-0.4.0.html Bramble-Ball.html`.
+
+- GAME-DESIGN.md covers rules, shop prices, boss attacks, relics, legendary recipes, equipment, missions and balance values.
+- android/README.md explains the packaged preview and building the separate Android Studio edition. That edition uses its own app ID and signing key. Signing credentials are excluded.
+- VERIFICATION.md records tests and remaining phone checks. AGENTS.md and NEXT-SESSION.md describe how to continue development.

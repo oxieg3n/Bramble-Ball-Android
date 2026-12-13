@@ -1,0 +1,218 @@
+# Bramble Ball 0.5.0 • Verification
+
+The signed Android preview retains the existing com.oxieg3n.thornshift.preview application ID and save location. Version code 5. The Android Studio project uses a separate application ID. See android/README.md for the build steps.
+
+## What passed
+
+- The signed preview uses Android version code 5. The app ID, v2 and v3 signatures, certificate, ZIP alignment, DEX, adaptive icon and local WebView origin passed the preview packaging checks against version code 4. The packaged manifest requests zero permissions and disables Android backup. The APK ZIP contains a single APK, which matches the signed file byte for byte.
+- The page extracted from the 0.5.0 APK, the Android asset and the standalone page are identical. The source archive omits private keys. I extracted it into a separate directory and rebuilt the standalone and Android pages to verify the files match.
+- All 60 simulation test groups passed. These cover fixed-step mechanics, mission and arena bots, the original Gauntlet, the nine rounds of the campaign, the first Endless rematch, six legendary forms and nine relics. Individual abilities are tested with small controlled scenarios. Full seeded replays use ordinary game inputs. These runs do not establish a general win rate.
+- Offline Chromium verified the controls, local saves, drag and drop, multi-touch, all eight missions and Sprint. A separate test loaded the game extracted from the signed APK, used touch menus, held Track and picked cards with the battle clock accelerated. A starter rig completed all nine rounds, saw all six campaign boss abilities, forged three legendary types, banked the three boss rewards and reopened each boss loot choice. It claimed the crown and took the winning crew into Endless. A disposable copy of an earned pit save covered the remaining shop items.
+- Disposable browser profiles from 0.1.0, 0.2.0, 0.3.0 and 0.4.0 were upgraded by replacing the old extracted APK page at the same path. Each earned a mission win and purchased a Hammer. All three-rig saves included edited rigs and different branches. For 0.4.0, two additional tests restored actual Gauntlet checkpoints at a pit and a round start as Sprints, keeping the crew, inventory, health, seed and perk.
+- Preview images and video show scripted browser gameplay. The video uses cuts to highlight individual encounters and uses the built-in sound effects. The final packaging pass adjusts pit labels for small screens, singular labels and the count of inherited legendary crew in Endless.
+
+## Remaining Android checks
+
+A hardware phone and Android emulator were unavailable. Physical update behavior, phone performance, app switching, Android audio and WebView storage retention need device checks. The preview was built with Android command-line tools. The Windows PowerShell and Gradle pipelines have not been exercised here. Android compilation emitted a deprecation notice for the compatibility code. Preview signing credentials are excluded.
+
+## SHA-256 digests
+
+    0b4be22b7be1af8ac9eed2a843c84b83f5adde67d032b3ee023e728787fb1a00  Bramble-Ball-0.5.0.apk
+    4ade713ad17f97dfe8af21ea11f02cea81962967f3538585a555fb00ae9c78c4  Bramble-Ball-0.5.0-APK.zip
+    9ade171ce70c12d30286f90a2be2c50ea688cc3a9a819a03c2de7d87b2fe475b  Bramble-Ball-0.5.0.html
+
+## Core simulation
+
+```text
+PASS Stable physics with 30 and 120 Hz frame schedules
+PASS Mounted shields cover only their own third and recharge
+PASS Loose ammo cannot score. Core can bank off neutral rail
+PASS Core contact, Ward interception and long-rally overload
+PASS Launcher offsets, ammunition, passives and active cooldowns
+PASS Shared lanes, reinforced wave, no collector damage on breach
+PASS Rostered units push a lane without direction from the player
+PASS 4 to 3 to 2 animated contractions, new routes and one winner
+PASS Human knockout freezes the crew while bots finish both contractions
+PASS Only banking earns XP. A courier must physically return before upgrading
+PASS A killed runner spills cargo and own crystals. Rivals can take the stack
+PASS A loose crystal can be contested. It is collected exactly once
+PASS Unbanked cargo survives contractions. Eliminated carriers drop it
+PASS Draft freezes play. Each recipe works in either order and survives respawn
+PASS Each boss announces and performs its own special
+arena leading win 69s 4 drafts 27 peak units first draft 5.4s 56 banked
+duel leading win 17s 1 drafts 12 peak units first draft 12.8s 12 banked
+boss leading win 21s 1 drafts 13 peak units first draft 5.5s 16 banked
+boss2 leading win 33s 2 drafts 17 peak units first draft 4.6s 30 banked
+arena idle loss 136s 5 drafts 26 peak units first draft 7.2s 85 banked
+PASS Seeded full matches in all modes reach terminal states
+```
+
+## Workshop and army
+
+```text
+PASS Grid copy, five columns, three rows, launch sites and AI legacy rigs
+PASS Shield cells protect their own fifth with independent recharge
+PASS Plates, coolers, mills and passive multipliers stack only at deposit
+PASS Orthogonal relays speed shots, including stacked bonuses, without row wrap
+PASS Beacon and nest units are permanent and accept specialization upgrades
+PASS Coils boost returning carriers only near home
+PASS A prism targets only nearby enemy orcs and never pushes the ball
+PASS Six branches, twelve exclusive paths, capstones and retained respawn state
+PASS Brute frenzy or cleave, with melee healing after War Chief
+PASS Mechs resist damage or double-fire. Walker bolts deal splash
+PASS Smith guard or sentry, plus group repairs from Forge Rig
+PASS Faster cargo or physical theft, extra piles collected by Vault Hauler
+PASS Beast trample or long jam. Stampede damages units but leaves the gate intact
+PASS Captain movement and offensive or defensive aura, plus Marshal reinforcement
+PASS An early recruit can specialize before the first orc takes its capstone
+Brute Frenzy win 100s 6 cards 5.6s first 139 crystals
+Brute Cleave win 98s 6 cards 5.6s first 140 crystals
+Mech Carapace win 92s 6 cards 4.9s first 118 crystals
+Mech Double tap win 99s 7 cards 4.9s first 163 crystals
+Smith Rampart win 65s 5 cards 6.9s first 84 crystals
+Smith Sentry win 65s 5 cards 6.9s first 106 crystals
+Runner Fleetfoot win 123s 8 cards 8.1s first 206 crystals
+Runner Cutpurse win 108s 7 cards 8.1s first 171 crystals
+Rider Gate crash win 105s 6 cards 6.8s first 136 crystals
+Rider Trample win 94s 6 cards 6.8s first 115 crystals
+Captain War drums loss 163s 10 cards 7.4s first 291 crystals
+Captain Honor guard win 135s 9 cards 7.4s first 249 crystals
+PASS All twelve paths finish real arena matches and reconcile their XP
+```
+
+## Gauntlet simulation
+
+```text
+PASS Quick matches ignore stage perks. Stage one retains normal arena physics
+PASS Stage two collects three fresh elite crews and leaves the human rig alone
+PASS Crew snapshots detach completely and transport only permanent units
+PASS Plates, mills and escorts are cumulative with no duplicate grants or healing
+PASS Grindmaw alternates two fully telegraphed powers, doubles raids and strengthens Redline
+Stage 1 seed 1 time 127.1 HP 5 level 9 banked 216 permanent orcs 6
+Stage 2 seed 3 time 136.2 HP 5 level 14 banked 256 permanent orcs 8
+Stage 3 seed 1 time 127.2 HP 1 level 19 banked 234 permanent orcs 9
+PASS Rig 1 clears all three stages without a heal, perk, or injected reward
+```
+
+## Nine rounds and Endless
+
+```text
+PASS Exact stage, looping zone, every third boss, bounded enemy scaling
+PASS One returning rival. Shell toughens, Scout gathers, Shock reloads
+PASS Poison attacks orcs. Stolen crystals stay on the ground until collected
+PASS Rustbone armor, Thunder chain bolts, Black Forge inherited evolutions
+PASS Very large swarm stacks still allow reaction time and respawn delays
+PASS Butcher curves the spike and fans bolts. Burst cancels the hook
+PASS Gorruk pulls the spike. One charge per lane becomes two at half HP
+Stage 1 seed 1 seconds 127.1 HP 5 crew level 9
+Stage 2 seed 3 seconds 136.2 HP 7 crew level 14
+Stage 3 seed 1 seconds 127.2 HP 4 crew level 19
+Stage 4 seed 4 seconds 129.9 HP 6 crew level 24
+Stage 5 seed 5 seconds 124.3 HP 7 crew level 29
+Stage 6 seed 6 seconds 109.9 HP 8 crew level 36
+Stage 7 seed 7 seconds 106.0 HP 9 crew level 50
+Stage 8 seed 8 seconds 151.4 HP 7 crew level 71
+Stage 9 seed 9 seconds 113.0 HP 8 crew level 89
+Stage 10 seed 10 seconds 137.7 HP 8 crew level 102
+PASS Seeded starter rig clears nine zones and the first endless rematch
+```
+
+## Legends and relics
+
+```text
+PASS Ironjaw Colossus recipe, carry and ability
+PASS Walking Artillery Fortress recipe, carry and ability
+PASS Fortress Crusher recipe, carry and ability
+PASS Storm Titan recipe, carry and ability
+PASS Goblin Loot Convoy recipe, carry and ability
+PASS Armored Battle Mammoth recipe, carry and ability
+PASS Rerolls are seeded, distinct, limited and leave progression unchanged
+PASS Quick Hands survives a pit stop and only accelerates friendly action timers
+PASS Iron Jaw blocks a physical goal, recharges and yields to overload
+PASS Furnace Heart blasts nearby enemies only on the tenth kill
+PASS Raider’s Horn and Storm Crown add temporary reinforcements each wave
+PASS Sawhide protects friendly carriers only. Loot Magnet multiplies delivered XP once
+PASS Scrap Cleaver boosts every split launcher shot and preserves ball impulse
+PASS War Drum, Loot Magnet and Iron Oath rebuild once across repeated loads and respawns
+```
+
+## Controls and missions
+
+```text
+PASS legacy profile conversion, local backup, inventory and persistence
+PASS rearrange, preview, validate, undo, choose branches and persist three independent rigs
+PASS real browser touch events, simultaneous track, lane, active, manual aim, pause and resume
+PASS real card draft, keyboard lane isolation, last collector and offline career save
+PASS portrait input transform and mission deployment
+Mission, seed, delivered [[0,100,81],[1,100,188],[2,100,188],[3,100,188],[4,100,81],[5,100,188],[6,100,95],[7,100,63]]
+PASS all missions, unlocks, single purchase, no page errors or HTTP requests
+```
+
+## Sprint replay
+
+```text
+PASS round clear, single payout, repairs, pit reload, independent Workshop rigs and Quick Battle, complete crew carryover
+PASS saved round restart, paid stages, two armor perks, both boss powers and rage, single champion bonus and final persistence
+PASS forfeit confirmation, defeat clears checkpoint, fresh quick match after run
+PASS offline run with no external requests or script errors
+```
+
+## Nine-round browser replay
+
+```text
+Round 1 outcome, seconds, HP, level, legends, scrap ["win",95,5,8,0,143]
+PASS one-time shop purchase, checkpoint reload, saved core and run currency
+Round 2 outcome, seconds, HP, level, legends, scrap ["win",145,5,14,1,347]
+Round 3 outcome, seconds, HP, level, legends, scrap ["win",101,7,18,1,639]
+Round 4 outcome, seconds, HP, level, legends, scrap ["win",181,2,24,2,923]
+PASS repairs, Quick Hands, extra Wisp, temporary Hammer, reroll token and crate on a separate copy of the earned checkpoint
+Round 5 outcome, seconds, HP, level, legends, scrap ["win",124,1,28,2,1113]
+Round 6 outcome, seconds, HP, level, legends, scrap ["win",90,2,31,2,1379]
+Round 7 outcome, seconds, HP, level, legends, scrap ["win",119,2,41,3,1627]
+Round 8 outcome, seconds, HP, level, legends, scrap ["win",149,3,54,3,2024]
+Round 9 outcome, seconds, HP, level, legends, scrap ["win",89,4,63,3,2427]
+PASS all nine rounds, rival Moglash, legendary draft, six boss powers, rage, three saved relic screens, one crown and three payouts
+PASS crowned roster, Endless launch and relaunch, permanent rival memory, blank new run and no network or script errors
+```
+
+## Art and layouts
+
+```text
+PASS title, cover art, 216 distinct crew variants with intact edges and working cache
+PASS four phone and tablet layouts, both bosses, control bounds and offline artwork
+```
+
+## 0.1.0 three mounts
+
+```text
+PASS prior1.html Thornshift • Scrap League duel, Hammer purchase, Bramble Ball migration and rig switches with reload
+Preserved 165 XP, 71 scrap, 1 win, mission 0 and 7 original unlocks
+```
+
+## 0.2.0 rigs
+
+```text
+PASS prior2.html Thornshift • Scrap League duel, Hammer purchase, Bramble Ball migration and rig switches with reload
+Preserved 163 XP, 60 scrap, 1 win, mission 0 and 10 original unlocks
+```
+
+## 0.3.0 rigs
+
+```text
+PASS prior3.html Bramble Ball • Scrapjaw Pit duel, Hammer purchase, Bramble Ball migration and rig switches with reload
+Preserved 163 XP, 60 scrap, 1 win, mission 0 and 10 original unlocks
+```
+
+## 0.4.0 rigs
+
+```text
+PASS prior4.html Bramble Ball • Scrapjaw Pit duel, Hammer purchase, Bramble Ball migration and rig switches with reload
+Preserved 163 XP, 60 scrap, 1 win, mission 0 and 10 original unlocks
+```
+
+## 0.4.0 Gauntlet recovery
+
+```text
+PASS original 0.4.0 Pit Stop restores the same Sprint crew, Mill, rig, seed, profile balances and 40 bolts
+PASS original 0.4.0 round start restores the same Sprint crew, Mill, rig, seed, profile balances and 40 bolts
+```

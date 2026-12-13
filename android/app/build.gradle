@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.oxieg3n.thornshift'
+    compileSdk 36
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'com.oxieg3n.thornshift'
+        minSdk 26
+        targetSdk 36
+        versionCode 5
+        versionName '0.5.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+def gamePage = layout.projectDirectory.file('src/main/assets/index.html')
+def checkGame = tasks.register('verifyGamePage') {
+    inputs.file(gamePage)
+    doLast {
+        if (gamePage.asFile.length() == 0) {
+            throw new GradleException('The packaged game page is empty.')
+        }
+    }
+}
+tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn(checkGame) }
