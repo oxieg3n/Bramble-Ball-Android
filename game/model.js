@@ -130,7 +130,7 @@ function collector(p,project=P,show=false) {
     for(let i=0;i<15;i++){
       const id=p.grid[i],row=floor(i/5),off=(i%5-2)*1.30;
       const z=1.98-row*.94,alt=.46+row*.075;
-      const {to,hull,bolt}=parts(off,0,z);
+      const {to,hull,stripe,bolt}=parts(off,0,z);
       hull(1.24,.91,0,0,alt,.13,'#384269','#09091d',.12);
       if(!id){
         hull(1.09,.76,0,0,alt+.14,.03,'#4d6084','#192338',.13);
@@ -142,6 +142,91 @@ function collector(p,project=P,show=false) {
       const col=modules[id][2],h=alt+.16;
       const lit=p.relays?.[i]||id==='relay'&&p.grid.some((v,n)=>gun(v)&&neighbors(i,n));
       hull(1.16,.84,0,0,h,.23,lit?'#ffcc46':'#a3b4c3',lit?'#e1712b':'#424f77',.16);
+      if(id==='venom'||id==='frost'||id==='tesla'||id==='flame'){
+        const auto=id==='tesla'||id==='flame',delay={venom:.85,frost:.44,tesla:1.08,flame:.39}[id];
+        const kick=clamp((p.reload[i]-delay+.18)/.18,0,1);
+        const yaw=auto?p.turretYaw?.[i]||0:p.aim-off*.057;
+        const r=parts(off,yaw,z-kick*.18),v=h+.34+row*.10;
+        const dark=tint(col,-.48),ice=tint(col,.65);
+        r.hull(1.1,.79,0,0,h+.21,.32,col,dark,.23);
+        r.hull(.89,.74,0,0,h+.54,.19,rigSteel,black,.19);
+        if(id==='venom'){
+          // A fat mortar, raised in steps and charged with luminous goo.
+          for(let j=0;j<4;j++){
+            const rim=j===3;
+            r.hull(rim?1:.77,.52,0,.36+j*.34,v+.155*j,.56,rim?col:j%2?cream:metal,rim?dark:j%2?rigSteel:metal,.13);
+          }
+          r.hull(.68,.32,0,1.37,v+1.03,.04,black,metal,.12);
+          r.hull(.4,.2,0,1.37,v+1.08,.03,col,dark,.09);
+          const [X,Y,S]=r.to(0,-.11,h+.85);
+          disc(X,Y,.322*S,col,black,sw*1.4);
+          disc(X-S*.094,Y-S*.085,.092*S,ice);
+          for(let side of [-1,1])r.bolt(side*.46,.1,h+.58,.062)
+        }else if(id==='frost'){
+          // Twin conducting rails and a glowing single crystal.
+          for(let side of [-1,1]){
+            r.hull(.22,1.76,.34*side,.8,v,.46,metal,black,.05);
+            r.hull(.125,1.33,.34*side,1.03,v+.48,.075,col,dark,.05);
+            r.hull(.29,.33,.34*side,1.4,v+.03,.55,ice,dark,.06)
+          }
+          const A=r.to(0,1.99,v+.43),B=r.to(.248,.61,v+.37),C=r.to(0,.33,v+.56),D=r.to(-.248,.61,v+.37);
+          poly([A,B,C,D],col,ink,sw);poly([A,C,D],ice);
+          checkers(r.to,0,-.025,h+.75,.65,.38)
+        }else if(id==='tesla'){
+          for(let j=0;j<4;j++){
+            r.hull(.36,.31,0,0,v+.26+j*.214,.23,metal,dark,.08);
+            r.hull(.87,.59,0,0,v+.40+j*.214,.076,j%2?col:ice,dark,.16)
+          }
+          const [X,Y,S]=r.to(0,0,v+1.35);
+          glow(X,Y,.78*S,col,.5+kick*.38);
+          disc(X,Y,S*.245,col,black,sw);disc(X-S*.045,Y-S*.076,S*.128,ice);
+          for(let side of [-1,1]){
+            const end=r.to(.43*side,0,v+.75);
+            rigArc(X,Y,end[0],end[1],col,sw*.87)
+          }
+        }else{
+          r.hull(.46,1.42,0,.71,v+.17,.39,rigSteel,metal,.09);
+          r.hull(.76,.72,0,1.21,v+.14,.53,col,dark,.11);
+          r.stripe(0,1.21,v+.69,.55,.48,2);
+          for(let side of [-1,1])r.hull(.28,.77,side*.38,-.04,v+.06,.54,col,dark,.089);
+          const [X,Y,S]=r.to(0,1.69,v+.43);
+          furnaceJet(X,Y,S*(.13+.16*kick),S*(.25+.49*kick),i)
+        }
+        if(!auto&&kick>.22){
+          const [X,Y,S]=r.to(0,id==='venom'?1.52:2.02,v+(id==='venom'?1.17:.42));
+          rigFlash(X,Y,S*kick*.56,col,yaw)
+        }
+        continue
+      }
+      if(id==='drum'||id==='loader'||id==='reserve'||id==='hauler'){
+        const dark=tint(col,-.56),top=h+.73;
+        hull(1.06,.75,0,0,h+.23,.42,col,dark,.12);
+        hull(.86,.64,0,0,h+.65,.07,black,metal,.11);
+        if(id==='drum'||id==='loader'){
+          // Feed drum or blue starwheel. The teeth run during a reload.
+          const [X,Y,S]=to(0,0,top+.13);
+          const rad=S*.425,spin=(show?clock:p.reloadLeft||0)*(id==='drum'?2.1:5.6);
+          el(X,Y,rad,rad*.77,metal,black,sw*1.12);
+          for(let j=0;j<6;j++){
+            const a=TAU*j/6+spin;
+            const A=[X+cos(a)*rad*.66,Y+sin(a)*rad*.5];
+            if(id==='drum')disc(...A,rad*.176,gold,black,sw*.65);
+            else line([[X,Y],A],col,sw*1.44)
+          }
+          disc(X,Y,rad*.26,cream,black,sw*.68)
+        }else if(id==='hauler'){
+          for(let j of [-1,0,1])hull(.185,.53,j*.236,0,top,.093,gold,dark,.058);
+          stripe(0,-.16,top+.108,.79,.18,1);
+          for(let side of [-1,1])hull(.15,.77,side*.45,0,h+.43,.43,col,metal,.05)
+        }else{
+          const [X,Y,S]=to(0,0,top+.08);
+          const f=p.reserve===0?rigSteel:col;
+          rect(X-S*.28,Y-S*.07,S*.56,S*.14,f);
+          rect(X-S*.075,Y-S*.21,S*.15,S*.42,f);
+          for(let side of [-1,1])bolt(.445*side,0,top,.07)
+        }
+        continue
+      }
       if(gun(id)){
         const twin=id==='dartgun',big=id==='heavy',kick=max(0,(p.reload[i]||0)-({pulse:.19,dartgun:.09,heavy:.46}[id]))*1.5;
         const r=parts(off,p.aim-off*.057,z-kick);
@@ -477,15 +562,122 @@ function gameGem(x,y,r) {
   poly(outline,null,'#fffde6',.077);
   c.restore()
 }
+// The pool rim and the landing mark use the same projection as the arena.
+function rigVenom(sim){
+  function ring(x,z,r,time,steps=22){
+    const pts=[];
+    for(let j=0;j<steps;j++){
+      const a=TAU*j/steps;
+      const d=r*(time===null?1:1+.065*sin(5*a+time*3)+.047*cos(8*a-time*2));
+      pts.push(P(x+cos(a)*d,z+sin(a)*d,.025))
+    }
+    return pts
+  }
+  if(sim.arsenal?.pools.length){
+    c.save();cropPoly(circle3(sim.R,0,TAU,72));
+    for(const q of sim.arsenal.pools){
+      const t=sim.time-q.start,r=q.radius*min(1,.42+t*5);
+      c.globalAlpha=clamp((q.life-t)*2.7,0,1);
+      const pts=ring(q.x,q.z,r,t);
+      poly(pts,'#7ed62159',rigInk,4);
+      poly(pts,null,'#c7ff36',1.9);
+      poly(ring(q.x,q.z,r*.67,t+4),'#246d1b6b','#d0ff5e9f',1.38);
+      if(t<.25){
+        c.save();c.globalAlpha=1-4*t;
+        poly(ring(q.x,q.z,r*(.61+t*2.9),null),'#e1ff7099',ivory,4);
+        c.restore()
+      }
+      for(let j=0;j<9;j++){
+        const a=j*2.399+q.x,u=(t*1.5+j*.435)%1,d=r*(.25+.29*(j%3));
+        const [x,y,k]=P(q.x+cos(a)*d,q.z+sin(a)*d,.92*u);
+        const size=k*.119*(1-u*.61);
+        disc(x,y,size,'#c1f52e',ink,1.26);
+        disc(x-size*.23,y-size*.29,size*.35,ivory)
+      }
+    }
+    c.restore()
+  }
+  for(const s of sim.shots)if(s.grenade){
+    const pts=ring(s.endX,s.endZ,.67+.41*(1-s.age/s.flight),null,16);
+    line(pts,ink,4,true);
+    c.save();c.setLineDash([5,3]);line(pts,'#cdff37',2,true);c.restore()
+  }
+}
+function rigFlares(sim){
+  for(const q of sim.arsenal.flashes){
+    const t=clamp((sim.time-q.start)/q.life,0,1);
+    c.save();c.globalAlpha=1-t*t;
+    if(q.kind==='tesla'){
+      let [x,y]=P(q.at.x,q.at.z,2.11);
+      for(const m of q.path){
+        const [X,Y,s]=P(m.x,m.z,.81);
+        glow(X,Y,s*.84,'#d070ff',.68);
+        rigArc(x,y,X,Y,'#bd75ff',6-2*t);
+        rigSpark(X,Y,s*(.38-.17*t),t*2.4);
+        x=X;y=Y
+      }
+    }else if(q.kind==='flame'){
+      // Overlapping tongues flare into the same cone used for targeting.
+      const point=(f,side,h)=>{
+        const d=q.length*f,w=side*d*q.spread;
+        return P(q.at.x+q.dx*d-q.dz*w,q.at.z+q.dz*d+q.dx*w,h)
+      };
+      const base=point(.29,0,1.52);
+      const reach=min(1,.51+t*2.4);
+      poly([base,point(reach,-1,.18),point(reach,1,.18)],'#ff43142f');
+      for(let j=-2;j<=2;j++){
+        // Raise the tips over the front mounts, even from the back row.
+        const side=j*.42,u=reach*(.88+.09*sin(t*13+j*2)),l=1.38+cos(t*14+j)*.34;
+        const tip=point(u,side,l);
+        poly([base,point(.53*u,side-.24,1.02),point(.62*u,side-.11,1.21),tip,
+          point(.71*u,side+.05,1.08),point(.61*u,side+.19,.79)],'#ff4d15bb','#7c1420',1.3);
+        poly([base,point(.54*u,side-.11,1.16),point(.83*u,side,l),
+          point(.59*u,side+.08,.95)],'#ffd43b');
+        poly([base,point(.44*u,side-.15,1.26),point(.57*u,side,1.24)],ivory);
+        const [x,y,s]=point(u,side,l+t*.43);
+        rigSpark(x,y,s*.095,j-t)
+      }
+    }else if(q.kind==='frost'){
+      const [x,y,k]=P(q.x,q.z,.57);
+      glow(x,y,k*.94,'#5cefff',.66);
+      for(let i=0;i<6;i++){
+        const a=i*PI/3,d=k*(.38+t*.62),u=cos(a),v=sin(a);
+        poly([[x+d*u,y+d*v],[x+d*(u*.47-v*.13),y+d*(v*.47+u*.13)],
+          [x+d*(u*.47+v*.13),y+d*(v*.47-u*.13)]],'#92faff',rigInk,1.2)
+      }
+    }
+    c.restore()
+  }
+}
 function rigShot(s){
+  if(s.grenade){
+    const t=s.age/s.flight,h=.22+1.39*(1-t)+4*t*(1-t)*min(3.1,s.flight*5.8);
+    const [x,y,k]=P(s.x,s.z,h),r=max(6,k*s.r*1.16);
+    const [sx,sy]=P(s.x,s.z);
+    el(sx,sy,r*.96,r*.46,'#10082fa0');
+    glow(x,y,2.8*r,'#bcfe29',.62);
+    c.save();c.translate(x,y);c.rotate(t*7);
+    rect(-r*.42,-1.38*r,r*.84,r*.59,ink);
+    disc(0,0,r,'#aada28',rigInk,r*.25);
+    disc(-r*.29,-r*.23,r*.31,'#faffd0');
+    rect(-r,r*.16,r*2,r*.32,ink);
+    c.restore();return
+  }
   const [x,y,k]=P(s.x,s.z,.36),r=max(s.drone?2.7:3.56,s.r*k);
-  const tone=s.venom?'#c1ff32':s.electric?'#50ecff':s.cleave?'#ff5131':colors[s.team];
+  const tone=s.frost?'#81f7ff':s.venom?'#c1ff32':s.electric?'#50ecff':s.cleave?'#ff5131':colors[s.team];
   const end=P(s.x-s.vx*.037,s.z-s.vz*.037,.36);
   const dx=end[0]-x,dy=end[1]-y,mag=hypot(dx,dy)||1;
   const nx=-dy/mag*r,ny=dx/mag*r;
   poly([[x-nx*.78,y-ny*.78],[end[0],end[1]],[x+nx*.78,y+ny*.78]],tone+'b9');
   line([[x,y],[x+dx*.66,y+dy*.66]],tone,r*.48);
   if(s.cleave){rigSaw(x,y,r*1.21,clock*12,tone);return}
+  if(s.frost){
+    const tip=[x-ny*1.52,y+nx*1.52],tail=[x+ny*1.45,y-nx*1.45];
+    glow(x,y,2.36*r,tone,.45);
+    poly([tip,[x-nx,y-ny],tail,[x+nx,y+ny]],tone,rigInk,max(.94,r*.21));
+    poly([tip,[x-nx*.69,y-ny*.69],tail],'#f2fdff');
+    return
+  }
   disc(x,y,r,tone,rigInk,max(.94,r*.28));
   disc(x-r*.16,y-r*.2,r*.49,'#fffde1');
 }
@@ -527,12 +719,21 @@ function world(sim,home,playing) {
   const b=sim.ball,p=sim.players[0];
   arenaArt(sim);
   lanes(sim,home?-1:sim.focus);
-  for(let q of sim.players)if(q.alive&&q.id!==0)collector(q);
+  if(sim.arsenal?.pools.length||sim.shots.some(s=>s.grenade))rigVenom(sim);
+  for(let q of sim.players)if(q.alive&&q.id!==0){
+    if(!home&&abs(q.drive)>.018&&!sim.shrink){
+      const sign=Math.sign(q.drive);
+      for(let i=0;i<6;i++){
+        const age=(sim.time*2.15+i/6)%1,a=q.a-sign*(3.18+.95*age)/sim.R;
+        const [x,y,scale]=P(sin(a)*sim.R,cos(a)*sim.R,.12+age*(.75+.28*cos(i)));
+        line([[x,y],[x+sign*scale*.22*cos(a),y+3]],i%2?gold:colors[q.id],3*(1-age)+.35)
+      }
+    }
+    collector(q)
+  }
   if(!home&&p.alive){
-    let stop=2*sim.R*cos(p.aim);
-    c.setLineDash([6,10]);c.lineDashOffset=clock*60;
-    line([P(0,p.z-.2,.08),P(stop*sin(p.aim),p.z-stop*cos(p.aim),.08)],'#b4fff9a2',2.5);
-    c.setLineDash([]);c.lineDashOffset=0
+    railSight(sim,p);
+    if(sim.supply)drawSupply(sim)
   }
   for(let q of sim.crystals){
     let [x,y,s]=P(q.x,q.z,.22),r=clamp(s*(.21+min(q.value,6)*.024),8,18);
@@ -579,6 +780,10 @@ function world(sim,home,playing) {
       const side=sin(clock*4+m.lane)>0?1:-1;
       rigArc(x-u*.33*side,y-u*.42,x-u*.5*side,y-u*.93,'#41fbff',3)
     }
+    if(m.chilledUntil>sim.time){
+      el(x,y,u*.55,u*.21,'#74ecff6e','#bff7ff',2);
+      for(const side of [-1,1])rigSpark(x+u*.43*side,y-u*.27,u*.114,clock)
+    }
     if(m.venom||m.poison>0){
       const col=m.poison>0?'#b6ff40':'#7ad822';
       glow(x,y-u*.21,u*.69,col,.43);
@@ -591,7 +796,8 @@ function world(sim,home,playing) {
     el(x,y,u*.46,u*.141,null,t,1.7);
     let v=y-u*.91+sin(clock*5+m.lane)*u*.04;
     const view=m.team===0&&!m.cargo?1:0;
-    c.drawImage(m.legendary?legendArt(m.kind,t,view):unitArt(m.kind,m.evolved,t,view,big),x-u/2,v,u,u);
+    if(m.kind==='Porter')drawPorter(m,x,y,u,v);
+    else c.drawImage(m.legendary?legendArt(m.kind,t,view):unitArt(m.kind,m.evolved,t,view,big),x-u/2,v,u,u);
     if(m.cargo){
       const r=clamp(u*.24,8,15);
       disc(x,v-13,r*1.52,'#160d34',rigInk,4);
@@ -602,6 +808,7 @@ function world(sim,home,playing) {
       rect(x-u*.29,v-4,u*.58,4,ink);rect(x-u*.29,v-4,u*.58*m.hp/m.maxHp,3,t)
     }
   }
+  if(sim.arsenal)rigFlares(sim);
   for(let s of sim.shots)rigShot(s);
   let [x,y,u]=P(b.x,b.z,b.r*(home?1.55:1));
   let r=u*b.r*(home?1.55:1),f=b.overload?'#ff3462':'#ff922e';
@@ -619,12 +826,14 @@ function world(sim,home,playing) {
   if(p.alive)collector(p);
   thorn(x,y,r,clock*.38+b.spin*.15,b.overload);
   if(home)return;
+  const nameplates=[];
   for(let q of sim.players)if(q.id&&q.alive){
     if(rigChampion(q)){
       // Keep the cockpit and center warning strip clear on narrow tablets.
-      const [cx,,s]=P(q.x,q.z,1.67),x=cx+max(145,3.98*s*camera.wx),y=103;
+      const [cx,,s]=P(q.x,q.z,1.67),offset=max(145,3.98*s*camera.wx);
       const color=q.bossKey==='gorruk'?(q.enraged?'#ed80ff':'#b595ff'):
         q.enraged?'#ff8730':'#ff5340',w=q.bossKey==='butcher'?234:204;
+      const x=clamp(cx>mid+30?cx-offset-w:cx+offset,24,W-w-24),y=x<344||x+w>W-316?140:103;
       slab(x,y,w,66,'#141326',q.enraged?gold:ivory,12,3,4);
       txt(q.name.toUpperCase(),x+13,y+20,26,paper,'left','d',w-82);
       txt(q.hp+'/'+q.maxHp,x+w-13,y+21,24,color,'right','d',56);
@@ -642,8 +851,14 @@ function world(sim,home,playing) {
     const inline=q.rival&&(X<443||X>W-417);
     let col=colors[q.id],w=q.boss?172:q.rival?(inline?207:150):112;
     X=clamp(X,q.rival?w/2+12:79,W-(q.rival?w/2+12:79));
-    const cap=inline?(X<443?158:125):q.rival?60:96;
-    Y=clamp(Y-24,cap,cos(q.a)>.72?H-192:H-184);
+    // Keep the name and HP bars clear of warnings, ammo notices and
+    // adjoining labels when two collectors meet near the far rail.
+    const cap=X-w/2<343||X+w/2>W-318 ? 162 : q.rival&&!inline ? 126 : 96;
+    Y=clamp(Y-24,cap,(X<271||X>W-271)?365:cos(q.a)>.72?H-192:H-184);
+    for (const box of nameplates) {
+      if(abs(X-box.x)<(w+box.w)/2+9 && abs(Y-box.y)<66)Y=box.y+66;
+    }
+    nameplates.push({x:X,y:Y,w});
     if(q.rival){
       col=gold;
       if(!inline){

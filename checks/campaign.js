@@ -218,12 +218,27 @@ check('Gorruk pulls the spike. One charge per lane becomes two at half HP',()=>{
   assert.deepEqual(q.roster,roster);
 });
 
+check('Butcher centres the Cleave fan on the moving gate from a rotated position',()=>{
+  const s=game(6),p=s.byId[0],q=s.byId[2];
+  for(let i=0;i<192;i++)s.step(DT,{move:1});
+  assert.ok(Math.abs(q.a-q.homeA)>.03 && p.a>.7);
+  s.shots.length=0;
+  q.power='CLEAVE';
+  s.championAttack(q);
+  assert.equal(s.shots.length,7);
+  const center=s.shots[3],dx=p.x-q.x,dz=p.z-q.z,len=Math.hypot(dx,dz);
+  near(center.x,q.x+dx/len);
+  near(center.z,q.z+dz/len);
+  near(center.vx,17*dx/len);
+  near(center.vz,17*dz/len);
+});
+
 // Base simulation only. Use real TRACK aim, first cards and defensive
 // Burst after Grindmaw. The pit applies its ordinary repair and one perk.
 // The UI suite covers the campaign shop, relics and legendary recipes.
 check('Seeded starter rig clears nine zones and the first endless rematch',()=>{
-  // Fixed seeds for a winning replay with the shared magazine and auto reload.
-  const seeds=[1,1,6,4,5,6,7,8,1,10];
+  // Fixed seeds for a winning replay against mobile rivals with auto reload.
+  const seeds=[2,1,3,4,5,6,7,8,9,10];
   const perks={plates:0,mills:0,escorts:0};
   let carry=null;
   for(let stage=1;stage<=10;stage++){

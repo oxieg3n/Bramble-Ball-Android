@@ -176,9 +176,9 @@ function guideView(){
   header('FIELD GUIDE',first?home:()=>go(helpFrom));
   const left=38, w=(W-106)*.51,right=left+w+31;
   const notes=[
-    ['AIM FOR THE SPIKE','Hold TRACK or drag to fire. Tap RELOAD early or wait for the 1.5s refill at empty. Only the spike damages rigs.'],
-    ['ROUTE THE WAVE','Pick a lane for an extra orc. A breakthrough jams rival launchers. Tap your active power to turn a rally.'],
-    ['BRING CRYSTALS HOME','Fallen orcs drop crystals. Escort your carriers. Only deliveries earn cards. Red spikes break through shields.']
+    ['HOLD YOUR GATE','Hold TRACK or drag to fire. Only the spike damages rigs. Use MOVE or A / D to slide along the rim.'],
+    ['PICK YOUR MOMENT','Tap RELOAD between volleys. In Workshop, fit an Ammo Orc to bring supplies or try a Venom Lobber.'],
+    ['BRING CRYSTALS HOME','Pick a lane to reinforce. Escort crystal carriers to earn cards. A breach jams launchers. Red spikes break shields.']
   ];
   notes.forEach(([t,s],i)=>{
     let y=149+142*i;
@@ -195,7 +195,9 @@ function guideView(){
     txt(['BULWARK TANK','TEMPEST BOT','NOVA WALKER'][i],right+113,y+20,30,paper,'left','i',rw-131)
   });
   txt('Specialists follow a branch path.',right+21,531,21,mint,'left','p',rw-36);
-  txt('Crew upgrades last the whole Gauntlet.',left,632,23,muted,'left','p',w+4);
+  txt('PAD     L  MOVE      R  AIM      RT  FIRE      A  TRACK',left,605,23,gold,'left','d',w-1);
+  txt('X  RELOAD     B  POWER     LB / RB  LANE     START  PAUSE',left,638,21,paper,'left','d',w-1);
+  txt('KEYS     A / D  MOVE     SPACE  TRACK     R  RELOAD     E  POWER',left,670,19,muted,'left','d',w-1);
   button(first?'START MATCH':'GOT IT',right,595,rw,77,launch,mint,35)
 }
 function draft(){
@@ -327,7 +329,8 @@ function crystal(x,y,r){
 function cast(){
   const p=sim.players[0];
   if(p.cd>0||sim.shrink)return;
-  if(p.active==='burst'&&hypot(sim.ball.x,sim.ball.z-sim.R)>sim.R+1){
+  if(p.active==='quick'&&p.magazine>=p.capacity){announce('MAGAZINE FULL',.75);return}
+  if(p.active==='burst'&&hypot(sim.ball.x-p.x,sim.ball.z-p.z)>sim.R+1){
     announce('SPIKE OUT OF RANGE',.83);return
   }
   pending=true
@@ -343,7 +346,7 @@ function finishBots(){
 function magazineHud(p,x){
   const busy=p.reloadLeft>0, low=p.magazine<=p.capacity*.25;
   const ratio=busy?1-p.reloadLeft/p.reloadTime:p.magazine/p.capacity;
-  const y=405, color=busy?gold:low?'#ff826a':mint;
+  const y=529, color=busy?gold:low?'#ff826a':mint;
   const [sx,sy,scale]=P(sim.ball.x,sim.ball.z,sim.ball.r);
   // A spike grazing the near right rail can cross the HUD on a narrow screen.
   c.save();
@@ -387,7 +390,7 @@ function combatHud(){
     if(sim.mode==='boss'||['REDLINE','HOOK','GRAVITY'].includes(q.power)){
       let ball=sim.ball;
       if(q.power==='HOOK'){
-        const side=q.casts%4?-1:1,dx=side*2.3-ball.x,dz=p.z-ball.z;
+        const side=q.casts%4?-1:1,dx=p.x+side*2.3*cos(p.a)-ball.x,dz=p.z-side*2.3*sin(p.a)-ball.z;
         const path=Array.from({length:23},(_,i)=>{let t=i/22,off=side*.56*t*(1-t);return P(ball.x+dx*t-off*dz,ball.z+dz*t+off*dx,.26)});
         line(path,'#ffab2fba',8)
       }else line([P(ball.x,ball.z,.26),P(p.x,p.z,.26)],q.power==='GRAVITY'?'#c6a1ffbc':'#ff424f9b',10);
@@ -415,25 +418,25 @@ function combatHud(){
     slab(x+w*i,655,w,52,sel?mint:'#273151',ink,10,3,2);
     txt(i===0?'LEFT':i===n-1?'RIGHT':'MID',x+w*(i+.5),681,25,sel?ink:paper,'center','d')
   }
-  const bx=126,by=592,fx=W-126;
+  const bx=126,fx=W-126;
+  // Keep the controls in the two lower corners. The collector and
+  // moving rivals must be visible at both ends of the player rail.
   function pad(x,name,caption,col,type,active,action){
-    hit(x-99,by-99,198,198,action,name);
-    disc(x,by+5,92,ink,ink,5);
-    disc(x,by,91,'#1b2342',ink,5);
-    disc(x,by,84,null,col,4);
-    disc(x,by,76,active?col:'#14213f',ink,5);
-    c.save();c.beginPath();c.arc(x,by,73,0,TAU);c.clip();
-    poly([[x-80,by+30],[x+80,by-20],[x+80,by+90],[x-80,by+90]],active?'#0e153321':'#302f56');
-    tone(x-80,by-5,160,80,ink,.38,9,.2);
-    c.restore();
-    for(let a of [-.79,.79,2.35,3.93])boltHead(x+84*cos(a),by+84*sin(a),6.2);
-    if(type==='key'&&p.cd>0)arc(x,by,84,-PI/2,-PI/2+TAU*(1-p.cd/p.maxCd),mint,6);
-    icon(type,x,by-38,19,active?ink:col);
-    roar(name,x,by+2,35,paper,120,-.057);
-    txt(caption,x,by+39,20,active?ink:col,'center','b',117)
+    const y=type==='key'?529:622,dx=x-66,dy=y+38;
+    hit(x-108,y-3,216,84,action,name);
+    slab(x-106,y,212,76,active?'#214d61':'#11172e',ink,13,5,5,false);
+    slab(x-102,y+3,204,69,null,col,11,2,0,false);
+    disc(dx,dy,27,active?col:'#293354',ink,4);
+    arc(dx,dy,27,0,TAU,col,2);
+    if(type==='key'&&p.cd>0)arc(dx,dy,27,-PI/2,-PI/2+TAU*(1-p.cd/p.maxCd),mint,5);
+    icon(type,dx,dy,15,active?ink:col);
+    roar(name,x+27,y+27,31,paper,119,-.04);
+    txt(caption,x+27,y+55,19,col,'center','d',118)
   }
-  let inReach=p.active!=='burst'||hypot(sim.ball.x,sim.ball.z-sim.R)<=sim.R+1;
-  pad(bx,kit[p.active][0].toUpperCase(),p.cd>0?Math.ceil(p.cd)+'s':inReach?'TAP':'TOO FAR',p.cd>0||!inReach?muted:gold,'key',p.haste>0,cast);
+  let inReach=p.active!=='burst'||hypot(sim.ball.x-p.x,sim.ball.z-p.z)<=sim.R+1;
+  const full=p.active==='quick'&&p.magazine>=p.capacity;
+  pad(bx,p.active==='quick'?'QUICK':kit[p.active][0].toUpperCase(),p.cd>0?Math.ceil(p.cd)+'s':full?'FULL':p.active==='quick'?'RELOAD':inReach?'TAP':'TOO FAR',p.cd>0||!inReach||full?muted:gold,'key',p.haste>0,cast);
+  railHud(p,bx);
   magazineHud(p,fx);
   pad(fx,'TRACK',p.reloadLeft>0?'RELOADING':'HOLD',p.reloadLeft>0?gold:mint,'track',tracking()&&!p.reloadLeft,'track');
   if(aimInput) {

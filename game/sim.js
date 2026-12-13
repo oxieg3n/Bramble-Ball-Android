@@ -30,8 +30,10 @@
   const KINDS = ['Ward','Dart','Wisp'];
   const GEAR = { Ward:'Prism', Dart:'Spark', Wisp:'Halo' };
   const FORMS = { Ward:'Bulwark Tank', Dart:'Tempest Bot', Wisp:'Nova Walker' };
-  const COOLDOWNS = { burst:9, repair:16, haste:11 };
+  const COOLDOWNS = { burst:9, repair:16, haste:11, quick:13 };
   const LAUNCHERS = {
+    venom:  { delay:.85, speed:21, power:15, r:.27, damage:1.6, capacity:5 },
+    frost:  { delay:.44, speed:28, power:11, r:.26, damage:1.75, capacity:10 },
     pulse:   { delay:.29, speed:31, power:8.6, r:.16, damage:2, capacity:16 },
     dartgun: { delay:.17, speed:35, power:5.1, r:.13, damage:1, capacity:24 },
     heavy:   { delay:.61, speed:25, power:14,  r:.24, damage:4, capacity:8 }
@@ -240,10 +242,15 @@
       // The roster includes any escorts from prior legs. Only a new perk
       // grants another permanent Dart. A lane wave is never carried forward.
       const pilot=this.players[0];
+      if (pilot.alive && pilot.mounts.includes('hauler')) {
+        this.supply={x:-2.65,z:this.R*.43,wait:0,side:-1};
+        this.dispatchHauler(pilot);
+      }
       for (let i=pilot.roster.filter(u=>u.escort).length;i<this.perks.escorts;i++) {
         this.deploy(pilot,'Dart',true);
         pilot.roster[pilot.roster.length-1].escort=true;
       }
+      this.spaceCrew();
     }
 
     zoneCrew(p,row) {
@@ -340,7 +347,7 @@
     add(id,name,slots,ammo='standard',active='',passive='',bossHp=0) {
       const a = id*Math.PI/2, hp = bossHp || 4 + (passive === 'armor' ? 1 : 0);
       const p = {
-        id,name,a,x:sin(a)*this.R,z:cos(a)*this.R,hp,maxHp:hp,alive:true,
+        id,name,a,homeA:a,drive:0,steerIn:.26+.071*id,railGoal:a,x:sin(a)*this.R,z:cos(a)*this.R,hp,maxHp:hp,alive:true,
         slots,ammo,active,passive,aim:0,cd:0,maxCd:(COOLDOWNS[active] || 0)*(passive==='charge' ? 0.7:1),
         haste:0, boss:bossHp>0, warning:0, bossTimer:5,
         elite:id!==0 && this.stage===2, grindmaw:id===2 && this.stage===3, power:'',enraged:false,
@@ -368,7 +375,9 @@
       if (!p.id) {
         p.capacity=ThornSim.magazineCapacity(p.mounts);
         p.magazine=p.capacity;
-        p.reloadTime=1.5;
+        p.reloadTime=ThornSim.reloadSeconds(p.mounts);
+        p.reserve=p.mounts.includes('reserve') ? Math.ceil(.4*p.capacity) : 0;
+        p.drive=0;
         p.reloadLeft=0;
       }
       p.mills=p.coils=0;
@@ -445,7 +454,7 @@
       this.focus=live[0].id===0 ? clamp(this.focus,-1,live[0].routes.length-1) : -1;
       this.lanePoints();
       for (const m of this.minions) {
-        if (!isGuard(m)) this.assignRoute(m,this.byId[m.team]);
+        if (!isGuard(m) && m.kind!=='Porter') this.assignRoute(m,this.byId[m.team]);
       }
     }
 
@@ -533,6 +542,10 @@
 
     retire(m,p) {
       m.hp=0;
+      if (m.kind==='Porter') {
+        this.supply.wait=4.5;
+        return;
+      }
       if (m.ttl===Infinity) {
         const left=(m.kind==='Ward'?5:4)*Math.pow(.78,stacks(p.deck.Rally||0));
         p.respawns.push({kind:m.kind,n:m.n,left});
@@ -609,7 +622,7 @@
       for (const q of this.crystals) q.mask=0;
       for (const m of this.minions) {
         m.pickup=null;
-        if (m.hp<=0 || m.cargo || m.lock>0 || (m.raider && m.kind==='Rider')) continue;
+        if (m.hp<=0 || m.kind==='Porter' || m.cargo || m.lock>0 || (m.raider && m.kind==='Rider')) continue;
         const mask=1<<m.team;
         const p=this.byId[m.team];
         const guard=isGuard(m);
@@ -758,6 +771,7 @@
     choose(index) {
       if (this.state!=='draft' || !Number.isInteger(index) || !this.cards[index]) return false;
       this.apply(this.players[0],this.cards[index]);
+      this.spaceCrew();
       this.cards=[];
       this.state='play';
       return true;
@@ -773,6 +787,7 @@
           const cards=this.draw(p);
           const best=cards.find(c=>c.tag==='FUSION');
           this.apply(p,best || (p.branch && cards[0].tag==='PATH' ? cards[(p.id+p.level)%2] : cards[0]));
+          this.spaceCrew();
         }
       }
     }
@@ -870,7 +885,7 @@
         // An arcing shot at alternating sides of the gate. Offset the
         // initial tangent by half the turn so the chord crosses the flank.
         const side=p.casts%4 ? -1:1;
-        const dx=pilot.x+side*2.3-b.x, dz=pilot.z-b.z;
+        const dx=pilot.x+side*2.3*cos(pilot.a)-b.x, dz=pilot.z-side*2.3*sin(pilot.a)-b.z;
         const speed=rage ? 18:15, arc=side*(rage ? 1.18:.94);
         const a=atan2(dx,dz)-arc*.5;
         b.hook=clamp(sqrt(dx*dx+dz*dz)/speed,.12,1.25);
@@ -882,9 +897,10 @@
         // A fan clears orcs and can break up a push. The bolts pass
         // straight over the spike and cannot damage either collector.
         const width=rage ? 5:3;
+        const bearing=atan2(pilot.x-p.x,pilot.z-p.z);
         for(let i=-width;i<=width;i++) {
-          const a=i*.61/width;
-          this.shots.push({team:p.id,x:p.x,z:p.z+1,vx:17*sin(a),vz:17*cos(a),r:.26,
+          const a=bearing+i*.61/width;
+          this.shots.push({team:p.id,x:p.x+sin(bearing),z:p.z+cos(bearing),vx:17*sin(a),vz:17*cos(a),r:.26,
             damage:rage ? 4:3,pierce:true,skip:null,drone:true,cleave:true});
         }
         this.event('special',p,p.id,p.power);
@@ -912,6 +928,11 @@
       if (p.cd>0) return;
       const b=this.ball;
       switch (p.active) {
+        case 'quick':
+          if (p.magazine>=p.capacity) return;
+          this.finishReload(p);
+          this.event('active',p,p.id,'Quick Reload');
+          break;
         case 'burst': {
           const d = sqrt(dist2(b,p));
           if (d>this.R+1) return;
@@ -945,10 +966,14 @@
 
     shoot(p,slot,weapon) {
       const aim=p.aim-p.a;
-      const {x,z}=this.mount(p,slot);
+      let {x,z}=this.mount(p,slot);
       // Compensate for hardpoint offsets at the core's current distance.
       const dist=max(1,sqrt(dist2(this.ball,p)));
+      // Pull the launch origin inward for a point-blank save. Otherwise a
+      // front mount beyond the spike can fire back into its own scoring gate.
+      if (!p.id && dist<3) { x=p.x+(x-p.x)*dist/3; z=p.z+(z-p.z)*dist/3; }
       const theta = atan2(p.x+sin(aim)*dist-x,z-p.z+cos(aim)*dist);
+      if (p.mounts[slot]==='venom') return Arsenal.lob(this,p,slot,weapon,theta,{x,z});
       const split = p.ammo==='split';
       for (let i=split?-1:0; i<=(split?1:0); ++i) {
         const a = theta+i*.104;
@@ -958,10 +983,17 @@
           damage:split ? max(.55,weapon.damage*.47):weapon.damage,
           pierce:p.ammo==='pierce', skip:null, drone:false
         };
+        if (p.mounts[slot]==='frost') s.frost=true;
         this.shots.push(s);
-        if (!i) this.event('shot',s,p.id);
+        if (!i) this.event('shot',s,p.id,s.frost?'frost':undefined);
       }
       p.reload[slot] += weapon.delay;
+    }
+
+    finishReload(p) {
+      p.reloadLeft=0;
+      p.magazine=p.capacity;
+      this.event('reloadend',p,0);
     }
 
     startReload(p) {
@@ -977,14 +1009,10 @@
         p.aim=clamp(keys.aim || 0,-1.5,1.5);
         if (p.reloadLeft>0) {
           p.reloadLeft-=dt;
-          if (p.reloadLeft<=1e-9) {
-            p.reloadLeft=0;
-            p.magazine=p.capacity;
-            this.event('reloadend',p,0);
-          }
+          if (p.reloadLeft<=1e-9) this.finishReload(p);
         } else if (keys.reload) this.startReload(p);
-        p.firing=!!keys.fire && !p.reloadLeft;
         if (keys.active) this.cast(p);
+        p.firing=!!keys.fire && !p.reloadLeft;
       }
       p.jam=max(0,p.jam-dt);
       p.jamGuard=max(0,p.jamGuard-dt);
@@ -993,6 +1021,10 @@
       let spent=0;
       for (let i=0;i<p.mounts.length;i++) {
         p.shields[i]=max(0,p.shields[i]-dt);
+        if (p.mounts[i]==='tesla'||p.mounts[i]==='flame') {
+          Arsenal.turret(this,p,i,dt);
+          continue;
+        }
         if (p.mounts[i]==='prism') {
           p.reload[i]=max(0,p.reload[i]-dt);
           if (!p.jam && !p.reload[i]) this.prism(p,i);
@@ -1012,7 +1044,11 @@
       // Finish a synchronized volley even on the last remaining charge.
       if (!p.id && spent) {
         p.magazine=max(0,p.magazine-spent);
-        if (!p.magazine) this.startReload(p);
+        if (!p.magazine && p.reserve) {
+          p.magazine=p.reserve;
+          p.reserve=0;
+          this.event('resupply',p,0,'RESERVE  +'+p.magazine);
+        } else if (!p.magazine) this.startReload(p);
       }
       for (let i=p.respawns.length-1; i>=0; --i) {
         const u=p.respawns[i];
@@ -1175,6 +1211,43 @@
     }
 
 
+    // This field unit never enters a saved roster. A lost crate stays lost,
+    // and only a living carrier at the moving gate can transfer its contents.
+    dispatchHauler(p) {
+      const m=this.deploy(p,'Porter',false,true);
+      m.x=p.x-sin(p.a)*1.3;
+      m.z=p.z-cos(p.a)*1.3;
+      m.ttl=Infinity;
+      m.ammoBox=false;
+      m.route=null; m.dest=-1;
+      this.supply.wait=0;
+    }
+
+    supplyRun(m,p) {
+      const s=this.supply;
+      if (!m.ammoBox && s.wait<=0 && dist2(m,s)<sq(.82)) {
+        m.ammoBox=true;
+        this.event('crate',m,0);
+      }
+      if (m.ammoBox && dist2(m,p)<sq(1.55)) {
+        const qty=min(p.capacity-p.magazine,Math.ceil(p.capacity*.25));
+        if (p.reloadLeft>0 || qty>=Math.ceil(p.capacity*.25)) {
+          if (p.reloadLeft>0) {
+            p.reloadLeft-=.55;
+            if (p.reloadLeft<=1e-9) this.finishReload(p);
+            this.event('resupply',p,0,'FASTER REFILL');
+          } else {
+            p.magazine+=qty;
+            this.event('resupply',p,0,'AMMO  +'+qty);
+          }
+          m.ammoBox=false;
+          s.wait=3.6;
+          s.side*=-1;
+          s.x=2.65*s.side;
+        }
+      }
+    }
+
     tickMinion(m,dt) {
       if (m.hp<=0 || (!m.cargo && (m.ttl-=dt)<=0)) return;
       const p=this.byId[m.team], b=this.ball;
@@ -1206,7 +1279,12 @@
         m.pickup=null;
         this.scanIn=0;
       }
-      if (m.cargo || m.pickup) {
+      if (m.kind==='Porter') {
+        this.supplyRun(m,p);
+        const target=m.ammoBox?p:this.supply;
+        x=target.x;z=target.z;
+        speed=m.ammoBox?7.6:4.8;
+      } else if (m.cargo || m.pickup) {
         const target=m.cargo ? p : m.pickup;
         x=target.x; z=target.z;
         speed=m.kind==='Runner' ? 6.5 : m.kind==='Wisp' ? 5.3 : 4.5;
@@ -1273,6 +1351,7 @@
         }
       }
       speed*=1+.18*stacks(p.deck.Swift||0);
+      if (m.chilledUntil>this.time) speed*=.45;
       if (m.banner) speed*=1.25;
       let dx=x-m.x, dz=z-m.z;
       const d=sqrt(dx*dx+dz*dz);
@@ -1293,6 +1372,7 @@
     }
 
     tickShot(s,dt) {
+      if (s.grenade) return Arsenal.fly(this,s,dt);
       const b=this.ball;
       s.x+=s.vx*dt;
       s.z+=s.vz*dt;
@@ -1324,6 +1404,7 @@
       for (const m of this.minions) {
         if (m.hp<=0 || m.team===s.team || m===s.skip || dist2(m,s)>sq(m.r+s.r)) continue;
         this.wound(m,s.damage,s.team);
+        if (s.frost) Arsenal.freeze(this,s,m);
         if (s.venom) this.poison(m,s.team);
         if (s.electric) {
           const other=this.nearest(m,s.team,4.2,m);
@@ -1483,9 +1564,14 @@
       this.event('ko',p,p.id,p.name);
       // An eliminated team forfeits unbanked cargo onto the live board.
       for (const m of this.minions) if (m.team===p.id) this.drop(m,m.cargo);
-      if (this.zone===4) for (const m of this.minions) if (m.poisonBy===p.id) m.poison=0;
+      for (const m of this.minions) {
+        if (m.poisonBy===p.id) m.poison=0;
+        if (!p.id) m.chilledUntil=0;
+      }
       this.minions=this.minions.filter(m=>m.team!==p.id && m.hp>0);
       this.shots.length=0;
+      if (this.arsenal) this.arsenal=null;
+      if (!p.id) this.supply=null;
       const live=this.players.filter(q=>q.alive);
       // Losing the human seat starts spectating. Only the final knockout
       // ends play, including a last duel between two AI collectors.
@@ -1499,7 +1585,11 @@
       this.newRadius=live.length===3 ? 10:8.5;
       for (const [i,q] of live.entries()) {
         q.oldAngle=q.a;
-        q.newAngle=TAU*i/live.length;
+        q.homeA=TAU*i/live.length;
+        q.newAngle=q.id===0 ? q.a : q.homeA;
+        q.drive=0;
+        q.railGoal=q.homeA;
+        q.steerIn=.18+q.id*.06;
       }
       for (const m of this.minions) {
         m.oldX=m.x;
@@ -1516,6 +1606,7 @@
       this.shrink=max(0,this.shrink-dt);
       const t=smooth(1-this.shrink/CONTRACT);
       this.R=this.oldRadius+(this.newRadius-this.oldRadius)*t;
+      if (this.supply) this.supply.z=this.R*.43;
       const b=this.ball;
       b.x=b.oldX*(1-t);
       b.z=b.oldZ*(1-t);
@@ -1537,14 +1628,138 @@
       }
     }
 
+    // Reserve the entire deck, including its front corners and a bumper.
+    // Its half-angle exceeds the scoring strip at all three arena radii.
+    railGap() { return 2*atan2(3.72,this.R-2.12); }
+
+    // Pick a shooting line through the predicted spike toward a rival. Sample
+    // it at reaction intervals rather than reading the player's next input.
+    steer(p) {
+      const b=this.ball,heavy=p.boss;
+      if (p.warning>0) return 0; // brace throughout the warning
+      if ((p.steerIn-=STEP)<=0) {
+        const phase=this.time*(heavy ? 1.14 : .86)+p.id*2.07+(this.seed%61)*.103;
+        p.steerIn=(heavy||p.rival ? .37 : .55)+.09*cos(phase);
+        const sx=sin(p.a),sz=cos(p.a);
+        const side=b.x*sz-b.z*sx,approach=b.vx*sx+b.vz*sz;
+        const eta=(this.R-b.x*sx-b.z*sz)/max(.01,approach);
+        const cross=side+eta*(b.vx*sz-b.vz*sx);
+        let goal;
+        if (approach>3 && eta<.72 && abs(cross)<HALF_GATE+.4) {
+          // Try to slip a shoulder past a return. No instant dodges.
+          goal=p.a+(cross>0 ? -.32 : .32);
+        } else {
+          const x=b.x+b.vx*.08,z=b.z+b.vz*.08;
+          let best=Infinity,offset=0;
+          for (const q of this.players) if (q!==p && q.alive) {
+            const dx=x-q.x,dz=z-q.z,d2=dx*dx+dz*dz;
+            if (d2<.01) continue;
+            const t=-2*(q.x*dx+q.z*dz)/d2;
+            const angle=wrap(atan2(q.x+t*dx,q.z+t*dz)-p.homeA);
+            const cost=abs(angle)+.04*q.hp-(p.rival && !q.id ? .22 : 0);
+            if (cost<best) {best=cost;offset=angle;}
+          }
+          const flank=heavy ? .29 : p.rival ? .24 : .18;
+          goal=p.homeA+clamp(offset,-.63,.63)+flank*sin(phase);
+        }
+        p.railGoal=clamp(goal,p.homeA-Math.PI/4,p.homeA+Math.PI/4);
+      }
+      const speed=p.enraged ? .72 : heavy ? .51 : p.rival||p.elite ? .57 : this.zone>=4 ? .50 : .39;
+      return clamp((p.railGoal-p.a)*7,-speed,speed);
+    }
+
+    // The neutral gate faces the centre. Changes to the rim position update
+    // existing lane objects in place, so a moving collector keeps its routes.
+    slide(p,input,defer=false) {
+      const gap=this.railGap(),arc=Math.PI/4;
+      let next=clamp(p.a+clamp(input,-1,1)*STEP*.61,p.homeA-arc,p.homeA+arc);
+      for (const q of this.players) if (p!==q && q.alive) {
+        const delta=wrap(q.a-next);
+        if (abs(delta)>=gap) continue;
+        const correction=Math.sign(delta)*(gap-abs(delta));
+        // An adjacent bot yields toward its own neutral seat. This keeps
+        // the human's full travel even at the wrap between seats 3 and 0.
+        if (!p.id) {
+          q.a+=correction;
+          q.x=sin(q.a)*this.R;q.z=cos(q.a)*this.R;
+        } else next-=correction;
+      }
+      p.drive=(next-p.a)/STEP;
+      if (p.a===next) return false;
+      const turn=next-p.a;
+      if (p.id) p.target=clamp(p.target+turn,-1.48,1.48);
+      p.a=next;p.x=sin(next)*this.R;p.z=cos(next)*this.R;
+      if (!defer) this.lanePoints();
+      return true;
+    }
+
+    // Soft avoidance handles approach. This final pass keeps two feet
+    // circles disjoint even after a simultaneous spawn or a lane merge.
+    spaceCrew() {
+      const units=this.minions;
+      for (let pass=0;pass<5;pass++) {
+        let touched=false;
+        for (let i=1;i<units.length;i++) {
+          const u=units[i];
+          if (u.hp<=0) continue;
+          for (let j=0;j<i;j++) {
+            const v=units[j],dx=u.x-v.x,dz=u.z-v.z,r=u.r+v.r;
+            if (v.hp<=0 || abs(dx)>=r || abs(dz)>=r) continue;
+            const d2=dx*dx+dz*dz;
+            if (d2>=r*r) continue;
+            touched=true;
+            const d=sqrt(d2),push=(r+.012-d)*.5;
+            const x=d>1e-6 ? push*dx/d : push*cos(u.lane);
+            const z=d>1e-6 ? push*dz/d : push*sin(u.lane);
+            u.x+=x;u.z+=z;v.x-=x;v.z-=z;
+          }
+        }
+        if (!touched) return;
+      }
+      // A tightly packed wave may still have a trapped unit. Place each
+      // remaining overlap in the nearest open pocket without displacing
+      // any unit whose position has already been settled.
+      for (let i=1;i<units.length;i++) {
+        const u=units[i],x=u.x,z=u.z;
+        if (u.hp<=0) continue;
+        for (let n=0;n<600;n++) {
+          let blocked=false;
+          for (let j=0;j<i;j++) {
+            const v=units[j];
+            if (v.hp>0 && dist2(u,v)<sq(u.r+v.r)) {blocked=true;break;}
+          }
+          if (!blocked) break;
+          const a=n*2.399963+u.lane,r=.27*sqrt(n+1);
+          u.x=x+r*cos(a);u.z=z+r*sin(a);
+          if (u.x*u.x+u.z*u.z>sq(this.R)) {u.x=x;u.z=z;}
+        }
+      }
+    }
+
     tick(keys) {
       this.time+=STEP;
-      if (this.shrink>0) { this.contract(STEP); return; }
+      if (this.shrink>0) { this.contract(STEP); this.spaceCrew(); return; }
+      const pilot=this.players[0];
+      let changed=false;
+      if (pilot.alive && (keys.move || pilot.drive)) changed=this.slide(pilot,Number.isFinite(keys.move)?keys.move:0,true);
+      for (const q of this.players) if (q.id && q.alive) {
+        if (this.slide(q,this.steer(q),true)) changed=true;
+      }
+      if (changed) this.lanePoints();
+      if (pilot.alive) {
+        if (this.supply) {
+          const s=this.supply;
+          s.wait=max(0,s.wait-STEP);
+          if (!s.wait && !this.minions.some(m=>m.kind==='Porter'&&m.hp>0)) this.dispatchHauler(pilot);
+        }
+      }
+      if (this.arsenal) Arsenal.tick(this);
       if ((this.wave-=STEP)<=0) this.nextWave();
       for (const p of this.players) if (p.alive) this.tickPlayer(p,STEP,keys);
       if (this.expanded) this.banners();
       if ((this.scanIn-=STEP)<=0) this.findLoot();
       for (const m of this.minions) this.tickMinion(m,STEP);
+      this.spaceCrew();
       // Compact arrays in place to avoid allocating every tick.
       let keep=0;
       for (const s of this.shots) if (this.tickShot(s,STEP)) this.shots[keep++]=s;
@@ -1569,7 +1784,8 @@
       if (this.state!=='play') this.extra=0;
     }
   }
-  ThornSim.magazineCapacity=mounts=>mounts.reduce((n,key)=>n+(LAUNCHERS[key]?.capacity||0),0);
+  ThornSim.magazineCapacity=mounts=>mounts.reduce((n,key)=>n+(key==='drum'?12:LAUNCHERS[key]?.capacity||0),0);
+  ThornSim.reloadSeconds=mounts=>1.5-.25*min(2,mounts.filter(key=>key==='loader').length);
   ThornSim.branches=BRANCHES;
   globalThis.ThornSim=ThornSim;
 })();

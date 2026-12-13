@@ -189,8 +189,8 @@ check('Grindmaw alternates two fully telegraphed powers, doubles raids and stren
 // test never sets HP, XP, score, cards, minion stats, timing or boss phase.
 check('Rig 1 clears all three stages without a heal, perk, or injected reward',()=>{
   let carry=null;
-  // A fixed winning TRACK replay with automatic reloads and no active power.
-  const seeds=[1,13,24], powers=[], phases=[];
+  // TRACK replay against mobile rivals, with automatic reloads and no active power.
+  const seeds=[4,2,33], powers=[], phases=[];
   for(let stage=1;stage<=3;stage++) {
     const s=make(stage,{mode:'arena',seed:seeds[stage-1],carry});
     s.focus=1;

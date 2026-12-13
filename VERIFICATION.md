@@ -1,3 +1,25 @@
+# Bramble Ball 0.7.0 verification
+
+The Android preview uses version code 7 and `com.oxieg3n.thornshift.preview`. The signing certificate matches 0.6.0. The build passed v2 and v3 signature verification, ZIP alignment, DEX, launcher resource, local origin and manifest checks. The manifest requests zero permissions. The HTML extracted from the signed APK matches both assembled pages byte for byte. The delivery ZIP contains one signed APK.
+
+## Results for 0.7.0
+
+- All 95 groups in ten Node suites passed. The clearance suite checked 62,472 frames across every two-knockout order in both directions, including the wrap between seats 3 and 0. The minimum modeled clearance between deck corners was 0.619 arena units. Over 2.26 million crew pairs were checked during normal play, contractions, boss fights, Endless and a forced pileup.
+- All three champions and both mission bosses moved and braced for their attack warnings. The tests covered movement limits, shield columns, scoring zones, lane attachment, rotating Cleave, frozen drafts and motion after the player is knocked out. A point-blank regression covered five launcher types, three front slots and three distances.
+- Offline Chromium tested the two-pointer controls, keyboard, cancel on pause, projected stick aim, menus and disconnect. The camera checks tracked fixed world points through the entire player arc at 1040 × 720, 850 × 393 and 1280 × 720. Both gamepad inputs were simulated, using browser gamepads and the numeric WebView event.
+- The Workshop checks covered eight modules, Quick Reload, power, unlocks, one-time purchases, three saved rigs and an existing 0.6.0 checkpoint. The simulation covered individual weapon behavior, poison cleanup, ammo delivery, interception, respawn, magazine upgrades and reload timing.
+- The browser runs cleared all eight missions and Sprint. A replay from the packaged HTML cleared all nine Gauntlet rounds with three Legends and one HP remaining, then verified the crown, Endless start and relaunch. Moving crews and opponents alter seeded outcomes. The replay seeds were updated while retaining the victory and progression checks.
+- All 22 P1 recordings played offline in Chromium. Tests exercised both audio warning interruptions, a pause and a crew draft. The 216 crew variants and phone and tablet layouts passed the artwork checks.
+- Disposable browser profiles from 0.1.0 through 0.6.0 retained the tested purchases, rigs, ranks, balances and missions. The 0.4.0 Sprint migration, 0.5.0 pit, ready and relic checkpoints and 0.6.0 Workshop run were tested separately.
+
+See [the test commands](START-HERE.md) and [device checklist](android/README.md). Actual Android installation over 0.6.0, save retention on a device, hardware controller mappings and latency, WebView audio, sleep, memory and frame times still need device testing. The command-line Android build reported an existing deprecated API in the Java host. Android Studio and Windows Gradle builds were not run.
+
+## Release SHA-256 digests
+
+    c231f9fe95aa43f674d80e5b2f12177f667c3d6fc2efec1b2dc4273baa633e4d  Bramble-Ball-0.7.0.apk
+    7fabbe0dcd58b635503bff4f1d18f448fbfd2e8478483ee0f880f2bb2df5b1ad  Bramble-Ball-0.7.0-APK.zip
+    d8220778e37aa0c2bcccb05cdf2eee9de2cb6e3737ecc942adc8e5b2693abbb1  Bramble-Ball.html
+
 # Bramble Ball 0.6.0 verification
 
 The preview uses Android version code 6, the existing app ID `com.oxieg3n.thornshift.preview` and the same certificate as 0.5.0. It has zero requested permissions. The ZIP contains one signed APK. The standalone HTML, Android source asset and HTML extracted from the signed package are identical.

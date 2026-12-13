@@ -10,6 +10,30 @@ const check=(name,fn)=>{fn();console.log('PASS', name);};
 const living=s=>s.players.filter(p=>p.alive);
 const mine=s=>s.minions.filter(m=>m.team===0);
 
+// Contractions assign evenly spaced rail centres. The actual seats can slide
+// either side of those centres, including across angle zero while spectating.
+function checkSeats(s) {
+  const seats=living(s);
+  const clearance=s.railGap();
+  assert.ok(clearance>=2*Math.asin(3.4/s.R));
+  for(const [index,p] of seats.entries()) {
+    near(p.homeA,2*Math.PI*index/seats.length);
+    const offset=p.a-p.homeA;
+    assert.ok(Math.abs(Math.atan2(Math.sin(offset),Math.cos(offset)))<=Math.PI/4+1e-8);
+    near(p.x,s.R*Math.sin(p.a));
+    near(p.z,s.R*Math.cos(p.a));
+    const next=seats[(index+1)%seats.length];
+    const gap=(next.a-p.a+2*Math.PI)%(2*Math.PI);
+    assert.ok(gap>=clearance-1e-8,'Gate overlap between '+p.name+' and '+next.name+' at '+s.time);
+  }
+  for(const l of s.lanes) {
+    const a=s.byId[l.from],b=s.byId[l.to],end=l.points[l.points.length-1];
+    near(l.points[0].x,a.x);near(l.points[0].z,a.z);
+    near(end.x,b.x);near(end.z,b.z);
+    near(l.length,Math.hypot(b.x-a.x,b.z-a.z));
+  }
+}
+
 function impact(s,id,offset=0) {
   const p=s.byId[id];
   const a=p.a+Math.asin(offset/s.R);
@@ -29,7 +53,32 @@ check('Stable physics with 30 and 120 Hz frame schedules',()=>{
   assert.deepEqual(a.ball,b.ball);
   assert.deepEqual(a.stats,b.stats);
   assert.deepEqual(a.minions,b.minions);
+  assert.deepEqual(a.players.map(p=>p.a),b.players.map(p=>p.a));
   assert.equal(a.state,'play');
+});
+
+check('Moving rivals and bosses stay on their own rails and keep every lane attached',()=>{
+  for(const opts of [{mode:'arena'},{mode:'duel'},{mode:'boss'},{mode:'boss2'},
+                    {stage:2},{stage:3},{stage:6},{stage:9}]) {
+    const s=build(opts),human=s.byId[0],boss=s.players.find(p=>p.boss),moved=new Set();
+    const original=s.lanes.slice();
+    let braced=0;
+    for(let i=0;i<9*120;i++) {
+      const move=i<240?0:i<480?1:i<900?-1:0,prior=human.a;
+      const warning=boss?.warning,angle=boss?.a;
+      s.step(dt,{move});
+      if(s.state==='draft')assert.ok(s.choose(0));
+      assert.equal(s.state,'play');
+      if(!move)assert.equal(human.a,prior);
+      if(warning>0){near(boss.a,angle);braced++}
+      checkSeats(s);
+      for(const p of s.players.slice(1))if(Math.abs(p.a-p.homeA)>.03)moved.add(p.id);
+      s.events.length=0;
+    }
+    for(const q of s.players.slice(1))assert.ok(moved.has(q.id),q.name+' stayed parked');
+    if(boss)assert.ok(braced>=179);
+    for(const l of original)assert.ok(s.lanes.includes(l));
+  }
 });
 
 check('Mounted shields cover only their own third and recharge',()=>{
@@ -175,7 +224,8 @@ check('4 to 3 to 2 animated contractions, new routes and one winner',()=>{
       assert.ok(s.byId[m.team].alive);
       if(m.route) assert.ok(s.lanes.includes(m.route) && s.byId[m.dest].alive);
     }
-    for (const [index,p] of living(s).entries()) near(p.a,2*Math.PI*index/living(s).length);
+    checkSeats(s);
+    near(s.byId[0].a,0);
   }
   assert.ok(s.lanes[0].points[8].x<0 && s.lanes[2].points[8].x>0);
   s.byId[2].hp=1;
@@ -209,7 +259,7 @@ check('Human knockout freezes the crew while bots finish both contractions',()=>
     if (!s.shrink && s.state==='play') {
       const live=living(s);
       radii.add(s.R);
-      for(const [j,q] of live.entries()) near(q.a,2*Math.PI*j/live.length);
+      checkSeats(s);
       assert.equal(s.lanes.length,3);
       for (const line of s.lanes) assert.ok(s.byId[line.from].alive && s.byId[line.to].alive);
       assert.equal(live[0].routes.length,live.length===3?2:3);

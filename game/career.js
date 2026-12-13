@@ -12,12 +12,21 @@ const kit={
   beacon:['Beacon',3,95,'Recruit another orc from your starting branch.'],
   coil:['Coil',1,0,'Carriers within 6 units of home move 35% faster.'],
   prism:['Sentry',4,110,'Fires once per second at nearby enemy orcs.'],
+  venom:['Venom Lobber',1,0,'A single grenade shoves the spike and poisons the ground.'],
+  frost:['Frost Bolt',1,35,'Slows orcs on impact. Knocks the spike back.'],
+  tesla:['Arc Coil',3,80,'Auto turret. Chains lightning through up to 3 enemy orcs.'],
+  flame:['Flame Jet',2,55,'Auto turret. Burns nearby orcs in a sweeping cone.'],
+  drum:['Drum Mag',1,0,'Adds 12 rounds to the shared magazine per drum.'],
+  loader:['Speed Loader',2,45,'Cuts 0.25s from every reload. Fit two for a 1s reload.'],
+  reserve:['Reserve',3,65,'First empty magazine each round gets 40% back instantly.'],
+  hauler:['Ammo Orc',1,0,'Runs crates home for 25% ammo or 0.55s off a reload.'],
   standard:['Solid',1,0,'Full impact on a single target.'],
   split:['Scatter',2,60,'Fire three lighter shots in a fan.'],
   pierce:['Piercer',4,90,'Pass through the first enemy orc.'],
   burst:['Burst',1,0,'Launch a nearby spike along your aim.'],
   repair:['Repair',3,70,'Recover 1 HP and restore the crew.'],
   haste:['Haste',2,55,'Double your fire rate for 3 seconds.'],
+  quick:['Quick Reload',1,30,'Fill the magazine instantly, even mid-reload. Base cooldown 13s.'],
   armor:['Plating',1,0,'Start with an extra collector HP.'],
   salvage:['Refinery',1,30,'Bank 25% more energy per crystal.'],
   charge:['Battery',4,85,'Reduce active cooldown by 30%.']
@@ -26,9 +35,16 @@ const kit={
 const modules={
   pulse:[3,4,mint],dartgun:[3,4,mint],heavy:[4,4,mint],prism:[3,2,mint],
   shield:[2,5,'#80bcff'],plate:[2,2,'#80bcff'],relay:[1,3,gold],cooler:[1,2,gold],
-  nest:[2,3,'#b5ef63'],beacon:[3,2,'#b5ef63'],mill:[2,2,violet],coil:[1,2,violet]
+  nest:[2,3,'#b5ef63'],beacon:[3,2,'#b5ef63'],mill:[2,2,violet],coil:[1,2,violet],
+  venom:[3,2,'#c4f12d'],frost:[3,2,'#82deff'],tesla:[4,2,'#c698ff'],flame:[3,2,'#ff7734'],
+  drum:[2,2,'#ffce36'],loader:[2,2,'#63e0ff'],reserve:[2,1,'#ff8c5c'],hauler:[2,1,'#c1f560']
 };
-const partLists=[Object.keys(modules),['standard','split','pierce'],['burst','repair','haste'],['armor','salvage','charge']];
+const racks=[
+  ['STANDARD',['pulse','dartgun','heavy','prism','shield','plate','relay','cooler','nest','beacon','mill','coil']],
+  ['ARSENAL',['venom','frost','tesla','flame']],
+  ['SUPPLY',['drum','loader','reserve','hauler']]
+];
+const partLists=[Object.keys(modules),['standard','split','pierce'],['burst','repair','haste','quick'],['armor','salvage','charge']];
 const categories=['Parts','Ammo','Active','Passive'],fields=['grid','ammo','active','passive'];
 const jobs=[
   ['First strike','duel','Break Zoggin’s collector in a duel. Clear his guards, then hit the spike.','win',1,35,'Dart'],
@@ -64,7 +80,10 @@ function copyRig(a){
 }
 function power(grid){return grid.reduce((n,id)=>n+(id?modules[id][0]:0),0)}
 function budget(xp){return min(24,15+2*floor(xp/100))}
-function gun(id){return id==='pulse'||id==='dartgun'||id==='heavy'}
+function gun(id){return id==='pulse'||id==='dartgun'||id==='heavy'||id==='venom'||id==='frost'}
+// Free parts are always usable, including on old saves. Don't rewrite the
+// inventory on upgrade just to stamp the new starter gear into each profile.
+function availableGear(id,a=profile){return kit[id]?.[2]===0||a.owned.includes(id)}
 function validateGrid(a,xp) {
   if(!Array.isArray(a)||a.length!==15||a.some(id=>id!==''&&!partLists[0].includes(id)))return 'Unknown grid part';
   const guns=a.filter(gun).length;
@@ -76,8 +95,8 @@ function validateGrid(a,xp) {
 }
 function validRig(r,a){
   return r&&branchIds.includes(r.branch)&&!validateGrid(r.grid,a.xp)&&
-    r.grid.every(id=>!id||a.owned.includes(id))&&
-    fields.slice(1).every((field,i)=>partLists[i+1].includes(r[field])&&a.owned.includes(r[field]))
+    r.grid.every(id=>!id||availableGear(id,a))&&
+    fields.slice(1).every((field,i)=>partLists[i+1].includes(r[field])&&availableGear(r[field],a))
 }
 function save(){
   profile.rigs[profile.rig]=copyRig(profile);
@@ -91,7 +110,7 @@ function read(){
     const a=JSON.parse(raw);
     for(let f of ['xp','points','wins','games'])if(!Number.isSafeInteger(a[f])||a[f]<0)throw Error('invalid profile');
     if(!Array.isArray(a.owned)||!Array.isArray(a.done))throw Error('invalid inventory');
-    a.owned=Array.from(new Set([...a.owned.filter(x=>Object.prototype.hasOwnProperty.call(kit,x)),...initial.owned]));
+    a.owned=Array.from(new Set(a.owned.filter(x=>Object.prototype.hasOwnProperty.call(kit,x))));
     if(!Array.isArray(a.rigs)){
       // Version 1 had a single row of three mounts. Keep the original save
       // intact in a local backup before projecting that row onto columns 1,3,5.
@@ -115,13 +134,13 @@ function item(){return tab?profile[fields[tab]]:profile.grid[slot]}
 function selectRig(i){
   if(i===profile.rig)return;
   save();profile.rig=i;Object.assign(profile,copyRig(profile.rigs[i]));
-  undoGrid=null;slot=2;partPick=profile.grid[slot]||'pulse';save();sound('fit')
+  undoGrid=null;slot=2;partPick=profile.grid[slot]||'pulse';placingPart=false;save();sound('fit')
 }
 function changeGrid(newGrid,j,undo=true){
   const reason=validateGrid(newGrid,profile.xp);
   if(reason)return tip(reason);
   if(undo)undoGrid=[...profile.grid];
-  profile.grid=newGrid;slot=j;if(newGrid[j])partPick=newGrid[j];
+  profile.grid=newGrid;slot=j;placingPart=false;if(newGrid[j])partPick=newGrid[j];
   save();sound('fit')
 }
 function swapCells(i,j){
@@ -138,7 +157,7 @@ function undoEdit(){
 }
 function equip(id,j=slot,fromDrag=false) {
   if(!partLists[tab].includes(id))return;
-  let [name,lv,cost]=kit[id],own=profile.owned.includes(id);
+  let [name,lv,cost]=kit[id],own=availableGear(id);
   if(lv>rank())return tip('Requires rank '+lv);
   let load=profile.grid.slice();
   if(!tab){
@@ -172,7 +191,7 @@ function complete(champion=false){
   sound(win?'win':'loss')
 }
 let profile=read(),result=null,mission=-1,selected=0,slot=2,tab=0;
-let partPick=profile.grid[slot]||'pulse',undoGrid=null,preview=false,armyFrom='home',branchPick=profile.branch;
+let partPick=profile.grid[slot]||'pulse',placingPart=false,undoGrid=null,preview=false,armyFrom='home',branchPick=profile.branch;
 let page='home',sim=new ThornSim(profile),homeSim=sim,backTo='home',helpFrom='home';
 let banner='',bannerEnd=0,menuNotice='',menuUntil=0;
 function tip(text){menuNotice=text;menuUntil=clock+1.5}
@@ -180,7 +199,7 @@ function go(name){page=name;buttons.length=0;menuNotice='';resetInput()}
 function home(){
   run=null;sim=homeSim=new ThornSim(profile);result=null;go('home')
 }
-function garage(from){backTo=from;tab=0;preview=false;partPick=profile.grid[slot]||'pulse';go('garage')}
+function garage(from){backTo=from;tab=0;preview=placingPart=false;partPick=profile.grid[slot]||'pulse';go('garage')}
 function army(from){armyFrom=from;branchPick=from==='pause'?sim.players[0].branch:profile.branch;go('army')}
 function exitArmy(){if(armyFrom==='home')home();else go(armyFrom)}
 function assignBranch(){profile.branch=branchPick;save();sound('fit');exitArmy()}

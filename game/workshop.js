@@ -5,7 +5,51 @@ function glyph(id,x,y,r){
   const t=modules[id][2],light=tint(t,.5),shade=tint(t,-.51),edge='#080f20';
   c.save();c.translate(x,y);c.scale(r/30,r/30);c.lineJoin='round';
   const pack=(x,y,w,h,f=t)=>panel(x,y,w,h,f,edge,Math.min(4,w/4),2.4);
-  if(gun(id)){
+  if(id==='venom'){
+    pack(-8,-24,16,13,shade);
+    disc(12,-18,7,null,light,3);pack(-15,-19,25,10,light);
+    poly([[-13,-11],[12,-11],[21,3],[16,21],[0,25],[-16,21],[-21,3]],t,edge,3);
+    clanBadge(0,8,16,light);
+    disc(-16,-15,2.5,paper);disc(23,-11,3,t,edge,1.6)
+  }else if(id==='frost'){
+    poly([[0,-27],[9,-13],[6,-5],[19,-8],[25,5],[10,5],[0,26],[-10,5],[-25,5],[-19,-8],[-6,-5],[-9,-13]],shade,edge,3);
+    for(let k=0;k<6;k++){
+      line([[0,0],[0,-23]],t,4);
+      line([[-6,-18],[0,-12],[6,-18]],light,3);c.rotate(PI/3)
+    }
+    disc(0,0,7,paper,edge,2)
+  }else if(id==='tesla'){
+    pack(-19,14,38,10,shade);pack(-9,-9,18,27,t);
+    for(let j=0;j<3;j++)pack(-14,j*7-3,28,5,shade);
+    disc(0,-13,11,t,edge,3);disc(-3,-16,4,paper);
+    for(let side of [-1,1]){
+      line([[side*15,-21],[side*23,-14],[side*16,-7],[side*25,3]],edge,7);
+      line([[side*15,-21],[side*23,-14],[side*16,-7],[side*25,3]],light,3)
+    }
+  }else if(id==='flame'){
+    poly([[-20,8],[-14,-13],[-8,-4],[0,-26],[12,-12],[14,-17],[21,7],[14,19],[0,25],[-13,20]],t,edge,3);
+    poly([[-12,11],[-6,0],[0,6],[6,-10],[12,12],[7,20],[-7,20]],gold);
+    poly([[-5,15],[1,6],[5,16],[0,22]],paper)
+  }else if(id==='drum'){
+    pack(-18,-25,36,17,shade);pack(-13,-21,26,10,t);
+    disc(0,5,20,t,edge,3);disc(0,5,14,shade,edge,2);
+    for(let j=0;j<7;j++)disc(cos(j*TAU/7)*10,5+sin(j*TAU/7)*10,3,light);
+    disc(0,5,4,edge)
+  }else if(id==='loader'){
+    disc(3,1,20,shade,edge,3);arc(3,1,14,-PI*.75,PI*.72,light,3);
+    for(let j of [-1,0,1])line([[-24,j*8],[-14,j*8]],t,4);
+    icon('key',4,0,16,gold)
+  }else if(id==='reserve'){
+    pack(-12,-22,24,13,light);pack(-24,-14,48,36,t);pack(-20,-10,40,28,shade);
+    for(let x of [-11,0,11]){
+      poly([[x-4,10],[x-4,-2],[x,-8],[x+4,-2],[x+4,10]],light,edge,1.6);
+      rect(x-4,11,8,3,gold)
+    }
+  }else if(id==='hauler'){
+    c.drawImage(unitArt('Runner',false,t),-29,-30,50,50);
+    pack(-3,3,29,21,gold);
+    for(let i=0;i<3;i++)pack(1+i*8,7,5,13,edge)
+  }else if(gun(id)){
     const thick=id==='heavy',twin=id==='dartgun';
     pack(-19,1,38,23,shade);
     for(let k of twin?[-10,10]:[0]){
@@ -50,7 +94,44 @@ function glyph(id,x,y,r){
 function neighbors(i,j){return abs(i%5-j%5)+abs(floor(i/5)-floor(j/5))===1}
 function partStatus(id){
   const [name,level,cost]=kit[id];
-  return profile.owned.includes(id)?'':level>rank()?'R'+level:String(cost)
+  return availableGear(id)?'':level>rank()?'R'+level:String(cost)
+}
+const rackTags={
+  venom:'POISON',frost:'SLOW',tesla:'AUTO ARC',flame:'AUTO FIRE',
+  drum:'+12 ROUNDS',loader:'−0.25s',reserve:'40% ONCE',hauler:'DELIVERY'
+};
+function chooseRack(i){
+  tab=0;placingPart=true;preview=false;
+  if(!racks[i][1].includes(partPick))partPick=racks[i][1][0]
+}
+function workshopRack(x,w){
+  const group=racks.findIndex(([,parts])=>parts.includes(partPick)),bw=(w-12)/3;
+  racks.forEach(([name],i)=>button(name,x+i*(bw+6),193,bw,49,()=>chooseRack(i),group===i?gold:'',24));
+  const cols=group?2:4,big=cols===2,cw=(w-6*(cols-1))/cols,ch=big?115:74;
+  racks[group][1].forEach((id,i)=>{
+    const l=x+(i%cols)*(cw+6),y=253+floor(i/cols)*(ch+7),status=partStatus(id);
+    const accent=modules[id][2],sel=partPick===id,fitted=profile.grid.includes(id);
+    const hover=hit(l,y,cw,ch,()=>{partPick=id;placingPart=true},'part '+id);
+    panel(l,y,cw,ch,sel?'#164049':hover?'#253758':'#151f3b',sel?accent:'#3b5076',9,sel?3:1.5);
+    if(big){
+      const plate=[[l+4,y+11],[l+11,y+4],[l+cw*.38,y+4],[l+cw*.24,y+ch-4],[l+4,y+ch-4]];
+      c.save();poly(plate,tint(accent,-.63));cropPoly(plate);
+      rays(l+cw*.15,y+ch/2,180,21,'#ffffff26',i+8,.05);
+      tone(l,y,cw*.4,ch,ink,.39,8,.19);c.restore();
+      glyph(id,l+cw*.16,y+ch/2,min(43,cw*.16));
+      const ax=l+cw*.37;
+      txt(rackTags[id],ax,y+21,18,accent,'left','d',cw*.53);
+      txt(kit[id][0].toUpperCase(),ax,y+52,29,paper,'left','i',cw*.59);
+      const state=status?(status[0]==='R'?'RANK '+kit[id][1]:status+' SCRAP'):fitted?'FITTED':'READY';
+      txt(state,ax,y+89,20,status?(status[0]==='R'?muted:gold):mint,'left','d',cw*.39);
+      icon('key',l+cw-36,y+88,11,gold);txt(modules[id][0],l+cw-13,y+88,19,paper,'right','d')
+    }else{
+      glyph(id,l+cw*.47,y+28,24);
+      txt(kit[id][0],l+cw/2,y+58,21,paper,'center','d',cw-10);
+      if(status)txt(status,l+cw-6,y+15,17,status[0]==='R'?muted:gold,'right','d');
+      else if(fitted)icon('check',l+cw-14,y+15,10,mint)
+    }
+  })
 }
 function workshop(){
   const l=29,lw=(W-79)*.49,r=l+lw+21,rw=W-r-29;
@@ -74,7 +155,7 @@ function workshop(){
       const lit=id&&modules[id][2];
       const relay=(id==='relay'&&g.some((v,n)=>gun(v)&&neighbors(i,n)))||
         (gun(id)&&g.some((v,n)=>v==='relay'&&neighbors(i,n)));
-      const over=hit(x,y,cw,92,()=>{slot=i;tab=0;if(id)partPick=id},'slot '+i);
+      const over=hit(x,y,cw,92,()=>{slot=i;tab=0;if(id&&!placingPart)partPick=id},'slot '+i);
       let drop=dragging&&inside(dragging.xy,{x,y,w:cw,h:92});
       panel(x,y,cw,92,on?'#22434e':over||drop?'#274261':id?'#1e2a4b':'#0b132b',on||drop?mint:relay?gold:id?'#586889':'#2e4064',8,on?3:1.5);
       if(id){
@@ -86,13 +167,18 @@ function workshop(){
         line([[x+cw/2,y+35],[x+cw/2,y+53]],on?mint:'#3c5273',3)
       }
     }
-    txt('Front row at top. Drag parts between mounts.',l+lw/2,515,20,muted,'center','p',lw-30)
   }else{
     let x=l+lw/2;
     for(let k=1;k<4;k++)el(x,371,lw*.14*k,24*k,null,'#45547e',1.8);
     let dummy={a:0,x:0,z:0,aim:sin(clock*1.3)*.23,id:0,grid:profile.grid,reload:Array(15).fill(0),shields:Array(15).fill(0)};
     collector(dummy,(px,z,h)=>[x+px*lw/8*(1+.062*z),437+z*39-h*30,46],true);
-    txt('MAGAZINE   '+ThornSim.magazineCapacity(profile.grid)+'   /   RELOAD   1.5s',x,514,22,mint,'center','d',lw-28)
+  }
+  const cap=ThornSim.magazineCapacity(profile.grid),secs=ThornSim.reloadSeconds(profile.grid);
+  const readout='MAGAZINE   '+cap+'    /    RELOAD   '+secs+'s';
+  if(preview)txt(readout,l+lw/2,515,22,mint,'center','d',lw-28);
+  else{
+    txt(readout,l+17,515,22,mint,'left','d',lw*.53);
+    txt('Drag parts to fit',l+lw-17,515,20,muted,'right','p',lw*.38)
   }
   let bw=(lw-46)/3;
   button(preview?'EDIT GRID':'VIEW RIG',l+15,542,bw,56,()=>{preview=!preview},preview?mint:'',23);
@@ -106,39 +192,35 @@ function workshop(){
   txt('ARMY   /   '+crew.name.toUpperCase(),l+92,y+28,24,paper,'left','d',lw-152);
   icon('arrow',l+lw-45,y+29,15,violet);
   const w=(rw-24)/4;
-  for(let i=0;i<4;i++)button(categories[i].toUpperCase(),r+i*(w+8),125,w,58,()=>{tab=i;if(!i)preview=false},i===tab?mint:'',26);
+  for(let i=0;i<4;i++)button(categories[i].toUpperCase(),r+i*(w+8),125,w,58,()=>{
+    tab=i;placingPart=false;if(!i)preview=false
+  },i===tab?mint:'',26);
   if(!tab){
-    let cell=(rw-18)/4;
-    partLists[0].forEach((id,i)=>{
-      const x=r+(i%4)*(cell+6),y=202+floor(i/4)*98;
-      const status=partStatus(id),b=modules[id],sel=partPick===id;
-      const h=hit(x,y,cell,91,()=>{partPick=id},'part '+id);
-      panel(x,y,cell,91,sel?'#174148':h?'#253758':'#151f3b',sel?mint:'#3b5076',9,sel?2.5:1.4);
-      glyph(id,x+cell*.47,y+34,28);
-      txt(kit[id][0],x+cell/2,y+73,22,paper,'center','d',cell-10);
-      if(status)txt(status,x+cell-6,y+15,17,status[0]==='R'?muted:gold,'right','d');
-      else if(profile.grid.includes(id))icon('check',x+cell-14,y+15,10,mint)
-    });
-    const id=partPick,t=kit[id],a=modules[id],unlocked=profile.owned.includes(id),isCurrent=profile.grid[slot]===id;
+    workshopRack(r,rw);
+    const id=partPick,t=kit[id],a=modules[id],unlocked=availableGear(id),isCurrent=profile.grid[slot]===id;
     panel(r,501,rw,190,'#111d36','#3d5374',12);
     txt(t[0].toUpperCase(),r+17,528,29,a[2],'left','i',rw*.39);
     txt(a[0]+' POWER    '+profile.grid.filter(v=>v===id).length+' / '+a[1]+' FITTED',W-47,527,21,muted,'right','d',rw*.55);
     const magazine=gun(id)?' Adds '+ThornSim.magazineCapacity([id])+' rounds.':'';
-    wrap(t[3]+magazine,r+17,563,rw-30,21,paper,'left',1.14);
+    wrap(t[3]+magazine,r+17,562,rw-32,20,paper,'left',1.14);
     let place=['FRONT','MID','REAR'][floor(slot/5)]+'  '+(slot%5+1);
     txt(place,r+18,643,25,mint,'left','d',rw*.31);
     const locked=rank()<t[1];
     button(isCurrent?'FITTED':locked?'RANK '+t[1]:unlocked?'FIT PART':'BUY & FIT   '+t[2],r+rw*.36,614,rw*.64-16,57,()=>equip(id),isCurrent||locked?'':unlocked?mint:gold,25)
   }else{
+    const compact=partLists[tab].length===4,h=compact?95:111;
     partLists[tab].forEach((id,i)=>{
-      const y=209+i*125,[name,lv,cost,info]=kit[id],own=profile.owned.includes(id),cur=item()===id,locked=rank()<lv;
-      let over=hit(r,y,rw,111,()=>equip(id),name);
-      panel(r,y,rw,111,cur?'#164049':over?'#29375a':'#111d3b',cur?mint:'#3a4a70',10);
-      txt(name.toUpperCase(),r+18,y+32,31,locked?muted:paper,'left','i',rw-158);
-      txt(info,r+18,y+78,22,muted,'left','p',rw-37);
-      txt(cur?'FITTED':locked?'RANK '+lv:own?'FIT':'BUY  '+cost,r+rw-17,y+32,22,cur?mint:locked?muted:own?paper:gold,'right','b')
+      const y=(compact?199:209)+i*(compact?103:125),[name,lv,cost,info]=kit[id],own=availableGear(id),cur=item()===id,locked=rank()<lv;
+      let over=hit(r,y,rw,h,()=>equip(id),name);
+      panel(r,y,rw,h,cur?'#164049':over?'#29375a':'#111d3b',cur?mint:'#3a4a70',10);
+      txt(name.toUpperCase(),r+18,y+28,30,locked?muted:paper,'left','i',rw-158);
+      wrap(info,r+18,y+(compact?58:72),rw-37,compact?18:20,muted,'left',1.12);
+      txt(cur?'FITTED':locked?'RANK '+lv:own?'FIT':'BUY  '+cost,r+rw-17,y+28,22,cur?mint:locked?muted:own?paper:gold,'right','b')
     });
-    wrap('One purchase unlocks the part on every rig. Each rig saves its own gear and army.',r+9,621,rw-16,22,muted);
+    if(tab===1){
+      txt('Venom always fires one grenade.',r+rw/2,595,21,muted,'center','p',rw-16);
+      button('AMMO UPGRADES   /   SUPPLY',r,622,rw,62,()=>chooseRack(2),gold,28)
+    }else wrap('One purchase unlocks the part on every rig. Each rig saves its own gear and army.',r+9,629,rw-16,20,muted)
   }
 }
 function armyView(){

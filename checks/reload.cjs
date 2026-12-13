@@ -13,7 +13,7 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'..','
     const errors=[];
     tab.on('pageerror',e=>errors.push(e.message));
     tab.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())});
-    await tab.addInitScript(()=>{window.requestAnimationFrame=()=>1;Math.random=()=>2/4294967296});
+    await tab.addInitScript(()=>{window.requestAnimationFrame=()=>1;Math.random=()=>8/4294967296});
     await tab.goto(url);
     const ev=code=>tab.evaluate(code);
     const point=label=>tab.evaluate(label=>{

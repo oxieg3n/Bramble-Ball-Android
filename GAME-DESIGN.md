@@ -1,6 +1,6 @@
 # Bramble Ball • Game design and balance notes
 
-**Revision 0.6.0** • Solo, offline, landscape Android. Quick Battle offers a four-way fight. Missions offer eight individual challenges. Gauntlet gives you a nine-round campaign, a shorter Sprint and an Endless mode for the crew that took the crown.
+**Revision 0.7.0** • Solo, offline, landscape Android. Quick Battle offers a four-way fight. Missions offer eight individual challenges. Gauntlet gives you a nine-round campaign, a shorter Sprint and an Endless mode for the crew that took the crown.
 
 ## Scrapjaw Pit
 
@@ -18,7 +18,7 @@ Consider a fallen mechanical hunter carrying four crystals. A normal wave orc dr
 
 ## Reload timing
 
-The player has one magazine across all manual launchers. Each Pulse adds 16 charges, each Repeater adds 24 and each Hammer adds 8. One firing mount spends a single charge, even for a three-projectile Scatter fan. When more than one launcher fires on the last tick, the entire volley completes. Haste and Relays accelerate consumption as well as fire rate. Sentries run independently.
+The player has one magazine across all manual launchers. Each Pulse adds 16 charges, each Repeater adds 24 and each Hammer adds 8. Venom adds 5 and Frost adds 10. One firing mount spends a single charge, even for a three-projectile Scatter fan. When more than one launcher fires on the last tick, the entire volley completes. Haste and Relays accelerate consumption as well as fire rate. Sentries run independently.
 
 An empty magazine triggers a 1.5-second reload. Tap Reload or press R to refill a partial magazine early. An ongoing refill ignores further requests. A jam and reload can overlap. Both must end before a manual launcher can fire. Shields, powers and army actions continue to work. Pauses, drafts and arena contraction freeze the timer. Each new round or restarted round begins full. Bots retain their existing burst timings.
 
@@ -26,13 +26,19 @@ With the starter rig the first uninterrupted magazine lasts 408 ticks at 120 Hz.
 
 ## Arena rules
 
-- The camera sits above and behind a stationary modular collector. A projected 3D board and dimensional launcher forms use the same perspective mapping as aiming. The orcs are illustrated sprites, with small, armored and mechanical variants. The ball travels on a plane.
-- Four-way starts with three rivals around a radius of 12. The first knockout brings the radius to 10, then 8.5. Contraction takes 1.15 seconds. Remaining collectors reseat, the ball moves to center and unbanked crystals move with the floor.
+- The camera stays above and behind the center of your starting arc. Collector travel never changes the projection. At a knockout the view adjusts to the new ring size. A projected 3D board and dimensional launcher forms use the same perspective mapping as aiming. The orcs are illustrated sprites, with small, armored and mechanical variants. The ball travels on a plane.
+- Four-way starts with three rivals around a radius of 12. The first knockout brings the radius to 10, then 8.5. Contraction takes 1.15 seconds. Surviving bots take new rail centers, the player keeps their angle, the ball moves to center and unbanked crystals move with the floor.
 - Standard collectors start with four HP. Starter Plating adds one and each Hull plate adds one. Each goal costs one HP. Loose shots clear orcs and propel the ball. A common rail bounces the ball. A fresh shield on the correct mount intercepts once and takes 12 seconds to recharge.
 - A long rally overloads the spike, bypassing guards, shields and Iron Jaw. If the rally continues, the spike turns toward an opponent near its heading. Burst can still redirect it. Overload and the forced turn start at 6 and 14 seconds in Quick Battle, Missions and Act 1. They start at 5 and 12 seconds in rounds 4–5, then 4.25 and 10.5 seconds in rounds 6–9. The corresponding timings repeat in Endless.
 - Every pair of collectors shares a route. Four crews create six total lanes, three belonging to you. With three crews, yours has two. A duel has three lanes, including two curved flanks. The first wave starts at 1.5 seconds and repeats every six seconds. A standard route supports up to two wave orcs per team. Focus adds one slot and a living War Marshal can add another.
 - A breach sacrifices the runner and jams the affected collector for one second, or two with Gate crash. The Armored Battle Mammoth can extend the jam to 2.8 seconds. An ordinary jam starts a 3.5-second protection window. A breach grants no immediate goal or crew XP.
 - If you fall with multiple enemies left, they keep playing to the last collector. Your counters stop at knockout. **Skip** fast-forwards through the remaining fight.
+
+## Moving collectors and contact
+
+The player travels at up to 0.61 radians per second. Each seat has a quarter-circle rail. Rival crews estimate the spike position, aim for a line through it to an opposing gate and occasionally dodge incoming shots. Veterans react more often. Enraged bosses move faster and all bosses brace during a warning. Cleave faces the moving player. Hook targets a flank relative to the player’s current orientation.
+
+Each moving deck reserves a half-angle of `atan2(3.72, R - 2.12)`. This covers the front corners of a 7.14 by 3.28 deck plus a bumper. The arcs occupied by the narrower scoring strips are disjoint. Bots yield toward their own rail centers when the player needs clearance. The lane endpoints, shield columns, returns and scoring zones follow the moving rigs. Footprint separation also runs after simultaneous deployments, growth, fusions and contraction.
 
 ## Gauntlet
 
@@ -181,15 +187,23 @@ One local checkpoint serves the campaign, Sprint and Endless. Quick Battle and M
 
 ## Collector construction
 
-Each profile holds three independent rigs. All 15 cells accept any unlocked part. Row one faces the board. Launcher columns change the launch point in steps of 1.3 arena units. The three rows start shots 1.70, 1.15 and 0.60 units in front of the collector, respectively. Turn on the battle preview in the Workshop to see the same layout used in play.
+Each profile holds three independent rigs. All 15 cells accept any unlocked part. Row one faces the board. Launcher columns change the launch point in steps of 1.3 arena units. For normal returns the three rows start shots 1.70, 1.15 and 0.60 units in front of the collector, respectively. At point-blank range the origin moves back toward the deck center to avoid firing behind the spike. Turn on the battle preview in the Workshop to see the same layout used in play.
 
-The power allowance at ranks 1–6 is 15, 17, 19, 21, 23 and 24. It stays at 24 thereafter. Keep at least one and at most four manually aimed launchers across Pulse, Repeater and Hammer. Sentries count separately. Purchase a part once to place multiple copies within the limits on any of the three rigs.
+The power allowance at ranks 1–6 is 15, 17, 19, 21, 23 and 24. It stays at 24 thereafter. Keep at least one and at most four manually aimed launchers across Pulse, Repeater, Hammer, Venom Lobber and Frost Bolt. Automatic turrets count separately. Purchase a part once to place multiple copies within the limits on any of the three rigs.
 
 | Part | Power | Per rig | Rank and scrap | Effect |
 | --- | ---: | ---: | --- | --- |
 | Pulse | 3 | 4 | Starter | Balanced launcher |
 | Repeater | 3 | 4 | Starter | Rapid shots for clearing orcs |
 | Hammer | 4 | 4 | Rank 2, 45 | Slower hits with more shove |
+| Venom Lobber | 3 | 2 | Starter | One grenade per shot, including with Scatter. A 2.5-second pool poisons enemies inside a 2.35-unit radius |
+| Frost Bolt | 3 | 2 | Rank 1, 35 | Hits the spike and slows enemy orcs by 55% for 1.4 seconds |
+| Arc Coil | 4 | 2 | Rank 3, 80 | Automatic lightning chains through up to three enemy orcs |
+| Flame Jet | 3 | 2 | Rank 2, 55 | Automatic close defense covering a cone up to 4.8 units long |
+| Drum Mag | 2 | 2 | Starter | Adds 12 shared rounds |
+| Speed Loader | 2 | 2 | Rank 2, 45 | Subtracts 0.25 seconds from each reload, down to 1 second |
+| Reserve | 2 | 1 | Rank 3, 65 | Restores 40% of capacity, rounded up, the first time the magazine runs dry each round |
+| Ammo Orc | 2 | 1 | Starter | Fetches 25% of capacity, rounded up, or removes 0.55 seconds from a reload |
 | Sentry | 3 | 2 | Rank 4, 110 | Automatically targets nearby orcs once per second |
 | Shield | 2 | 5 | Starter | Blocks an incoming spike in the same fifth of the gate. Each shield recharges separately in 12 seconds |
 | Hull plate | 2 | 2 | Starter | Adds one collector HP |
@@ -207,6 +221,8 @@ For gear, choose one item per row. Parentheses give the required rank and scrap 
 | Ammo | Solid for full impulse | Scatter (2, 60) fires a fan of three shots | Piercer (4, 90) passes through the first orc |
 | Active | Burst redirects a nearby spike | Haste (2, 55) doubles firing speed for three seconds | Repair (3, 70) restores one HP and heals the crew |
 | Passive | Plating adds one collector HP | Refinery (1, 30) adds 25% energy to each delivery | Battery (4, 85) reduces active cooldown by 30% |
+
+Quick Reload is a fourth **Active** choice at rank 1 for 30 scrap. It has a 13-second base cooldown, refills immediately and ignores attempts on a full magazine. Reserve, the Ammo Orc and Quick Reload leave the rules for crystal progression unchanged. The Ammo Orc uses a 3.6-second interval between shipments and a 4.5-second replacement delay after a loss. A live runner, crates, ammo and rail offsets stay out of saved crew snapshots.
 
 ## Army branches
 

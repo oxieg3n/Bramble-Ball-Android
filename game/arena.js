@@ -1,10 +1,10 @@
-// A fixed over-the-shoulder perspective. Inverting the same projection keeps
+// A fixed view behind the midpoint of the player rail. Inverting the same projection keeps
 // aiming aligned through ring contractions and tablet / phone aspect changes.
 let camera,skyTex,ringTex,ringKey,ringTime,sceneStage;
 function invalidateScene(){skyTex=ringTex=ringKey=null}
 function cameraAt(R) {
   let dist=R+10.8,high=12,L=hypot(dist,high);
-  camera={R,L,co:dist/L,si:high/L,f:950+(12-R)*34,wx:clamp(W/1160,.85,1.26),cy:335+(12-R)*9};
+  camera={R,L,co:dist/L,si:high/L,f:815+(12-R)*31-max(0,1260-W)*.15,wx:clamp(W/1160,.85,1.26),cy:310+(12-R)*7-max(0,1220-W)*.053};
 }
 function P(x,z,h=0){
   const a=camera,S=a.f/(a.L-z*a.co-h*a.si);
@@ -775,6 +775,13 @@ function floorArt(sim){
     poly([[-12,-45],[36,-45],[3,-8],[31,-8],[-26,49],[-11,9],[-37,9]],'#b7edff',ink,5)
   }else clanBadge(0,0,center[2]*1.74,hot?'#ffac5a':'#aeadd6');
   c.restore();
+  c.restore();
+}
+// Keep the expensive scuffs and print texture cached. Project the moving
+// gates and bumper separately so the scoring strips track the rig.
+function gateArt(sim){
+  const zone=arenaZone(sim),z=pitStyles[zone],R=sim.R,cold=zone===2,hot=zone===3;
+  c.save();cropPoly(circle3(R));
   for(let p of sim.players){
     if(!p.alive)continue;
     let C=colors[p.id],t=Math.asin(3.4/R),a=p.a;
@@ -823,11 +830,12 @@ function arenaArt(sim){
     c=ctx
   }
   c.drawImage(skyTex,0,0,W,H);
-  let key=sim.R.toFixed(2)+'-'+sim.players.filter(p=>p.alive).map(p=>p.id+'_'+p.a.toFixed(2)).join();
+  let key=sim.R.toFixed(2);
   if(!ringTex || key!==ringKey&&(!sim.shrink||clock-ringTime>.045)){
     if(!ringTex)ringTex=sheet(W*D,H*D);c=ringTex.getContext('2d');
     c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W+2,H+2);c.lineJoin='round';
     floorArt(sim);c=ctx;ringKey=key;ringTime=clock
   }
   c.drawImage(ringTex,0,0,W,H)
+  gateArt(sim)
 }

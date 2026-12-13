@@ -1,6 +1,6 @@
 # Bramble Ball • The Gauntlet
 
-**Offline Android preview 0.6.0** • December 13, 2026
+**Offline Android preview 0.7.0** • December 13, 2026
 
 Knock the orange spike into rival collectors. Only the spike can take HP from a collector. Protect the orcs bringing crystals home to earn upgrades. The last collector standing wins.
 
@@ -8,13 +8,39 @@ Knock the orange spike into rival collectors. Only the spike can take HP from a 
 
 ## Install or update
 
-If the APK came in a ZIP, extract it first. Open **Bramble-Ball-0.6.0.apk** on Android 8.0 or newer with a current system WebView. **Leave the earlier preview installed and choose Update.** If Android unexpectedly offers a fresh install or reports a conflict, keep your existing app and data intact. See android/README.md. A first-time player can choose Install.
+If the APK came in a ZIP, extract it first. Open **Bramble-Ball-0.7.0.apk** on Android 8.0 or newer with a current system WebView. **Leave the earlier preview installed and choose Update.** If Android unexpectedly offers a fresh install or reports a conflict, keep your existing app and data intact. See android/README.md. A first-time player can choose Install.
 
 Look for the green orc inside a brass spiked ball. Check your three rigs, branch choices, rank, scrap, mission clears and purchases after updating. An unfinished 0.4.0 Gauntlet continues as a **3-Round Sprint** with 40 bolts for each round already cleared. Finish that Sprint or use **Pause → End Run → Leave** during the fight to free the save slot for a new campaign.
 
 Earlier Bramble Ball and Thornshift previews use the same Android profile. From Thornshift 0.1.0, the three mounts move to the front row of Rig 1 in columns 1, 3 and 5. The other two rigs start with default layouts.
 
 The APK and browser game keep separate local saves. Browser storage can vary by file path. Clearing storage or uninstalling erases the save. If you see **Session only**, keep the game open. Progress may be lost on exit.
+
+## Moving and aiming
+
+Hold the left or right end of **Move** to drive. The diamond marks your position. The view stays fixed behind the middle of your 90° arc, 45° each way. Use your other thumb to hold **Track** or drag on the arena. Line the sight up with a rival and slide until the spike crosses the line. Try a shot from the side to reach a gate that was behind a crowd.
+
+Other crews can slide to change their angle or dodge. Collectors cannot pass through one another. Watch the edge of the deck when you close in on a neighbor. Bosses stop moving during their attack warnings. The 1.5-second warning is a chance to get a clean return.
+
+| Action | Controller | Touch or keyboard |
+| --- | --- | --- |
+| Move | Left stick horizontally | Move, A/D or left/right arrows |
+| Aim and fire | Right stick points along the screen, RT fires | Touch and drag on the arena |
+| Follow and fire at the spike | Hold A with the right stick centered | Hold Track or Space |
+| Reload | X | Reload or R |
+| Active ability | B | Tap the ability or press E |
+| Change reinforced lane | LB or RB | Tap a lane |
+| Pause or resume | Start | Pause or Escape |
+
+Use the D-pad or left stick in menus. A selects and B goes back. LB and RB cycle through controls. In the Workshop, select a mount, move to another mount and press X to swap. Release held controls after a card or pause screen opens. A tap on the screen can start sound if the WebView needs a touch gesture.
+
+## A free rank 1 build
+
+On a stock **Rig 1**, replace the front-row Pulse in column 2 with **Parts → Arsenal → Venom Lobber**. Replace the back-row Coil in column 3 with **Parts → Supply → Ammo Orc**. Put a **Drum Mag** in a free middle slot. This uses 15 of 15 power and carries 41 rounds. Keep the Repeater to knock the spike back between grenades. Changes apply to new fights. A saved Gauntlet retains its own kit.
+
+- **Supply** also has Speed Loaders and a one-use emergency Reserve. The **Ammo** tab includes a shortcut to Supply. Pick **Quick Reload** under **Active** for 30 scrap at rank 1. It instantly fills a partial or empty magazine, including during a reload, with a base cooldown of 13 seconds.
+- **Ammo Orc** runs to a marked crate and returns to your current position. A delivery restores a quarter of a magazine or shortens an ongoing reload by 0.55 seconds. An orc with a full crate waits for space. If enemies intercept the runner, the next one must fetch a fresh crate. Only crystals earn crew experience.
+- **Arsenal** offers two manual launchers and two automatic defenses. Venom Lobber fires a single grenade and leaves a poison pool. Frost Bolt slows orcs. Both push the spike. Arc Coil chains through up to three enemy orcs. Flame Jet sweeps approaching orcs. The automatic defenses keep firing during a reload.
 
 ## Reload and sound
 
@@ -115,6 +141,9 @@ node checks/campaign.js
 node checks/forge.js
 node checks/reload.js
 node checks/audio-events.js
+node checks/arsenal.js
+node checks/rail.js
+node checks/clearance.js
 ```
 
 The assembler uses Python 3.9 or newer and its standard library. The simulation suites use Node’s built-ins. For the optional touch, artwork and run checks, use Playwright with Chromium. In PowerShell, set `$env:CHROME` to the path of an installed Chromium executable if needed.
@@ -126,9 +155,12 @@ node checks/run.cjs
 node checks/throne.cjs
 node checks/audio.cjs
 node checks/reload.cjs
+node checks/controller.cjs
+node checks/rail.cjs
+node checks/workshop7.cjs
 ```
 
-To verify 0.5.0 pit, ready and relic checkpoints, run `node checks/audio-upgrade.cjs old-0.5.0.html Bramble-Ball.html`. For a cross-version test with a previous HTML file, use `node checks/upgrade.cjs old.html Bramble-Ball.html`. To verify both saved checkpoint types from 0.4.0, also run `node checks/sprint-upgrade.cjs old-0.4.0.html Bramble-Ball.html`.
+To test a saved 0.6.0 run with the new gear, run `node checks/workshop7.cjs Bramble-Ball.html old-0.6.0.html`. To verify 0.5.0 pit, ready and relic checkpoints, run `node checks/audio-upgrade.cjs old-0.5.0.html Bramble-Ball.html`. For a cross-version test with a previous HTML file, use `node checks/upgrade.cjs old.html Bramble-Ball.html`. To verify both saved checkpoint types from 0.4.0, also run `node checks/sprint-upgrade.cjs old-0.4.0.html Bramble-Ball.html`.
 
 - GAME-DESIGN.md covers rules, shop prices, boss attacks, relics, legendary recipes, equipment, missions and balance values.
 - android/README.md explains the packaged preview and building the separate Android Studio edition. That edition uses its own app ID and signing key. Signing credentials are excluded.

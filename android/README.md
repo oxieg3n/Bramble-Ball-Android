@@ -1,18 +1,18 @@
-# Bramble Ball 0.6.0 for Android
+# Bramble Ball 0.7.0 for Android
 
 This is an Android Studio source project for an offline game. The arena is bundled at `app/src/main/assets/index.html`. Its Java host launches it fullscreen in a hardware-accelerated system WebView. You can play the HTML edition separately while setting up Android. The two editions keep separate local saves.
 
-## Update the 0.5.0 preview and keep your profile
+## Update the 0.6.0 preview and keep your profile
 
-This audio and reload update keeps the Android app ID, signing key and local save location from 0.5.0.
+This movement and Workshop update keeps the Android app ID, signing key and local save location from 0.6.0.
 
 1. Finish your match and return to the main menu. Note your rank, scrap balance, active rig and equipped parts so you can check them after the update.
-2. **Leave the existing app installed.** Extract the APK if it came in a ZIP. On the same Android device and user profile, open `Bramble-Ball-0.6.0.apk` and choose **Update**. For a first installation, choose **Install**.
+2. **Leave the existing app installed.** Extract the APK if it came in a ZIP. On the same Android device and user profile, open `Bramble-Ball-0.7.0.apk` and choose **Update**. For a first installation, choose **Install**.
 3. Open Bramble Ball and check your profile and all three rigs in the Workshop. An active 0.4.0 Gauntlet continues as a **3-Round Sprint**. Finish it before starting the new nine-round campaign. The green orc launcher icon is unchanged.
 
 If Android reports a conflict, a signature mismatch or an unexpected fresh installation, stop and check which edition is installed. Keep the existing app and its data intact. Uninstalling or clearing storage erases the local profile. The preview has no cloud save and requests no Android backup. After the app process ends, Gauntlet restores the pending pit stop or relic choice, or restarts the current round from its opening. An interrupted quick battle or mission cannot resume.
 
-The supplied previews share `com.oxieg3n.thornshift.preview`, the signing certificate, the local WebView origin `https://appassets.androidplatform.net/` and the save key `thornshift.profile.1`. Version code 6 supersedes version code 5. The Android Studio project uses `com.oxieg3n.thornshift` and a separate signing key. Each install has its own profile. The HTML edition also saves separately. The source archive excludes signing credentials.
+The supplied previews share `com.oxieg3n.thornshift.preview`, the signing certificate, the local WebView origin `https://appassets.androidplatform.net/` and the save key `thornshift.profile.1`. Version code 7 supersedes version code 6. The Android Studio project uses `com.oxieg3n.thornshift` and a separate signing key. Each install has its own profile. The HTML edition also saves separately. The source archive excludes signing credentials.
 
 ## Optional update with Android Platform-Tools
 
@@ -20,7 +20,7 @@ Connect one authorized Android device and open a shell beside the supplied APK. 
 
 ```powershell
 adb devices
-adb install -r Bramble-Ball-0.6.0.apk
+adb install -r Bramble-Ball-0.7.0.apk
 adb shell am start -n com.oxieg3n.thornshift.preview/com.oxieg3n.thornshift.MainActivity
 ```
 
@@ -61,6 +61,8 @@ For macOS or Linux use `sh gradlew :app:assembleDebug`. Run `:app:lintDebug` as 
 ## What to test
 
 - Listen on speakers and headphones. Check the three music loops, home and rival damage cues, and the sound switch across launches. Interrupt a boss warning with a pause and a draft.
+- Test a paired Android controller. Move with the left stick, point the right stick at a moving rig, fire with RT and check X, B, A, both shoulders and Start. Check disconnect, reconnect, card choice and pause. Test analog triggers and controllers with either Z/RZ or RX/RY right-stick axes.
+- Hold Move and Track together. Sweep both ends of the rail. Check the view remains fixed and the scoring strips, shields and rival decks stay apart. Check a boss warning, a crate drop-off and Quick Reload.
 - Hold Track until the magazine empties. Verify 1.5 seconds of downtime, automatic restart and a manual top-up with a second finger. Confirm that Burst still works during a reload.
 
 - Compare the launcher icon on round and squircle masks. The brass spikes and central mark should remain intact. Some launchers apply a system color theme.
@@ -72,7 +74,7 @@ For macOS or Linux use `sh gradlew :app:assembleDebug`. Run `:app:lintDebug` as 
 
 ## Maintenance
 
-Keep the Android asset synchronized with the standalone game. The Java host reads one UTF-8 document, uses a stable HTTPS origin for local storage and blocks network, filesystem and content-provider loads. The manifest declares no permissions. JavaScript has no native interface. Audio requires a gesture. Keep `window`'s `thornshiftpause` listener idempotent and also observe page visibility. The system Back gesture keeps its normal Android behavior. The project's package name is `com.oxieg3n.thornshift` and the current version is `0.6.0` (code 5). Reserve a release ID and signing process before store submission.
+Keep the Android asset synchronized with the standalone game. The Java host reads one UTF-8 document, uses a stable HTTPS origin for local storage and blocks network, filesystem and content-provider loads. The manifest declares no permissions. JavaScript has no native interface. The host forwards numeric controller state through the one-way `bramblepad` event and releases it on focus loss. The browser edition can use the standard Gamepad API. Audio requires a gesture. Keep `window`'s `thornshiftpause` listener idempotent and also observe page visibility. The system Back gesture keeps its normal Android behavior. The project's package name is `com.oxieg3n.thornshift` and the current version is `0.7.0` (code 7). Reserve a release ID and signing process before store submission.
 
 ## Toolchain and provenance
 

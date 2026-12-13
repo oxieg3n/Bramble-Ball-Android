@@ -3,9 +3,13 @@ package com.oxieg3n.thornshift;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.res.AssetManager;
+import android.hardware.input.InputManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.InputDevice;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -23,17 +27,23 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 
 /** Offline host for the single HTML game. This activity is the only WebView owner. */
-public final class MainActivity extends Activity {
+public final class MainActivity extends Activity implements InputManager.InputDeviceListener {
     // A stable localStorage origin. The application never requests this address.
     private static final String ORIGIN = "https://appassets.androidplatform.net/";
     private static final String PAUSE_EVENT =
             "window.dispatchEvent(new Event('thornshiftpause'));";
     private FrameLayout arena;
     private WebView game;
+    private InputManager devices;
+    private int padId = -1;
+    private int padKeys, padAxes, leftX, leftY, rightX, rightY;
+    private boolean padScheduled;
+    private final Runnable pushPad = this::sendPad;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        devices = getSystemService(InputManager.class);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         arena = new FrameLayout(this);
         if (Build.VERSION.SDK_INT >= 30) {
@@ -59,6 +69,113 @@ public final class MainActivity extends Activity {
                 FrameLayout.LayoutParams.MATCH_PARENT);
         final AssetManager assets = getAssets();
         new Thread(() -> loadGame(assets), "thornshift-assets").start();
+    }
+
+    // Android WebView does not always expose a Gamepad API. Keep all input
+    // one-way and numeric. Bit positions follow the standard browser layout.
+    private static int keyBit(int key) {
+        switch (key) {
+            case KeyEvent.KEYCODE_DPAD_CENTER:
+            case KeyEvent.KEYCODE_BUTTON_A: return 1;
+            case KeyEvent.KEYCODE_BUTTON_B: return 1 << 1;
+            case KeyEvent.KEYCODE_BUTTON_X: return 1 << 2;
+            case KeyEvent.KEYCODE_BUTTON_L1: return 1 << 4;
+            case KeyEvent.KEYCODE_BUTTON_R1: return 1 << 5;
+            case KeyEvent.KEYCODE_BUTTON_R2: return 1 << 7;
+            case KeyEvent.KEYCODE_BUTTON_START: return 1 << 9;
+            case KeyEvent.KEYCODE_DPAD_UP: return 1 << 12;
+            case KeyEvent.KEYCODE_DPAD_DOWN: return 1 << 13;
+            case KeyEvent.KEYCODE_DPAD_LEFT: return 1 << 14;
+            case KeyEvent.KEYCODE_DPAD_RIGHT: return 1 << 15;
+            default: return 0;
+        }
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        int bit = keyBit(event.getKeyCode());
+        if (game == null || bit == 0 || !hasWindowFocus()) return super.dispatchKeyEvent(event);
+        InputDevice device = event.getDevice();
+        if (!event.isFromSource(InputDevice.SOURCE_GAMEPAD)
+                && !event.isFromSource(InputDevice.SOURCE_JOYSTICK)
+                && (device == null || !device.supportsSource(InputDevice.SOURCE_GAMEPAD))) {
+            return super.dispatchKeyEvent(event);
+        }
+        if (padId != -1 && event.getDeviceId() != padId) return true;
+        if (event.getRepeatCount() > 0 && event.getAction() == KeyEvent.ACTION_DOWN) return true;
+        if (event.getAction() == KeyEvent.ACTION_DOWN) {
+            padId = event.getDeviceId();
+            padKeys |= bit;
+        } else if (event.getAction() == KeyEvent.ACTION_UP) {
+            padKeys &= ~bit;
+        } else return super.dispatchKeyEvent(event);
+        sendPad();
+        return true;
+    }
+
+    private static int axis(MotionEvent event, int code) {
+        return Math.round(Math.min(1f, Math.max(-1f, event.getAxisValue(code))) * 1000);
+    }
+
+    @Override
+    public boolean dispatchGenericMotionEvent(MotionEvent event) {
+        if (game == null || !hasWindowFocus() || !event.isFromSource(InputDevice.SOURCE_JOYSTICK)
+                || event.getActionMasked() != MotionEvent.ACTION_MOVE) {
+            return super.dispatchGenericMotionEvent(event);
+        }
+        if (padId != -1 && event.getDeviceId() != padId) return true;
+        InputDevice device = event.getDevice();
+        if (device == null) return true;
+        // Most Android pads report Z/RZ. Others use RX/RY for the second stick.
+        boolean useZ = device.getMotionRange(MotionEvent.AXIS_Z, event.getSource()) != null
+                && device.getMotionRange(MotionEvent.AXIS_RZ, event.getSource()) != null;
+        int lx = axis(event, MotionEvent.AXIS_X), ly = axis(event, MotionEvent.AXIS_Y);
+        int rx = axis(event, useZ ? MotionEvent.AXIS_Z : MotionEvent.AXIS_RX);
+        int ry = axis(event, useZ ? MotionEvent.AXIS_RZ : MotionEvent.AXIS_RY);
+        int hatX = axis(event, MotionEvent.AXIS_HAT_X), hatY = axis(event, MotionEvent.AXIS_HAT_Y);
+        int trigger = Math.max(axis(event, MotionEvent.AXIS_RTRIGGER), axis(event, MotionEvent.AXIS_GAS));
+        int bits = (hatX < -500 ? 1 << 14 : hatX > 500 ? 1 << 15 : 0)
+                | (hatY < -500 ? 1 << 12 : hatY > 500 ? 1 << 13 : 0)
+                | (trigger > 350 ? 1 << 7 : 0);
+        if (padId == -1 && bits == 0 && lx*lx + ly*ly < 32400 && rx*rx + ry*ry < 32400) return true;
+        padId = event.getDeviceId();
+        leftX = lx;
+        leftY = ly;
+        rightX = rx;
+        rightY = ry;
+        if (padAxes != bits) {
+            padAxes = bits;
+            sendPad(); // Retain even a short trigger or D-pad press.
+        } else if (!padScheduled) {
+            padScheduled = true;
+            game.postOnAnimation(pushPad);
+        }
+        return true;
+    }
+
+    private void sendPad() {
+        if (game == null || padId == -1) return;
+        if (padScheduled) game.removeCallbacks(pushPad);
+        padScheduled = false;
+        game.evaluateJavascript("window.dispatchEvent(new CustomEvent('bramblepad',{detail:["
+                + (padKeys | padAxes) + "," + leftX + "," + leftY + "," + rightX + "," + rightY
+                + "]}));", null);
+    }
+
+    private void forgetPad() {
+        if (game != null && padId != -1) {
+            game.removeCallbacks(pushPad);
+            game.evaluateJavascript("window.dispatchEvent(new CustomEvent('bramblepad',{detail:[]}));", null);
+        }
+        padId = -1;
+        padScheduled = false;
+        padKeys = padAxes = leftX = leftY = rightX = rightY = 0;
+    }
+
+    @Override public void onInputDeviceAdded(int id) { }
+    @Override public void onInputDeviceChanged(int id) { }
+    @Override public void onInputDeviceRemoved(int id) {
+        if (id == padId) forgetPad();
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -151,11 +268,16 @@ public final class MainActivity extends Activity {
     public void onWindowFocusChanged(boolean focused) {
         super.onWindowFocusChanged(focused);
         if (focused) enterFullscreen();
-        else if (game != null) game.evaluateJavascript(PAUSE_EVENT, null);
+        else if (game != null) {
+            forgetPad();
+            game.evaluateJavascript(PAUSE_EVENT, null);
+        }
     }
 
     @Override
     protected void onPause() {
+        if (devices != null) devices.unregisterInputDeviceListener(this);
+        forgetPad();
         if (game != null) {
             game.evaluateJavascript(PAUSE_EVENT, null);
             game.onPause();
@@ -168,6 +290,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (devices != null) devices.registerInputDeviceListener(this, null);
         if (game != null) {
             game.resumeTimers();
             game.onResume();
@@ -177,6 +300,9 @@ public final class MainActivity extends Activity {
 
     private void releaseGame() {
         if (game != null) {
+            // The renderer may already be gone. Do not send it a final packet.
+            game.removeCallbacks(pushPad);
+            padId = -1;
             arena.removeView(game);
             game.destroy();
             game = null;

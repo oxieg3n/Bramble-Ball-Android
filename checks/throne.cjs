@@ -60,8 +60,13 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.resolve(__dirname,'..
   await tap('ACT 2    /    BADLANDS');await shot('act2');
   await tap('ACT 3    /    THE THRONE');await shot('act3');
   await tap('LEGENDS','book');await shot('book1');await tap('NEXT   1 / 2');await shot('book2');await tap('back','gauntlet');
-  await ev("window.origRand=Math.random;window.seq=[3,6,1,1,5,6,7,8,10];Math.random=()=>seq.length?seq.shift()/4294967296:origRand()");
+  const seeds=[3,6,1,2,5,6,7,8,4];
+  await tab.evaluate(seq=>{
+    window.origRand=Math.random;
+    Math.random=()=>seq.length?seq.shift()/4294967296:origRand()
+  },seeds);
   await tap('START GAUNTLET','guide');await ev('Math.random=origRand');await tap('START MATCH','countdown');
+  assert.deepEqual(await ev('run.seeds'),seeds);
   let total=0,legendCount=0,firstRival=null;
   for(let i=1;i<=9;i++){
     if(i>1){
@@ -102,8 +107,10 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.resolve(__dirname,'..
       await tap(action,'countdown')
     }
     assert.equal(await ev('sim.stage'),i);
+    const spawn=await ev('sim.players.slice(1).map(p=>p.a)');
     await shot('intro'+i);
     await next(2.75);await shot('fight'+i);
+    assert.notDeepEqual(await ev('sim.players.slice(1).map(p=>p.a)'),spawn,'Opposing collectors moved in round '+i);
     if(i===2){
       assert.ok(await ev('sim.players.some(p=>p.rival)'));
       assert.equal(await next(900,'legend'),'draft');await shot('forge');

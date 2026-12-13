@@ -190,7 +190,15 @@ function note(a,b,t,vol,type='sine',delay=0){
 function combatAudio(e){
   const {type,x,id,text}=e,own=id===0;
   switch(type){
-    case 'shot':sound('shot_pulse',x,own?1:.22,own?1:.86);return true;
+    case 'shot':
+      if(text==='tesla'){sound('spike_hit',x,.58,1.7);note(1250,89,.155,.047,'sawtooth')}
+      else if(text==='flame'){sound('active_burst',x,.38,1.6);note(151,34,.2,.045,'triangle')}
+      else if(text==='venom'){sound('shot_pulse',x,1,.57);note(108,44,.17,.12,'triangle')}
+      else sound('shot_pulse',x,own?1:.22,text==='frost'?1.54:own?1:.86);
+      return true;
+    case 'acid':sound('orc_hit',x,.66,.64);note(230,68,.26,.043,'triangle');return true;
+    case 'crate':sound('ui_tap',x,.66,.65);return true;
+    case 'resupply':sound('ui_confirm',x,1.15,1.36);note(264,719,.16,.074,'triangle');return false;
     case 'spikehit':sound('spike_hit',x,own?1:.54);return true;
     case 'orchit':sound('orc_hit',x,own?1:.56);return true;
     case 'crystaldrop':sound('crystal_drop',x);return true;

@@ -1,12 +1,14 @@
 # Bramble Ball for Android
 
-**0.6.0** brings recorded sound, three music loops and a shared magazine to Bramble Ball. Defend your collector, knock the spike into rival gates and escort crystal carriers home. Play against bots offline in Quick Battle, eight missions, Sprint, a nine-round Gauntlet or Endless.
+**0.7.0** gives you a moving collector, a fixed view of the pit and a choice of four new weapons. Rivals and bosses move too. Defend your collector, knock the spike into rival gates and escort crystal carriers home. Play against bots offline in Quick Battle, eight missions, Sprint, a nine-round Gauntlet or Endless.
 
 ## Play from source
 
 Run `python assemble.py` from the project root using Python 3.9 or newer. Open the resulting `Bramble-Ball.html` locally. The same command creates the identical Android asset. Both generated files are excluded from Git. Run the assembler before the first Android Studio build and after game changes.
 
-Hold **Track** or Space to follow the spike. Drag to aim manually. Tap **Reload** or press **R** between volleys. A full stock magazine lasts 3.4 seconds under continuous fire. The launchers need 1.5 seconds to refill. Save **Burst** for a dangerous return while they are down.
+Slide with **Move**, A/D or the left stick. Aim with the right stick and fire with RT. Hold **Track** or Space to follow the spike. Drag to aim manually. Tap **Reload** or press **R** between volleys. A full stock magazine lasts 3.4 seconds under continuous fire. The launchers need 1.5 seconds to refill. Save **Burst** for a dangerous return while they are down.
+
+Try **Workshop → Parts → Supply** for a Drum Mag and an Ammo Orc. **Parts → Arsenal** includes a free Venom Lobber. Fit Quick Reload under **Active**. All gear works offline.
 
 ## Build and verify
 

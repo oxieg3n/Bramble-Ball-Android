@@ -54,10 +54,14 @@ const url=pathToFileURL(path.resolve(__dirname,'..','Bramble-Ball.html')).href;
   await load();await shot('cover');
   await tap('Gauntlet','gauntlet');await shot('intro');
   // Seed the three rounds without changing game variables or browser storage.
-  await ev('window.oldRandom=Math.random;window.seq=[3,6,1];Math.random=()=>seq.length?seq.shift()/4294967296:oldRandom()');
+  const seeds=[3,6,1];
+  await tab.evaluate(seq=>{
+    window.oldRandom=Math.random;
+    Math.random=()=>seq.length?seq.shift()/4294967296:oldRandom()
+  },seeds);
   await tap('3-ROUND SPRINT','guide');await ev('Math.random=oldRandom');
   await tap('START MATCH','countdown');await advance(3);
-  assert.deepEqual(await ev('run.seeds'),[3,6,1]);
+  assert.deepEqual(await ev('run.seeds'),seeds);
   await shot('scrapjaw');
   assert.equal(await advance(),'pit');
   const first=await ev('snapshot(profile)');
@@ -85,7 +89,9 @@ const url=pathToFileURL(path.resolve(__dirname,'..','Bramble-Ball.html')).href;
   await tap('SAVE & EXIT','home');await load();
   await tap('Gauntlet','gauntlet');await tap('RESUME ROUND 2','countdown');
   assert.equal(await ev('sim.time'),0);assert.deepEqual(await ev('sim.crewState()'),next);
+  const spawn=await ev('sim.players.slice(1).map(p=>p.a)');
   await advance(2.1);await shot('league');
+  assert.notDeepEqual(await ev('sim.players.slice(1).map(p=>p.a)'),spawn,'Bots move after resuming a saved round');
   await advance(18.3);await shot('ironfight');
   assert.equal(await advance(),'pit');await shot('pit2');
   assert.equal(await ev('profile.wins'),2);
@@ -113,7 +119,7 @@ const url=pathToFileURL(path.resolve(__dirname,'..','Bramble-Ball.html')).href;
   await tap('pause','pause');await tap('END RUN','leave');await tap('KEEP PLAYING','countdown');
   await tap('pause','pause');await tap('END RUN','leave');await tap('LEAVE','home');
   assert.deepEqual(await ev('profile'),final);
-  await ev('selectRig(0);openRun();beginRun([3,6,1])');
+  await tab.evaluate(s=>{selectRig(0);openRun();beginRun(s)},seeds);
   assert.equal(await advance(900,false),'end');
   assert.ok(await ev("!result.win&&!checkpoint()&&run.clears===0"));
   await tap('NEW GAUNTLET','gauntlet');await tap('back','home');

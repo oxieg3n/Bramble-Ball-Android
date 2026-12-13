@@ -17,8 +17,8 @@ const effects=['active_burst','boss_warning','crew_level','crystal_bank','crysta
     tab.on('pageerror',e=>errors.push(e.message));
     tab.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())});
     await tab.addInitScript(()=>{
-      // In The Hive this seed earns a draft while the first warning is active.
-      Math.random=()=>100/4294967296;
+      // First draft interrupts The Hive's warning but comes after Sentinel's.
+      Math.random=()=>64/4294967296;
       window.started=[];
       const start=AudioBufferSourceNode.prototype.start;
       AudioBufferSourceNode.prototype.start=function(...args){

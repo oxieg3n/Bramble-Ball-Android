@@ -2,17 +2,26 @@
 // A draft always clears existing holds so it cannot choose itself.
 let dragging=null,pendingReload=false,trackId=null,aimId=null,aimInput=null,keyHeld=false,pending=false,aim=0;
 let countdown=0,acc=0,effects=[],flash=0,then=0,lastFrame=0,screenAt=0;
-const tracking=()=>keyHeld||trackId!==null;
+const tracking=()=>keyHeld||trackId!==null||pad.track;
 function fullScreen(){
   try{
     if(!document.fullscreenEnabled)return tip('Fullscreen unavailable');
     (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>tip('Fullscreen unavailable'))
   }catch(e){tip('Fullscreen unavailable')}
 }
-function resetInput(){dragging=null;trackId=aimId=aimInput=null;keyHeld=pending=pendingReload=false;screenAt=clock}
+function resetInput(){
+  dragging=null;trackId=aimId=aimInput=null;keyHeld=pending=pendingReload=false;
+  resetRail();padReset();screenAt=clock
+}
 function handle(e) {
   let {type,x,z,id,text}=e;
   if(combatAudio(e))return;
+  if(type==='resupply'){
+    railMessage=text;railUntil=sim.time+1.1;return
+  }
+  if(type==='active'&&text==='Quick Reload'){
+    railMessage='QUICK RELOAD';railUntil=sim.time+1.05
+  }
   if(type==='enrage'){
     announce(sim.byId[id].name+' ENRAGED!',1.85);
     note(138,32,.78,.23,'sawtooth');note(118,24,.62,.16,'triangle',.16)
@@ -119,14 +128,20 @@ function update(dt) {
     if(!p.alive){aimInput=null;pending=false;keyHeld=false;trackId=null}
     if(aimInput){
       const [wx,wz]=pointAt(aimInput.x,clamp(aimInput.y,camera.cy-203,H-4));
-      aim=clamp(atan2(wx,max(.02,p.z-wz)),-1.5,1.5);
+      aim=clamp(bearingTo(p,wx,wz),-1.5,1.5);
       let pos=P(b.x,b.z,b.r);
-      if(hypot(aimInput.x-pos[0],aimInput.y-pos[1])<pos[2]*.8)aim=atan2(b.x,p.z-b.z);
+      if(hypot(aimInput.x-pos[0],aimInput.y-pos[1])<pos[2]*.8)aim=bearingTo(p,b.x,b.z);
+    } else if(pad.aim!==null){
+      // Unproject the stick ray from the moving gate. The camera never orbits.
+      const [sx,sy]=P(p.x,p.z);
+      const [wx,wz]=pointAt(sx+10*sin(pad.aim),sy-10*cos(pad.aim));
+      aim=clamp(bearingTo(p,wx,wz),-1.5,1.5)
     } else if(tracking()){
-      let lead=.255*hypot(b.x,p.z-b.z)/31;
-      aim=clamp(atan2(b.x+b.vx*lead,max(.1,p.z-b.z-b.vz*lead)),-1.48,1.48)
+      let lead=.255*hypot(b.x-p.x,p.z-b.z)/31;
+      aim=clamp(p.a?bearingTo(p,b.x+b.vx*lead,b.z+b.vz*lead):
+        atan2(b.x+b.vx*lead,max(.1,p.z-b.z-b.vz*lead)),-1.48,1.48)
     }
-    sim.step(1/120,{aim,active:pending,fire:tracking()||!!aimInput,reload:pendingReload});
+    sim.step(1/120,{move:railInput(),aim,active:pending,fire:tracking()||!!aimInput||pad.fire,reload:pendingReload});
     pendingReload=false;
     pending=false;acc-=1/120;
     for(let e of sim.events)handle(e);sim.events.length=0
@@ -160,12 +175,13 @@ function draw(){
     panel(mid-size/2,18,size,70,'#080f24',gold,11);
     txt(menuNotice,mid,51,25,gold,'center','b',size-25)
   }
+  padDraw()
 }
 function frame(t){
   const dt=then?clamp((t-then)/1000,0,.09):0;
   then=t;
   if(!document.hidden){
-    update(dt);syncAudio();
+    padPoll();update(dt);syncAudio();
     let moving=page==='fight'||page==='countdown';
     if(moving||t-lastFrame>=(page==='home'?32:50)||!buttons.length){draw();lastFrame=t}
   }
@@ -186,7 +202,8 @@ cv.addEventListener('pointerdown',e=>{
     }
     if(page==='draft'&&clock-screenAt<.27)return;
 
-    if(b.act==='track'){trackId=e.pointerId}
+    if(b.act==='move'){railPointer=e.pointerId;railTouch=railAxis(xy.x)}
+    else if(b.act==='track'){trackId=e.pointerId}
     else{sound('tap');b.act()}
   }else if(page==='fight'||page==='countdown'){
     aimId=e.pointerId;aimInput=xy
@@ -195,6 +212,7 @@ cv.addEventListener('pointerdown',e=>{
 });
 cv.addEventListener('pointermove',e=>{
   const xy=coords(e);if(e.pointerId===aimId)aimInput=xy;
+  if(e.pointerId===railPointer)railTouch=railAxis(xy.x);
   if(dragging&&e.pointerId===dragging.id)dragging.xy=xy;
   hover=e.pointerType==='mouse'?xy:null;
   cv.style.cursor=buttons.some(b=>inside(xy,b))?'pointer':page==='fight'?'crosshair':'default'
@@ -214,6 +232,7 @@ for(let event of ['pointerup','pointercancel','lostpointercapture']){
     }
     if(e.pointerId===aimId){aimInput=null;aimId=null}
     if(e.pointerId===trackId)trackId=null
+    if(e.pointerId===railPointer){railPointer=null;railTouch=0}
   })
 }
 cv.addEventListener('contextmenu',e=>e.preventDefault());
@@ -233,13 +252,14 @@ window.addEventListener('keydown',e=>{
   }
   if(page==='draft'&&/^[123]$/.test(e.key)){selectCard(+e.key-1);return}
   if(page==='fight'||page==='countdown'){
+    if(railCodes.includes(e.code)){e.preventDefault();railKeys.add(e.code)}
     if(e.code==='Space'){e.preventDefault();keyHeld=true}
     if(e.code==='KeyE')cast();
     if(e.code==='KeyR')requestReload();
     if(/^[123]$/.test(e.key))sim.focus=min(sim.players[0].routes.length-1,+e.key-1);
   }
 });
-window.addEventListener('keyup',e=>{if(e.code==='Space')keyHeld=false});
+window.addEventListener('keyup',e=>{if(e.code==='Space')keyHeld=false;railKeys.delete(e.code)});
 function requestReload(){
   const p=sim.players[0];
   if(page==='fight'&&p.alive&&!sim.shrink&&!p.reloadLeft&&p.magazine<p.capacity)pendingReload=true
