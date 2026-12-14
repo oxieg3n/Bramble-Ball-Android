@@ -1,6 +1,6 @@
 # Bramble Ball for Android
 
-**0.7.2** adds separate **Music** and **Sound Effects** sliders on the pause screen. Both remember your levels. Battles and bosses have louder music by default. The menu keeps its previous level.
+**Public source baseline: 0.7.2.** This version adds separate **Music** and **Sound Effects** sliders on the pause screen. Both remember your levels. Battles and bosses have louder music by default. The menu keeps its previous level.
 
 Drive your collector around the rim from a fixed view. Rivals and bosses move too. Defend your collector, knock the spike into rival gates and escort crystal carriers home. Play against bots offline in Quick Battle, eight missions, Sprint, a nine-round Gauntlet or Endless.
 
@@ -16,7 +16,7 @@ Try **Workshop → Parts → Supply** for a Drum Mag and an Ammo Orc. **Parts �
 
 The [Android guide](android/README.md) covers Android Studio setup and the two app IDs. The preview signing key is private. A development build has separate save data. Audio, fonts and artwork are built into the game. No account, network permission or online service is used for play.
 
-- [Player guide and controls](START-HERE.md)
+- [Player guide and controls](PLAYER-GUIDE.md)
 - [Rules, campaign and balance](GAME-DESIGN.md)
 - [Audio pipeline and recording list](AUDIO.md)
 - [Checks and outstanding device tests](VERIFICATION.md)
@@ -24,3 +24,13 @@ The [Android guide](android/README.md) covers Android Studio setup and the two a
 Keep WAV masters in the ignored `audio/` folder. Use [the recording importer](audio_import.py) only when changing the source recordings. Ordinary builds use the 22 compressed files in `game/sounds/`. Font licenses are under `game/fonts/` and the Gradle wrapper license is in `android/gradle/LICENSE`.
 
 The battle uses the checked-in artwork under `game/art/cache/`. After changing crew or skyline art, run `node tools/bake-art.cjs` with Playwright and Chromium, then rebuild with `python assemble.py`. Ordinary builds use the supplied files directly.
+
+## Project status and downloads
+
+Official project site: https://games.oxieg3n.com/BrambleBall (deployment and download destination require verification). [GitHub releases](https://github.com/oxieg3n/Bramble-Ball-Android/releases) is the intended distribution location; no GitHub releases were present on 2026-12-14. Do not treat source snapshots as published APKs.
+
+The separate 0.8.1 Control Test preview and 0.8.2 startup updater candidate are development builds; see [.project/RELEASES.md](.project/RELEASES.md) for version and signing details. Never uninstall an older game to resolve a signature mismatch. Screenshots and trailer exist in the owner's media kit but are not verified as published; no invented public links.
+
+## Developer entry point
+
+Read [START-HERE.md](START-HERE.md), [AGENTS.md](AGENTS.md), and the authoritative [.project/HANDOFF.md](.project/HANDOFF.md). OPPS v1.0 governs every session. The public source, recovered private build evidence, and released artifacts are tracked separately.

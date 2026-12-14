@@ -1,0 +1,24 @@
+# Architecture
+
+Committed baseline 0.7.2: no engine/framework migration; vanilla JavaScript deterministic simulation plus Canvas rendering and Web Audio, single self-contained HTML asset in native Java Android WebView. Source order is explicit in assemble.py; Python embeds fonts, Ogg Opus recordings, cached WebP art and JS with no runtime web connection. Generated Bramble-Ball.html and android/app/src/main/assets/index.html are ignored and must be identical. 0.8.1 recovered uses same architecture with 212 Oggs and forced ball targeting.
+
+| Path | Responsibility |
+|---|---|
+| game/sim.js | Seeded ThornSim fixed 1/120s ticks, central spike, collisions, AI movement, waves, boss state, draft |
+| game/arsenal.js, forge.js | Weapons, elemental effects, PitSim recipes/relics |
+| game/rail.js, arena.js, model.js, paint.js, press.js | Movement constraints, fixed projection, cached rendering and visual feedback |
+| game/units.js, grindmaw.js, conquerors.js | Crew/boss art and variants |
+| game/career.js, workshop.js, market.js, run.js | Profile, rigs, inventory, shop, checkpoints, run phases and rewards |
+| game/menus.js, posters.js, play.js, controller.js | UI, frame loop, touch/key/gamepad, pause and view state |
+| game/audio.js, audio_import.py, game/sounds/ | Offline mixer, cue routing, Opus conversion; gain/mute/priority |
+| tools/bake-art.cjs, game/art/cache/ | Pre-render crew/sky assets |
+| android/app/src/main/java/com/oxieg3n/thornshift/MainActivity.java | Java native host; WebView, stable local origin, lifecycle, one-way numeric bramblepad events |
+| android/app/build.gradle, android/app/src/main/AndroidManifest.xml | Package/version/SDK; public baseline manifest has no permissions |
+| checks/ | Node fixed-step regressions, Chromium UI/audio/profile upgrades |
+
+Save boundary: profile key thornshift.profile.1; profile.gauntlet holds one detached active checkpoint (ready/pit/relic). Save crew, rig, seed and choices; do not serialize projectiles, live input, or loose crystals. Run reward bank once; crown stores detached profile.throne. Preserve legacy layouts and Sprint migration. Different Android IDs have separate data. See AGENTS for full contract.
+
+## 0.8.2 candidate (prior record, not recovered source)
+Native startup coordinator -> fixed HTTPS GitHub channel feed -> strict metadata/policy check -> bounded APK download with byte progress -> length/SHA-256/package/version/signing certificate validation -> PackageInstaller session (permission/confirmation as required) -> result/replacement receiver -> reopen or notification fallback. Skip/cancel/offline opens existing game. Update art is native overlay with running crystal-carrying ork, not WebView network. Prior handoff reports native policy/HTTP/installer tests and release preparation scripts; exact path names require BB-001. Do not fabricate source layout. Feed intended at updates/control-test/latest.json. Asset publication precedes feed activation.
+
+Distribution: owner-designated website https://games.oxieg3n.com/BrambleBall, public GitHub repo, eventual separate Play distribution. Website implementation/deployment not in verified source baseline. No active GitHub releases or Actions runs at audit start.

@@ -1,0 +1,7 @@
+# Project brief
+
+Bramble Ball is an original offline Android arena game inspired by the tabletop Crossfire concept: fire projectiles at a central spiked ball to drive it into opponents' gates. Only the central ball takes collector HP. Teams of orks fight, gather crystals and deliver them to earn crew XP, branching evolutions and upgrades. Collector movement changes shot angles; rivals and bosses move within safe limits. The fixed camera and readable, original ork industrial-fantasy art are integral to play.
+
+Game modes: Quick Battle, eight missions, three-round Sprint, nine-round Gauntlet across three acts, and Endless unlocked by claiming the crown. Workshop has three persistent rigs, 15-slot layouts, equipment and specializations; run perks, bolts, legendary cores and relics are distinct from permanent scrap/rank. Keep progression earned, tactical reload and defense meaningful, and runs replayable. Preserve save migrations.
+
+Initial target Android 8+ with a current WebView; HTML desktop play/test edition also supported. Goal: reliable offline play, smooth mobile performance, controller and touch support, direct GitHub updates, website marketing, and a policy-compliant Google Play edition. Store release, monetization, and additional platforms are not approved as completed. Do not add network gameplay or online accounts. Owner has requested automatic updates and an animated ork-with-crystal update screen; precise constraints in DECISIONS.

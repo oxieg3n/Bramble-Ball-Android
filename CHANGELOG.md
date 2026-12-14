@@ -1,0 +1,17 @@
+# Changelog
+
+Dates below are Git timestamps in UTC or prior artifact evidence; "source committed" is not a GitHub Release.
+
+| Version | Date | Evidence and changes |
+|---|---|---|
+| 0.1–0.2 Thornshift | Before 2026-12-13 21:47 UTC | Earlier playable browser/APK artifacts and migration described in PLAYER-GUIDE.md; exact dates not established. |
+| 0.3–0.4 | 2026-12-13, exact time unknown | Source/APK archives exist; 0.4 introduced three-round checkpoint path later migrated to Sprint. |
+| 0.5.0 | 2026-12-13 21:52 UTC | 2e7e65a: offline Android game, nine-round campaign, Sprint, Endless, forge/legends and tests. |
+| 0.6.0 | 2026-12-13 22:05 UTC | d65e05a: 22 offline recordings, shared magazines, reload. |
+| 0.7.0 | 2026-12-13 22:49 UTC | e00adf1: movement, fixed camera, moving rivals/bosses, clearance, ammo orc/supplies, elemental weapons, controller support. |
+| 0.7.1 | 2026-12-13 23:24 UTC | bc92aba: cached art, staggered audio, lower startup stalls. |
+| 0.7.2 | 2026-12-13 23:38 UTC | 8daaa28: separate saved music and effects sliders, battle music +3.99 dB; public committed game source. |
+| 0.8.0 | 2026-12-14 (artifact report) | 212 recordings, layered music/ambience/voice and audio routing, offline pack. Private preview; not committed to main. |
+| 0.8.1 | 2026-12-14 (source archive comment 3d7ebad73837c0faa0c5f998612731127ca51093) | Mandatory ball tracking, no manual aiming, muzzle clearance fixes, FIRE controls. Separate signed Control Test package. Source and APK recovered and rechecked in audit. |
+| 0.8.2 | 2026-12-14 (historical handoff c7654d0) | Native updater, animated ork carrying crystal, installer callbacks, Back fix, verified candidate as reported; source/art/APK not recovered in current workspace; no release/feed. |
+| OPPS v1.0 | 2026-12-14 | Documentation-only audit and persistent memory checkpoint; no game version bump or APK publication. |
