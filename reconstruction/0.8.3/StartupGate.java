@@ -80,8 +80,10 @@ final class StartupGate {
     }
     private int signatureFlags(){return Build.VERSION.SDK_INT>=28?PackageManager.GET_SIGNING_CERTIFICATES:PackageManager.GET_SIGNATURES;}
     @SuppressWarnings("deprecation") private void check(){
-        File temp=null;
+        File temp=null; boolean downloading=false;
         try{
+            File[] stale=a.getCacheDir().listFiles((dir,name)->name.startsWith("bb-update-")&&name.endsWith(".apk"));
+            if(stale!=null)for(File f:stale)if(System.currentTimeMillis()-f.lastModified()>86400000L)f.delete();
             PackageInfo installed=a.getPackageManager().getPackageInfo(a.getPackageName(),signatureFlags());
             if(!identity(installed,null)){ui(this::leave);return;}
             long current=Build.VERSION.SDK_INT>=28?installed.getLongVersionCode():installed.versionCode;
@@ -90,7 +92,7 @@ final class StartupGate {
             try(InputStream in=feed.getInputStream()){byte[] buf=new byte[1024];int n;while((n=in.read(buf))!=-1){guard();if(bytes.size()+n>4096)throw new IOException("Feed too large");bytes.write(buf,0,n);}}finally{disconnect();}
             UpdatePolicy.Candidate c=UpdatePolicy.parse(new String(bytes.toByteArray(),StandardCharsets.UTF_8),current);
             if(c==null){ui(this::leave);return;}
-            deadline=SystemClock.elapsedRealtime()+180000;
+            downloading=true;deadline=SystemClock.elapsedRealtime()+180000;
             temp=File.createTempFile("bb-update-",".apk",a.getCacheDir());
             ui(()->{status.setText("Downloading "+c.version);runner.setProgress(0);});
             HttpsURLConnection dl=open(c.url,true);long len=dl.getContentLengthLong();if(len!=-1&&len!=c.size)throw new IOException("Incorrect Content-Length");
@@ -99,7 +101,7 @@ final class StartupGate {
             }finally{disconnect();}
             guard();if(!identity(a.getPackageManager().getPackageArchiveInfo(temp.getAbsolutePath(),signatureFlags()),c))throw new IOException("APK identity mismatch");
             File verified=temp;temp=null; a.runOnUiThread(()->{if(stopped){verified.delete();return;}apk=verified;status.setText("Update verified. Android may ask you to confirm.");installIfAllowed();});
-        }catch(Exception e){ui(()->failure("Update unavailable. You can keep playing."));}
+        }catch(Exception e){if(downloading)ui(()->failure("Update unavailable. You can keep playing."));else ui(()->{Toast.makeText(a,"Update check unavailable; playing offline.",Toast.LENGTH_SHORT).show();leave();});}
         finally{disconnect();if(temp!=null)temp.delete();}
     }
     private void ui(Runnable task){a.runOnUiThread(()->{if(!stopped)task.run();});}
@@ -110,7 +112,7 @@ final class StartupGate {
             status.setText("Allow Bramble Ball to install its verified update, or play now.");proceed.setVisibility(View.VISIBLE);
             proceed.setOnClickListener(v->{try{a.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+a.getPackageName())));}catch(Exception e){failure("Install permission unavailable.");}});return;
         }
-        proceed.setVisibility(View.GONE);submitting=true;skip.setEnabled(false);status.setText("Preparing Android installation…");
+        proceed.setVisibility(View.GONE);submitting=true;skip.setEnabled(true);status.setText("Preparing Android installation…");
         File verified=apk;work.execute(()->{
             PackageInstaller installer=a.getPackageManager().getPackageInstaller();int id=-1;
             try{
@@ -133,7 +135,7 @@ final class StartupGate {
     }
     void resume(){resumed=true;if(stopped)return;if(pendingConfirmation!=null){Intent i=pendingConfirmation;pendingConfirmation=null;confirm(i);}else if(apk!=null&&!committed&&!submitting){installIfAllowed();}}
     void pause(){resumed=false;}
-    boolean back(){if(stopped)return false;if(!submitting)leave();return true;}
+    boolean back(){if(stopped)return false;leave();return true;}
     void result(Intent i){
         if(stopped||!token.equals(i.getStringExtra("token"))||session!=i.getIntExtra("session",-1))return;
         int result=i.getIntExtra(PackageInstaller.EXTRA_STATUS,PackageInstaller.STATUS_FAILURE);
@@ -145,7 +147,7 @@ final class StartupGate {
     private void abandon(int id){try{a.getPackageManager().getPackageInstaller().abandonSession(id);}catch(Exception ignored){}}
     private void failure(String message){if(session>=0)abandon(session);session=-1;pendingConfirmation=null;if(apk!=null){apk.delete();apk=null;}committed=false;submitting=false;status.setText(message);skip.setEnabled(true);skip.setText("Play now");proceed.setVisibility(View.GONE);}
     private void leave(){if(stopped)return;destroy();ViewGroup parent=(ViewGroup)panel.getParent();if(parent!=null)parent.removeView(panel);play.run();}
-    void destroy(){if(stopped)return;stopped=true;active.clear();work.shutdownNow();new Thread(this::disconnect,"bb-close").start();if(apk!=null)apk.delete();if(session>=0)abandon(session);}
+    void destroy(){if(stopped)return;stopped=true;if(active.get()==this)active.clear();work.shutdownNow();new Thread(this::disconnect,"bb-close").start();if(apk!=null)apk.delete();if(session>=0)abandon(session);}
 
     /** Position follows bytes; only legs cycle with time. */
     private static final class Runner extends View {
@@ -156,6 +158,7 @@ final class StartupGate {
             float swing=percent>=0&&percent<100?(float)Math.sin(SystemClock.elapsedRealtime()/90.0)*h*.10f:0;
             line(c,x,y,x-h*.13f+swing,y+h*.19f,0xff839643,h*.07f);line(c,x,y,x+h*.13f-swing,y+h*.19f,0xffb1ca51,h*.07f);
             p.setColor(0xff435564);c.drawOval(x-h*.12f,y-h*.22f,x+h*.11f,y+h*.04f,p);p.setColor(0xff90cb45);c.drawOval(x-h*.12f,y-h*.43f,x+h*.12f,y-h*.22f,p);
+            Path ear=new Path();ear.moveTo(x-h*.08f,y-h*.38f);ear.lineTo(x-h*.23f,y-h*.47f);ear.lineTo(x-h*.11f,y-h*.27f);ear.close();c.drawPath(ear,p);p.setColor(0xff263321);c.drawCircle(x+h*.06f,y-h*.36f,h*.022f,p);p.setColor(0xffffe5a4);Path tusk=new Path();tusk.moveTo(x+h*.09f,y-h*.24f);tusk.lineTo(x+h*.17f,y-h*.34f);tusk.lineTo(x+h*.15f,y-h*.23f);tusk.close();c.drawPath(tusk,p);
             line(c,x-h*.05f,y-h*.16f,x+h*.21f,y-h*.25f,0xff99ce4d,h*.065f);Path crystal=new Path();crystal.moveTo(x+h*.23f,y-h*.46f);crystal.lineTo(x+h*.33f,y-h*.28f);crystal.lineTo(x+h*.23f,y-h*.10f);crystal.lineTo(x+h*.15f,y-h*.28f);crystal.close();p.setColor(0xff63fff1);c.drawPath(crystal,p);
             p.setColor(Color.WHITE);p.setTextSize(h*.19f);p.setTextAlign(Paint.Align.CENTER);c.drawText(percent<0?"Checking…":percent+"%",w/2,h*.99f,p);if(percent>=0&&percent<100)postInvalidateDelayed(50);
         }
