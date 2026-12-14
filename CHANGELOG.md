@@ -15,3 +15,5 @@ Dates below are Git timestamps in UTC or prior artifact evidence; "source commit
 | 0.8.1 | 2026-12-14 (source archive comment 3d7ebad73837c0faa0c5f998612731127ca51093) | Mandatory ball tracking, no manual aiming, muzzle clearance fixes, FIRE controls. Separate signed Control Test package. Source and APK recovered and rechecked in audit. |
 | 0.8.2 | 2026-12-14 (historical handoff c7654d0) | Native updater, animated ork carrying crystal, installer callbacks, Back fix, verified candidate as reported; source/art/APK not recovered in current workspace; no release/feed. |
 | OPPS v1.0 | 2026-12-14 | Documentation-only audit and persistent memory checkpoint; no game version bump or APK publication. |
+
+| 0.8.3 | 2026-12-14 | Owner-approved reconstruction on exact 0.8.1; native updater overlay committed on `reconstruct-updater-0.8.3`; 25 JVM policy checks, 5 publisher groups, 12 game suites and unchanged HTML verified. Android build/signing/device/release pending. |
