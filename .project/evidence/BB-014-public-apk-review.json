@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "task": "BB-014",
+  "verification": "Independent materialized public release APK",
+  "status": "PASS",
+  "startedAtUtc": "2026-12-14T20:02:53.353798+00:00",
+  "verifiedAtUtc": "2026-12-14T20:03:05.861434+00:00",
+  "elapsedSeconds": 12.508,
+  "publicUrl": "https://github.com/oxieg3n/Bramble-Ball-Android/releases/download/v0.8.4/Bramble-Ball-0.8.4-Control-Test.apk",
+  "releaseTag": "v0.8.4",
+  "releaseId": 482218446,
+  "assetId": 881478171,
+  "tagCommit": "2af657ddb586b14afb5c24931ccd036afd22b7c6",
+  "releaseMetadataSource": "Release identifiers and tag commit supplied by coordinating agent; public bytes independently downloaded and verified.",
+  "http": {
+    "status": 200,
+    "requestHeaderNames": [
+      "accept-encoding",
+      "host",
+      "user-agent"
+    ],
+    "authenticatedToGitHub": false,
+    "cookiesUsed": false,
+    "redirectHostnames": [
+      "release-assets.githubusercontent.com"
+    ],
+    "finalHostname": "release-assets.githubusercontent.com",
+    "contentEncoding": "identity",
+    "contentLength": "37810874",
+    "tlsVerification": true,
+    "signedRedirectQueriesRecorded": false
+  },
+  "apk": {
+    "filename": "Bramble-Ball-0.8.4-Control-Test.apk",
+    "materializedRelativePath": "public-download/Bramble-Ball-0.8.4-Control-Test.apk",
+    "bytes": 37810874,
+    "sha256": "20c98e856d9ce3f90f59dfcf77101c5fb3cf49b89751d011e9186da64de914f8",
+    "packageName": "com.oxieg3n.brambleball.controltest",
+    "versionName": "0.8.4",
+    "versionCode": 14,
+    "minSdk": 26,
+    "targetSdk": 36,
+    "certificateSha256": "7ff82a57154053eb5bfc5e44e37b565849739aabf47792efd664ba1a355e4935",
+    "signatureV2": true,
+    "signatureV3": true,
+    "debuggable": false,
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.REQUEST_INSTALL_PACKAGES"
+    ],
+    "sameBytesAsVerifiedLocalOriginal": true
+  },
+  "passedChecks": 20,
+  "totalChecks": 20,
+  "checks": {
+    "public_http_200": true,
+    "tls_certificate_verification_enabled": true,
+    "no_origin_auth_or_cookies": true,
+    "strict_redirect_hosts": true,
+    "identity_transfer_encoding": true,
+    "public_content_length": true,
+    "public_exact_size": true,
+    "public_exact_sha256": true,
+    "public_bytes_equal_local_verified_original": true,
+    "remote_zip_integrity": true,
+    "remote_signature_verifies": true,
+    "remote_v2_signature": true,
+    "remote_v3_signature": true,
+    "remote_one_original_control_test_signer": true,
+    "remote_package_version": true,
+    "remote_sdk_range": true,
+    "remote_release_not_debuggable": true,
+    "remote_exact_permissions": true,
+    "remote_zip_alignment": true,
+    "existing_publisher_accepts_remote_package_signature": true
+  },
+  "methods": [
+    "Unauthenticated Python urllib GET, existing publisher StrictRedirect, verified runtime TLS context, identity transfer and bounded streaming",
+    "SHA-256, exact file length and byte-for-byte comparison to local signed original",
+    "Actual downloaded APK apksigner/aapt/zipalign and ZIP integrity checks",
+    "Existing publisher package/signature validation on downloaded APK"
+  ],
+  "notPerformed": [
+    "Repository or feed edits",
+    "Release publication",
+    "APK signing or credential access",
+    "Android installation or actual in-app download/install/reopen",
+    "On-device save-retention or version-notice verification"
+  ]
+}

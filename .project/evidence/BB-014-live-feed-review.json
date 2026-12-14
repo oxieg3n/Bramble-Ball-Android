@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "task": "BB-014",
+  "verification": "Exact live update feed read by installed 0.8.3",
+  "status": "PASS",
+  "startedAtUtc": "2026-12-14T20:05:41.512542+00:00",
+  "verifiedAtUtc": "2026-12-14T20:05:45.675825+00:00",
+  "activationCommit": "9552b9f8491d2cab69d3f010e1f3351f05e66c53",
+  "activationCommitSource": "Coordinating agent; current exact public feed independently retrieved.",
+  "url": "https://raw.githubusercontent.com/oxieg3n/Bramble-Ball-Android/main/updates/control-test/latest.json",
+  "userAgent": "BrambleBall-Direct-Updater/1",
+  "acceptEncoding": "identity",
+  "originAuthenticationUsed": false,
+  "cookiesUsed": false,
+  "redirectsAllowed": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "atUtc": "2026-12-14T20:05:41.512735+00:00",
+      "httpStatus": 200,
+      "bytes": 342
+    }
+  ],
+  "httpStatus": 200,
+  "contentLengthHeader": "342",
+  "bytes": 342,
+  "sha256": "b9b08f283372c4a3e9f2e8c9de5b19e48c9490597bc99a2a9522e59fbfd77ae7",
+  "expectedSha256": "b9b08f283372c4a3e9f2e8c9de5b19e48c9490597bc99a2a9522e59fbfd77ae7",
+  "identicalToVerifiedCandidate": true,
+  "parsedFeed": {
+    "schema": 1,
+    "packageName": "com.oxieg3n.brambleball.controltest",
+    "versionCode": 14,
+    "versionName": "0.8.4",
+    "url": "https://github.com/oxieg3n/Bramble-Ball-Android/releases/download/v0.8.4/Bramble-Ball-0.8.4-Control-Test.apk",
+    "size": 37810874,
+    "sha256": "20c98e856d9ce3f90f59dfcf77101c5fb3cf49b89751d011e9186da64de914f8"
+  },
+  "oldPolicyResults": {
+    "old_policy_accepts_code14_from13": true,
+    "old_policy_ignores_equal_code14": true,
+    "old_policy_accepts_actual_apk_size_hash": true,
+    "verified_bytes": 37810874
+  },
+  "policySource": "reconstruction/0.8.3/UpdatePolicy.java",
+  "policySourceSha256": "76b6ae0a44b44a91dde57bb5e6bd55b967ca0762b11dd1e74134db7ec22e1318",
+  "publicApkPreviouslyVerifiedSha256": "20c98e856d9ce3f90f59dfcf77101c5fb3cf49b89751d011e9186da64de914f8",
+  "checks": {
+    "live_http_200": true,
+    "verified_tls": true,
+    "no_origin_auth_or_cookies": true,
+    "same_user_agent_as_083": true,
+    "identity_encoding": true,
+    "bounded_feed_length": true,
+    "content_length_matches": true,
+    "actual_feed_equals_verified_candidate": true,
+    "actual_feed_sha256": true,
+    "exact_083_policy_runner_passed": true,
+    "old_policy_accepts_code14_from13": true,
+    "old_policy_ignores_equal_code14": true,
+    "old_policy_accepts_actual_apk_size_hash": true
+  },
+  "passedChecks": 13,
+  "totalChecks": 13,
+  "scope": "Actual public response bytes and already independently downloaded public APK used; no synthetic feed substituted.",
+  "notPerformed": [
+    "Repository/feed modifications",
+    "Publication",
+    "APK signing or credential access",
+    "Actual on-device updater download/install/reopen",
+    "Save-retention or notice-display testing"
+  ]
+}

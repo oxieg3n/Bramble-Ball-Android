@@ -16,7 +16,7 @@ Evidence levels: S = committed source inspected/documented; A = recovered 0.8.1 
 | Android host min API 26, target 36 | Built/linted and verified from both 0.8.3 APKs B; physical compatibility U |
 | 0.8.1 separately signed Control Test | Recovered A; hash/HTML and v2/v3 signer freshly verified B; distinct package/save |
 | Native updater, progress ork, download/security/install/reopen | Reconstructed 0.8.3 native code compiled/linted/signed B; policy tests pass; real HTTP/install/reopen U |
-| GitHub feed and asset | Pending; no feed file or GitHub Release at BB-014 preparation; release UI requires sign-in |
+| GitHub feed and asset | LIVE: v0.8.4 public prerelease; public APK 20/20 and live feed/original-policy 13/13 checks pass; actual device update pending |
 | Website and media | Owner-designated URL; prior kit exists; live deployment/download unverified |
 | Google Play | Proposed; organization verification, policy-compliant separate update channel and listing pending |
 
@@ -33,3 +33,6 @@ Owner reports 0.8.3 installed successfully. New branch `test-update-0.8.4` carri
 The prepared APK is private. Release upload access, public byte verification and feed activation remain pending, followed by actual 0.8.3→0.8.4 download/install/reopen/save checks. The owner report does not close all BB-014 tests. No website/public release result inferred. See evidence/BB-014.md and current HANDOFF.
 
 BB-014 final preparation evidence: **59/59 independent APK checks passed**, including exact 0.8.3 policy acceptance of the real code14 metadata and bytes. Source/build commit `d4e782beb1465149ec85685b9bef908841aa59b9`. Signed APK and complete private source backup are durably retained; exact backup hash and recovery instructions are in HANDOFF.md. Public HTTP/feed and device update remain unverified.
+
+## CURRENT — 0.8.4 live; device result pending
+Public Control Test prerelease v0.8.4 and fixed main feed are live. Exact previously verified signed APK published without rebuild. Independent anonymous public-APK verification 20/20 and actual live feed/original-policy checks 13/13 passed. Feed activation `9552b9f8491d2cab69d3f010e1f3351f05e66c53`; release/asset IDs 482218446/881478171. Owner confirmed original artwork/audio distribution clearance (D-017). Next is actual owner-device 0.8.3→0.8.4 download/install/reopen/save retention. No physical result inferred. Website/Play remain separate. Earlier preparation status above is superseded.

@@ -4,7 +4,7 @@
 |---|---|---|
 | B-01 | Superseded by D-013 | Owner selected 0.8.3 reconstruction; exact historical 0.8.2 recovery is not a current build prerequisite. Code 12 remains reserved. |
 | B-02 | Open, P0 | Original preview signer unavailable. 0.8.1 Control Test uses different ID/key; it cannot update the original 0.8.0 preview or automatically share its saves. Preserve original app; owner retains Control Test signing backup privately. No uninstall or clear-data workaround. |
-| B-03 | Open for authenticated publication and verification | Owner authorization for the prepared 0.8.4 Control Test release is recorded in D-017. Authenticated GitHub release form is available. Upload the exact verified APK, independently verify its public bytes, then activate the feed last. Upload and verification remain pending; the connector cannot upload Release assets. |
+| B-03 | Resolved for Control Test 0.8.4 | Approved APK published and anonymous public bytes verified (20/20); feed activated last and exact live feed/original-policy checks passed (13/13). Evidence and immutable IDs are in HANDOFF. Website/Play remain separate. |
 | B-04 | Open, P1 | No physical Android or emulator in current audit; actual install permission, user confirmation, package replacement, restart/reopen, save retention, controller and performance remain unverified. |
 | B-05 | Partially resolved | Actual apksigner/package verification completed in BB-013. New browser and device regressions remain unrun; historical browser timing/audio observations are not new device evidence. |
 | B-06 | Open, P1 | Website URL https://games.oxieg3n.com/BrambleBall could not be retrieved by web check. Verify deployment and download target; prior website/media kits are not evidence of live hosting. |
@@ -33,3 +33,6 @@ B-09 **resolved for build/signing/lint**: both fresh Linux release variants pass
 ## Owner publication authorization (2026-12-14)
 
 The owner confirmed the originality and distribution clearance of the bundled artwork and audio in response to the 0.8.4 publication question. This closes B-08 for the APK and supersedes earlier open-rights entries above. The next action is authenticated GitHub release upload of the existing signed 0.8.4 APK, followed by independent public byte verification and feed activation last. This permission record does not establish an upload, live feed or successful device update. B-03 and the remaining device checks stay open until those results are observed.
+
+## Current live delivery (2026-12-14)
+B-03 is resolved for the public 0.8.4 asset and active feed. B-08 is closed by the owner's originality/distribution confirmation in D-017. B-04 still needs actual device installation, reopening, saved-state retention and broader Android/controller results. B-06 website and B-07 Play remain open. Earlier upload/sign-in/feed-pending entries above are historical and superseded by this checkpoint.

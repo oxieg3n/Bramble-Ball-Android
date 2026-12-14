@@ -23,11 +23,13 @@ No open GitHub issues were returned at audit start. This is the canonical backlo
 |---|---|---|---|---|
 | BB-012 | P0 complete (source only) | Agent | Owner approval | 0.8.3 overlay, verified private integrated backup, unchanged game, policy/publisher/game tests |
 | BB-013 | P0 complete: both release builds/lint and signed APK verified | Agent | Android SDK/JDK | Build/lint direct and offline; secure same-signer code 13 APK, actual permission/signature/package/asset checks |
-| BB-014 | P0 in progress; 0.8.4 signed test update prepared | Agent + owner | BB-013, disposable device | Manual 0.8.1 to 0.8.3 bootstrap then higher-code in-app upgrade, preserve saves, test failures and actual installer/reopen |
-| BB-015 | P0 pending | Agent | BB-013/014, rights and publication | Immutable approved release asset, independent public byte verification, feed last, then website |
+| BB-014 | P0 in progress; live 0.8.4 update ready for owner-device test | Agent + owner | BB-013, disposable device | Manual 0.8.1 to 0.8.3 bootstrap then higher-code in-app upgrade, preserve saves, test failures and actual installer/reopen |
+| BB-015 | Public Control Test asset/feed verified; website follow-up pending | Agent | BB-013/014, rights and publication | Immutable approved release asset, independent public byte verification, feed last, then website |
 
 BB-013 evidence: source/build commit `9d858137ad98d5936bd57a19d93e476cb40ec1f3`; [build report](evidence/BB-013.md). Retain 22 direct/five offline nonblocking lint warnings for BB-010/BB-006 follow-up; no global suppression or device result inferred.
 
 BB-014 preparation: owner reports 0.8.3 installed successfully;0.8.4/code 14 native version confirmation built/linted/signed/locally verified on `test-update-0.8.4`. Actual in-app upgrade/save checks remain pending. BB-015 controlled delivery prerequisite: release UI sign-in/publication readiness, immutable exact APK, public bytes and feed last. See evidence/BB-014.md.
 
 BB-014 final preparation evidence: **59/59 independent APK checks passed**, including exact 0.8.3 policy acceptance of the real code14 metadata and bytes. Source/build commit `d4e782beb1465149ec85685b9bef908841aa59b9`. Signed APK and complete private source backup are durably retained; exact backup hash and recovery instructions are in HANDOFF.md. Public HTTP/feed and device update remain unverified.
+
+Current delivery: 0.8.4 public prerelease and fixed feed are live and independently verified (20/20 public APK, 13/13 actual feed/policy). BB-014 next: owner test from installed 0.8.3, recording prompts/reopening/saves. No rebuild or repeat publication needed. BB-008 website and BB-009 Play remain pending. Earlier publication-pending entries describe preparation only.

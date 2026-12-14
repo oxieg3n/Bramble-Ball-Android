@@ -23,3 +23,6 @@ Compiled and linted both 0.8.3 release configurations with pinned tools. Made na
 
 ## 2026-12-14 — BB-014 small 0.8.4 update prepared
 Owner reports 0.8.3 installed successfully. Added native installed-version label and one-time running-version confirmation using separate native UI preferences. Bumped to 0.8.4/code 14, preserving exact game bytes and updater/security behavior. Both release builds/lint pass (0 errors;23/5 warnings), same-key v2/v3 signing, alignment, publisher checks,25 JVM policy checks and 5 publisher groups pass. Private signed candidate; public asset/feed/device test pending. See .project/evidence/BB-014.md.
+
+## 2026-12-14 — 0.8.4 Control Test prerelease and feed live
+Owner confirmed original artwork/audio distribution clearance. Published exact verified code 14 APK without rebuilding; public byte/signature verification 20/20 passed, then activated fixed feed and verified actual anonymous feed with original 0.8.3 policy (13/13). Release v0.8.4, tag 2af657d, feed activation 9552b9f. Native version confirmation is the small change; actual owner-device update and save retention remain pending. Current handoff and evidence record exact next steps.

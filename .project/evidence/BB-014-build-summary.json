@@ -1,7 +1,7 @@
 {
   "task": "BB-014",
   "prepared_at_utc": "2026-12-14T19:40:31Z",
-  "state": "signed candidate prepared; publication and device test pending",
+  "state": "Signed 0.8.4 published; live feed verified; owner device test pending",
   "source_branch": "test-update-0.8.4",
   "source_base_commit": "4d08001988f4928a21e7ce62958ed99572ff60a9",
   "base_main_commit": "0db505c9bf2b8d046e707168318ac08765481687",
@@ -22,8 +22,8 @@
     "debuggable": false,
     "same_game_and_background_as_083": true,
     "publisher_package_check": true,
-    "public_asset_verified": false,
-    "feed_activated": false
+    "public_asset_verified": true,
+    "feed_activated": true
   },
   "inputs": {
     "base_archive_sha256": "5ff1b6a9a272bf4095281214346e553d11f4d24045984f298715341620ac7e3b",
@@ -79,8 +79,8 @@
     "game_suites": "not repeated; all 255 game files and exact packaged HTML unchanged from verified BB-013",
     "native_review": "passed, read-only independent review",
     "device_update": "not run",
-    "public_bytes": "not verified",
-    "feed": "not activated"
+    "public_bytes": "Passed: independent anonymous download,20/20 checks",
+    "feed": "Active; independent live response and old policy13/13 checks"
   },
   "toolchain": {
     "jdk": "21.0.2",
@@ -106,5 +106,7 @@
     "game_and_native_source_matches_verified_build": true,
     "signing_material_included": false,
     "generated_pages_included": false
-  }
+  },
+  "publication_report": "BB-014-publication.json",
+  "feed_activation_commit": "9552b9f8491d2cab69d3f010e1f3351f05e66c53"
 }
