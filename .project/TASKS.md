@@ -4,7 +4,7 @@ Owner = project owner; Agent = authorized developer. Status is as of 2026-12-14.
 
 ## Current priority
 
-BB-016 on `update-runner-0.8.5`: replace the generic loading-bar character with the existing in-game Runner, planned 0.8.5/code 15. The owner reports the prior 0.8.3→0.8.4 upgrade worked; do not repeat that as an unstarted test or close the remaining device/save/failure checks without evidence. Renderer integration/build/verification/publication are still pending. Preserve 0.8.4/code 14 and all prior checkpoints. See evidence/BB-016.md.
+BB-016 on `update-runner-0.8.5`: replace the generic loading-bar character with the existing in-game Runner, planned 0.8.5/code 15. The owner reports the prior 0.8.3→0.8.4 upgrade worked; do not repeat that as an unstarted test or close the remaining device/save/failure checks without evidence. Renderer integration, both release/lint builds, source/geometry checks and local same-signer APK verification pass; independent package/visual review and durable backups are complete; publication is next. Preserve 0.8.4/code 14 and all prior checkpoints. See evidence/BB-016.md.
 
 | ID | Priority/status | Owner | Depends | Acceptance |
 |---|---|---|---|---|
