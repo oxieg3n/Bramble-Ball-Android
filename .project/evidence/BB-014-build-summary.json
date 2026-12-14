@@ -88,5 +88,23 @@
     "agp": "8.13.2",
     "platform": "36 revision 2",
     "build_tools": "35.0.0"
+  },
+  "source_build_commit": "d4e782beb1465149ec85685b9bef908841aa59b9",
+  "independent_apk_review": {
+    "passed": 59,
+    "total": 59,
+    "report": "BB-014-apk-review.json",
+    "exact_083_policy_accepts_actual_code14_apk": true
+  },
+  "source_backup": {
+    "filename": "Bramble-Ball-0.8.4-BB-014-Source.zip",
+    "size": 37799376,
+    "sha256": "218f926a73bcc57301717536ceba3485892f4db031edfe0112ee6876cca091bb",
+    "entries": 349,
+    "source_build_commit": "d4e782beb1465149ec85685b9bef908841aa59b9",
+    "zip_integrity": true,
+    "game_and_native_source_matches_verified_build": true,
+    "signing_material_included": false,
+    "generated_pages_included": false
   }
 }
