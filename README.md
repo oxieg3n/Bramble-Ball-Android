@@ -44,3 +44,8 @@ The old 0.8.4 app draws this download using its previous artwork. The new charac
 Both release builds/lint and 71 independent APK checks pass; public APK checks 28/28, actual live feed/original-policy checks 17/17 and release/tag identities 11/11 pass. All game content and the original Control Test signer are preserved. The owner reports the prior update worked; physical 0.8.5 appearance and detailed device/save/failure cases remain feedback. [Current handoff](.project/HANDOFF.md) and [verification report](.project/evidence/BB-016.md) record exact bytes and backups.
 
 Public main gameplay remains 0.7.2. The [verified 0.8.5 overlay](https://github.com/oxieg3n/Bramble-Ball-Android/tree/cdaa917b681966de763494fb85bc86aeea897cfd/reconstruction/0.8.5) and retained private source archive reproduce the current build. Source archives, masters and signing secrets remain private. BB-016 is complete; preserve published codes 14/15 and use 16+ for a changed future APK.
+
+
+## Current development: 0.8.6 battle music
+
+[BB-017 source-only candidate](https://github.com/oxieg3n/Bramble-Ball-Android/tree/battle-music-0.8.6/reconstruction/0.8.6) raises maximum battle and boss music to 250% of its previous gain, preserving menus, sound effects, ducking and saved slider values. Source checks pass; Android build, signing and publication pending. **The public 0.8.5 update remains live.** See [.project/HANDOFF.md](.project/HANDOFF.md).

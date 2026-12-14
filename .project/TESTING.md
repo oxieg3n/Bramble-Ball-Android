@@ -1,6 +1,14 @@
 # Testing and evidence
 
-## CURRENT — BB-016 delivered; actual public asset and feed verified
+## CURRENT — BB-017 music boost
+
+**Source implemented, tested and backed up; APK build/publication pending.** Active branch [battle-music-0.8.6](https://github.com/oxieg3n/Bramble-Ball-Android/tree/battle-music-0.8.6), source commit `4822aaa72d7950ee29c16325912a8779cf825ad8`. Exact verified 0.8.5 full source archive reproduced the prior HTML; the new overlay reproducibly generates identical standalone/Android HTML, 49,145,198 bytes, SHA-256 `b5653103fb2902ba724c94a61e6ea91976a15d934869c4f883fa83e70957b6f1`. All 13 standalone Node suites pass (including focused mixer test with mocked audio nodes). Original source comparison found only audio.js, score.js, checks/volume.cjs and build.gradle changed before adding the new test and reconstruction note; 212 Oggs unchanged. FFmpeg actual recording analysis gives conservative music-only peak bound 0.799033 (-1.95 dBFS) after 0.88 master gain, before compression. This is not full combat clipping or physical listening evidence. Browser navigation blocked by administrator for both file and intercepted test origin; browser suites not run. SDK/Build Tools, Gradle and its cache are absent; GitHub DNS and official Gradle checksum download failed in this runtime. No native build/lint, signing, APK creation, release or feed change. Live 0.8.5/code 15 remains untouched.
+
+Next: use the verified source archive or apply reconstruction/0.8.6/apply.py to the exact 0.8.5 backup. Restore pinned Android Platform 36, Build Tools 35.0.0, Gradle 8.13/AGP 8.13.2 and JDK in a capable secure workspace; run browser volume/audio/layers and combat-mix listening/peak checks; build and lint both direct and offline configurations, align/sign with the existing Control Test identity, verify package/code/permissions/assets and actual signer, then publish distinct code 16 asset, independently verify public bytes and activate fixed main feed last. No replacement signer, uninstall, save reset, duplicate 0.8.5 release or synthetic live feed.
+
+See evidence/BB-017.md for exact baseline, comparison, suite names and archive.
+
+## Previous verified checkpoint — BB-016 delivered; actual public asset and feed verified
 
 Both 0.8.5 release builds/lint pass (0 errors; 20 direct/five offline warnings), with 25 input assertions, 25 JVM policy checks and five publisher groups. Independent actual-APK review passes 71/71; original sprite geometry and browser Canvas preview pass (45 state/size/density cases plus nine continuous envelopes; 18 preview state/width plus 48 endpoint/gait checks). All game/audio/save/security inputs are unchanged. Actual anonymous public APK passes 28/28, exact live feed/original-policy passes 17/17, and release/tag identities pass 11/11. Full source/APK/preview are retained. Current BB-016 report and HANDOFF contain hashes and recovery details.
 

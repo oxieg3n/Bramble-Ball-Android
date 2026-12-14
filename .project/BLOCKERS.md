@@ -1,5 +1,11 @@
 # Blockers
 
+## Current BB-017 blockers
+
+- B-09 reopened for current runtime only: verified 0.8.6 source is ready; Android SDK Platform 36/Build Tools 35.0.0, Gradle executable/cache absent, local GitHub DNS and Gradle checksum download unavailable. No APK produced, no signer opened, no native build/lint. Restore capable secure build environment and existing key; prior BB-016 build/signing success remains valid.
+- B-05: browser tests could not navigate due to administrator policy, both file URL and intercepted appassets test origin. Run affected browser and full combat audio peak/listening tests in a capable environment. Music-only headroom and Node tests passed; no claim of mixed/device clipping results.
+- B-03 remains resolved for current live 0.8.5. 0.8.6 has not been signed or published. No feed change. B-04 owner reports 0.8.5 worked great; detailed device/save/failure cases still open.
+
 | ID | State | Impact / next action |
 |---|---|---|
 | B-01 | Superseded by D-013 | Owner selected 0.8.3 reconstruction; exact historical 0.8.2 recovery is not a current build prerequisite. Code 12 remains reserved. |

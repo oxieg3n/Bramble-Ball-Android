@@ -32,3 +32,7 @@ The owner reports that the 0.8.3→0.8.4 in-app update worked and requests that 
 
 ## 2026-12-14 — BB-016 original Runner in live 0.8.5
 Replaced the generic native progress figure with the exact in-game mint Runner, preserving cap/goggles/tusks/armor/crystal, with small boot lifts/bob/lean and real-byte position. Added static Ready pose to existing first-launch notice; corrected endpoint/text fit and visual lifecycle stopping. No game/save/security change. Same-key code 15 built/linted, signed and independently verified (71 APK checks); actual public bytes pass 28 checks, then feed activated last and actual live feed/policy passes 17 checks. Release/tag identities pass 11 checks. Full source/APK/preview retained and handoff synchronized. Prior 0.8.3→0.8.4 success is owner-reported; physical 0.8.5 feedback remains next. See .project/evidence/BB-016.md.
+
+
+## 2026-12-14 — BB-017 0.8.6 source candidate
+Owner reports 0.8.5 worked great. Raised maximum battle music base and rage-stem gains by 2.5x; left menu, warnings, effects, saved sliders and game/updater behavior unchanged. Rebuilt identical output pages and passed 13 Node checks. Audio-only conservative headroom check passed; full combat mix, browser and Android native verification remain pending. No APK or public update yet. See .project/evidence/BB-017.md.

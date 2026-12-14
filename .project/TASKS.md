@@ -4,7 +4,7 @@ Owner = project owner; Agent = authorized developer. Status is as of 2026-12-14.
 
 ## Current priority
 
-BB-016 is complete: verified original Runner artwork delivered through live 0.8.5/code 15. Same-signer APK, public bytes/feed, durable backups and memory synchronization completed. Next is owner 0.8.5 appearance/update feedback; old 0.8.4 renders this download, new art appears after installation. Prior 0.8.3→0.8.4 success is owner-reported; detailed device/save/failure checks remain separate. Do not duplicate completed builds or publication.
+BB-017 source ready on battle-music-0.8.6; Next: use the verified source archive or apply reconstruction/0.8.6/apply.py to the exact 0.8.5 backup. Restore pinned Android Platform 36, Build Tools 35.0.0, Gradle 8.13/AGP 8.13.2 and JDK in a capable secure workspace; run browser volume/audio/layers and combat-mix listening/peak checks; build and lint both direct and offline configurations, align/sign with the existing Control Test identity, verify package/code/permissions/assets and actual signer, then publish distinct code 16 asset, independently verify public bytes and activate fixed main feed last. No replacement signer, uninstall, save reset, duplicate 0.8.5 release or synthetic live feed. Owner reports 0.8.5 worked great; record that as owner feedback only. Keep remaining device/save/failure cases open.
 
 | ID | Priority/status | Owner | Depends | Acceptance |
 |---|---|---|---|---|
@@ -40,3 +40,8 @@ BB-014 preparation: owner reports 0.8.3 installed successfully;0.8.4/code 14 nat
 BB-014 final preparation evidence: **59/59 independent APK checks passed**, including exact 0.8.3 policy acceptance of the real code14 metadata and bytes. Source/build commit `d4e782beb1465149ec85685b9bef908841aa59b9`. Signed APK and complete private source backup are durably retained; exact backup hash and recovery instructions are in HANDOFF.md. Public HTTP/feed and device update remain unverified.
 
 Current delivery: 0.8.4 public prerelease and fixed feed are live and independently verified (20/20 public APK, 13/13 actual feed/policy). BB-014 next: owner test from installed 0.8.3, recording prompts/reopening/saves. No rebuild or repeat publication needed. BB-008 website and BB-009 Play remain pending. Earlier publication-pending entries describe preparation only.
+
+
+| ID | Priority/status | Owner | Depends | Acceptance |
+|---|---|---|---|---|
+| BB-017 | P0 source complete/tested and backed up; native build/signing/public delivery pending | Agent | owner audio request, verified 0.8.5, Android build environment | 2.5x battle/rage gain, unchanged menu/SFX/ducks/saves; 13 Node suites passed; browser and full combat-mix audio, Android release/lint/signing/public bytes/feed pending. See evidence/BB-017.md. |
