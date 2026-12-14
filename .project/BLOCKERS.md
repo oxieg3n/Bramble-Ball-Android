@@ -17,3 +17,6 @@ Do not close blockers without evidence. User action is required only where owner
 
 ## Reconstruction update
 B-01 superseded by owner decision to reconstruct 0.8.3, not recovered. B-02 remains for original preview; Control Test key must be verified securely. B-03 through B-08 remain. B-09 (P0): current runtime lacks Android SDK platform 36, Build Tools 35.0.0/apksigner and device; local GitHub DNS unavailable. Build in capable environment for BB-013. Public overlay and private integrated backup exist; no signed APK or feed.
+
+## BB-013 resumed (2026-12-14)
+Control Test key/certificate and original 0.8.1 APK v2/v3 signatures independently verified against the recorded certificate; no Control Test signing-material blocker remains. Original preview B-02 still applies. B-09 is being resolved: recovered Platform 36 rev 2 and Build Tools 35.0.0, official dependency downloads and Git clone now work; full build/lint still pending. B-03 no longer has the observed local Git/DNS limitation, but public release asset upload/verification is not attempted or inferred. B-04 device access and B-08 redistribution review remain open. Historical environment statements above are scoped to their earlier checkpoints.

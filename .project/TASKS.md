@@ -22,6 +22,6 @@ No open GitHub issues were returned at audit start. This is the canonical backlo
 | ID | Priority/status | Owner | Depends | Acceptance |
 |---|---|---|---|---|
 | BB-012 | P0 complete (source only) | Agent | Owner approval | 0.8.3 overlay, verified private integrated backup, unchanged game, policy/publisher/game tests |
-| BB-013 | P0 next, blocked here by SDK | Agent | Android SDK/JDK | Build/lint direct and offline; secure same-signer code 13 APK, actual permission/signature/package/asset checks |
+| BB-013 | P0 in progress; source and signer verified, toolchain recovered | Agent | Android SDK/JDK | Build/lint direct and offline; secure same-signer code 13 APK, actual permission/signature/package/asset checks |
 | BB-014 | P0 pending | Agent + owner | BB-013, disposable device | Manual 0.8.1 to 0.8.3 bootstrap then higher-code in-app upgrade, preserve saves, test failures and actual installer/reopen |
 | BB-015 | P0 pending | Agent | BB-013/014, rights and publication | Immutable approved release asset, independent public byte verification, feed last, then website |
