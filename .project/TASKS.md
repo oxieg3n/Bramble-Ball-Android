@@ -23,7 +23,9 @@ No open GitHub issues were returned at audit start. This is the canonical backlo
 |---|---|---|---|---|
 | BB-012 | P0 complete (source only) | Agent | Owner approval | 0.8.3 overlay, verified private integrated backup, unchanged game, policy/publisher/game tests |
 | BB-013 | P0 complete: both release builds/lint and signed APK verified | Agent | Android SDK/JDK | Build/lint direct and offline; secure same-signer code 13 APK, actual permission/signature/package/asset checks |
-| BB-014 | P0 next; requires disposable Android device | Agent + owner | BB-013, disposable device | Manual 0.8.1 to 0.8.3 bootstrap then higher-code in-app upgrade, preserve saves, test failures and actual installer/reopen |
+| BB-014 | P0 in progress; 0.8.4 signed test update prepared | Agent + owner | BB-013, disposable device | Manual 0.8.1 to 0.8.3 bootstrap then higher-code in-app upgrade, preserve saves, test failures and actual installer/reopen |
 | BB-015 | P0 pending | Agent | BB-013/014, rights and publication | Immutable approved release asset, independent public byte verification, feed last, then website |
 
 BB-013 evidence: source/build commit `9d858137ad98d5936bd57a19d93e476cb40ec1f3`; [build report](evidence/BB-013.md). Retain 22 direct/five offline nonblocking lint warnings for BB-010/BB-006 follow-up; no global suppression or device result inferred.
+
+BB-014 preparation: owner reports 0.8.3 installed successfully;0.8.4/code 14 native version confirmation built/linted/signed/locally verified on `test-update-0.8.4`. Actual in-app upgrade/save checks remain pending. BB-015 controlled delivery prerequisite: release UI sign-in/publication readiness, immutable exact APK, public bytes and feed last. See evidence/BB-014.md.

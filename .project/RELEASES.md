@@ -12,7 +12,8 @@ As of 2026-12-14 audit, GitHub /releases returned [], /actions/runs total_count 
 | 0.8.0 | 10 | original preview, private signed archive; original signer unavailable now |
 | 0.8.1 | 11 | com.oxieg3n.brambleball.controltest; Bramble Ball Test, separate save; recovered APK and source ZIP |
 | 0.8.2 | 12 | same Control Test ID; historical lost candidate, reserved code |
-| 0.8.3 | 13 | signed/verified private Control Test candidate, BB-013 complete; no public release |
+| 0.8.3 | 13 | signed/verified private Control Test candidate, BB-013 complete; owner reports installed; no public release |
+| 0.8.4 | 14 | signed/verified small native version-confirmation update prepared for BB-014; public delivery and in-app test pending |
 
 0.8.1 APK SHA-256 a2fb112ea71787e316bad986aef468c9948024ade0cb3844d9a8c8d9ed2a647e (fresh); certificate SHA-256 7ff82a57154053eb5bfc5e44e37b565849739aabf47792efd664ba1a355e4935 (fresh BB-013 verification). 0.8.2 expected Bramble-Ball-0.8.2-Control-Test.apk, 40,145,471 bytes; SHA-256 06369ea3615ade10231e901bc7e854d09e1eabe0937c4fbebba105876a530a21; same 0.8.1 certificate according to prior handoff; min SDK 26, target 36. HTML 49,145,069 bytes SHA-256 b9c2f62d0b2b610545dac3e176f48f35c87f702d31178480eecce7f1fec0027a. Other prior APK hashes in VERIFICATION.md. These are provenance records, not download links. Version 12 reserved for exact candidate; any different shipped binary uses higher code.
 
@@ -32,8 +33,13 @@ Reconstruction branch `reconstruct-updater-0.8.3`; read overlay README. Fixed fe
 ## Verified BB-013 candidate (2026-12-14)
 - Source/build commit `9d858137ad98d5936bd57a19d93e476cb40ec1f3` on `reconstruct-updater-0.8.3`.
 - `Bramble-Ball-0.8.3-Control-Test.apk`, 37,810,874 bytes; SHA-256 `079be7cbd7445ffb82734d81bbc8eabc8d1aa0b679d1407d01185800bd2b7ac0`. Durable owner-private deliverable; no public download URL claimed.
-- Actual ID `com.oxieg3n.brambleball.controltest`, name/code 0.8.3/13, min26/target36, non-debuggable, verified v2/v3 and 4-byte alignment. Certificate SHA-256 `7ff82a57154053eb5bfc5e44e37b565849739aabf47792efd664ba1a355e4935`, matching original 0.8.1 Control Test.
+- Actual ID `com.oxieg3n.brambleball.controltest`, name/code 0.8.3/13, min26/target 36, non-debuggable, verified v2/v3 and 4-byte alignment. Certificate SHA-256 `7ff82a57154053eb5bfc5e44e37b565849739aabf47792efd664ba1a355e4935`, matching original 0.8.1 Control Test.
 - Both release builds/lint pass; direct permissions exactly INTERNET, REQUEST_INSTALL_PACKAGES, POST_NOTIFICATIONS; offline none. Game HTML hash unchanged. See [BB-013 verification](evidence/BB-013.md).
-- BB-014 device bootstrap, preserved saves and controlled code14+ in-app update remain required. BB-015 immutable publication/public-byte verification/activation remain pending. No release/tag/feed/website change made; current candidate will treat missing/offline feed as no update and allow play.
+- BB-014 device bootstrap, preserved saves and controlled code 14+ in-app update remain required. BB-015 immutable publication/public-byte verification/activation remain pending. No release/tag/feed/website change made; current candidate will treat missing/offline feed as no update and allow play.
 
 Private verified build-source backup: `Bramble-Ball-0.8.3-BB-013-Source.zip`, 37,798,656 bytes, SHA-256 `5ff1b6a9a272bf4095281214346e553d11f4d24045984f298715341620ac7e3b`. ZIP integrity passed; all 255 game files and final native build inputs verified; no signing material, generated APKs/pages or build caches. Its code matches source/build commit `9d858137ad98d5936bd57a19d93e476cb40ec1f3`; fetch current repository memory before continuing work.
+
+## Prepared BB-014 update (2026-12-14)
+`Bramble-Ball-0.8.4-Control-Test.apk`, 37,810,874 bytes, SHA-256 `20c98e856d9ce3f90f59dfcf77101c5fb3cf49b89751d011e9186da64de914f8`; same Control Test ID/certificate as 0.8.3, code 14, verified v2/v3, alignment and unchanged game/background. Native installed-version label and first-launch confirmation only. Both builds/lint pass. Public overlay `reconstruction/0.8.4/` on `test-update-0.8.4` pins private BB-013 source backup. See evidence/BB-014.md.
+
+No 0.8.4 GitHub Release/tag or active feed at preparation. The GitHub UI requires sign-in and the connector cannot upload release assets. After authorized publication readiness, use published prerelease tag `v 0.8.4`, exact APK filename, independent public byte verification through the existing 0.8.3 publisher, then main feed last. Draft/private artifacts cannot exercise installed 0.8.3. Shared feed reaches all compatible lower-code Control Test installations; this legitimate small update is distinct from synthetic invalid-package tests. The owner must test from installed 0.8.3, not manually install 0.8.4 as the primary in-app test.

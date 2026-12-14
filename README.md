@@ -8,7 +8,7 @@ Drive your collector around the rim from a fixed view. Rivals and bosses move to
 
 Run `python assemble.py` from the project root using Python 3.9 or newer. Open the resulting `Bramble-Ball.html` locally. The same command creates the identical Android asset. Both generated files are excluded from Git. Run the assembler before the first Android Studio build and after game changes.
 
-Slide with **Move**, A/D or the left stick. Aim with the right stick and fire with RT. Hold **Track** or Space to follow the spike. Drag to aim manually. Tap **Reload** or press **R** between volleys. A full stock magazine lasts 3.4 seconds under continuous fire. The launchers need 1.5 seconds to refill. Save **Burst** for a dangerous return while they are down.
+Slide with **Move**, A/D or the left stick. Aim with the right stick and fire with RT. Hold **Track** or Space to follow the spike. Drag to aim manually. Tap **Reload** or press **R** between volleys. A full stock magazine lasts 3.4 seconds under continuous fire. The launchers need 1. 5 seconds to refill. Save **Burst** for a dangerous return while they are down.
 
 Try **Workshop → Parts → Supply** for a Drum Mag and an Ammo Orc. **Parts → Arsenal** includes a free Venom Lobber. Fit Quick Reload under **Active**. All gear works offline.
 
@@ -35,5 +35,5 @@ The separate 0.8.1 Control Test preview is a private development build; lost 0.8
 
 Read [START-HERE.md](START-HERE.md), [AGENTS.md](AGENTS.md), and the authoritative [.project/HANDOFF.md](.project/HANDOFF.md). OPPS v1.0 governs every session. The public source, recovered private build evidence, and released artifacts are tracked separately.
 
-## BB-013 build complete
-The 0.8.3 Control Test candidate has passed both native release builds/lint, existing-signer verification and independent APK review. It remains an owner-private test artifact; no public release/feed is active. [Current handoff](.project/HANDOFF.md) and [verification report](.project/evidence/BB-013.md) identify exact bytes and next BB-014 device checks. Public main gameplay remains 0.7.2; use the active reconstruction branch plus the exact private archive for current source.
+## BB-014 update prepared
+The owner reports successful 0.8.3 installation. A small 0.8.4/code 14 Control Test update is compiled, linted, signed with the same identity and locally verified. It adds an installed-version label and first-launch confirmation. Public delivery and the actual in-app/save-retention test remain pending; no live feed is claimed. [Current handoff](.project/HANDOFF.md), [verification report](.project/evidence/BB-014.md), and [active overlay](https://github.com/oxieg3n/Bramble-Ball-Android/tree/test-update-0.8.4/reconstruction/0.8.4) identify exact bytes and next steps. Public main gameplay remains0.7.2; full private assets and signing secrets are not committed.

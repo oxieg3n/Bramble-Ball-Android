@@ -23,3 +23,9 @@ Control Test key/certificate and original 0.8.1 APK v2/v3 signatures independent
 
 ## Current BB-013 disposition
 B-09 **resolved for build/signing/lint**: both fresh Linux release variants pass with verified JDK/Gradle/SDK pins and verified Control Test key; 47 independent artifact checks pass. B-02 remains only for original preview identity, B-04 remains for device validation, B-03 for public publication verification, B-06 website, B-07 Play and B-08 redistribution clearance. Control Test compilation/signing is no longer blocked. The earlier environment/recovery paragraphs are historical evidence, not current blockers. Next work is BB-014; no owner-data deletion or signer replacement is needed.
+
+## Current BB-014 preparation (2026-12-14)
+- B-03: connector synchronizes code/memory but has no Release creation/upload operation; no existing workflow. GitHub release page reached, but browser sign-in is required. Prepared 0.8.4 APK is signed and private; no feed activated. Resume with authorized upload access, independently verify public bytes, activate feed last.
+- B-04: owner reports successful 0.8.3 installation. This is partial reported evidence; hardware/Android/WebView details, saved-state retention and in-app 0.8.3→0.8.4 remain unverified.
+- B-08: existing public redistribution readiness remains open before making the full APK publicly reachable. Preparation does not publish private source archives, masters or signing material.
+- B-09 remains resolved: fresh runtime toolchain restored and both 0.8.4 release/lint builds pass. A concurrent Gradle cache-lock failure was resolved by sequential build, not by changing source or disabling validation. Existing Control Test signer recovered and verified; original-preview B-02 remains separate.
