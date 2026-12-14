@@ -1,0 +1,96 @@
+{
+  "checkpoint": "BB-013",
+  "status": "passed",
+  "verified_at_utc": "2026-12-14T14:55:43.206572+00:00",
+  "source_base_commit": "498da980327c7568771796b304c50e12582c0db5",
+  "overlay_apply_sha256": "fc2c243da684444e53491e64839bb7990f4412b9356d4eabefeb4bae26776cde",
+  "source_archive": {
+    "name": "Bramble-Ball-0.8.1-Source.zip",
+    "bytes": 36898142,
+    "sha256": "728590b7712607d82bcbe727d55a295062a3e08725751a17ad4dd483f9de4af1"
+  },
+  "toolchain": {
+    "jdk": "OpenJDK 21.0.2",
+    "gradle": "8.13",
+    "android_gradle_plugin": "8.13.2",
+    "android_sdk_platform": "36 revision 2",
+    "build_tools": "35.0.0"
+  },
+  "direct_build": {
+    "result": "BUILD SUCCESSFUL",
+    "seconds": 30,
+    "tasks_executed": 50,
+    "command": "gradle --no-daemon --console=plain --max-workers=2 -PcontrolTest=true :app:assembleRelease :app:lintRelease",
+    "lint": {
+      "errors": 0,
+      "warnings": 22,
+      "issue_counts": {
+        "UnusedAttribute": 1,
+        "DiscouragedApi": 1,
+        "DataExtractionRules": 1,
+        "DrawAllocation": 3,
+        "ObsoleteSdkInt": 1,
+        "UnusedResources": 1,
+        "MonochromeLauncherIcon": 1,
+        "SetTextI18n": 13
+      }
+    }
+  },
+  "offline_build": {
+    "result": "BUILD SUCCESSFUL",
+    "seconds": 27,
+    "tasks_executed": 50,
+    "command": "gradle --no-daemon --console=plain --max-workers=2 :app:assembleRelease :app:lintRelease",
+    "lint": {
+      "errors": 0,
+      "warnings": 5,
+      "issue_counts": {
+        "UnusedAttribute": 1,
+        "DiscouragedApi": 1,
+        "DataExtractionRules": 1,
+        "ObsoleteSdkInt": 1,
+        "MonochromeLauncherIcon": 1
+      }
+    }
+  },
+  "apk": {
+    "file_name": "Bramble-Ball-0.8.3-Control-Test.apk",
+    "bytes": 37810874,
+    "sha256": "079be7cbd7445ffb82734d81bbc8eabc8d1aa0b679d1407d01185800bd2b7ac0",
+    "package": "com.oxieg3n.brambleball.controltest",
+    "version_name": "0.8.3",
+    "version_code": 13,
+    "certificate_sha256": "7ff82a57154053eb5bfc5e44e37b565849739aabf47792efd664ba1a355e4935",
+    "signature_v2": true,
+    "signature_v3": true,
+    "zip_alignment": 4,
+    "debuggable": false,
+    "same_signer_as_verified_081": true
+  },
+  "regression": {
+    "unchanged_game_files": 255,
+    "unchanged_ogg_files": 212,
+    "standalone_game_suites_passed": 12,
+    "jvm_policy_checks_passed": 25,
+    "publisher_unit_test_groups_passed": 5,
+    "independent_apk_checks_passed": 47,
+    "html_bytes": 49145069,
+    "html_sha256": "b9c2f62d0b2b610545dac3e176f48f35c87f702d31178480eecce7f1fec0027a"
+  },
+  "not_run": [
+    "Android device/emulator installation",
+    "saved-profile upgrade",
+    "live updater HTTP/download/installer/reopen",
+    "Windows Gradle",
+    "new browser/device performance tests"
+  ],
+  "publication": {
+    "github_release_created": false,
+    "update_feed_written": false,
+    "website_changed": false
+  },
+  "initial_failures": {
+    "environment": "Gradle dependency fetch failed due runtime proxy/TLS trust; corrected outside source with pinned versions unchanged",
+    "source_lint": "Native compilation succeeded; initial target-36 GestureBackNavigation error addressed by explicit native callback manifest flag and method-scoped legacy fallback annotation; all lint gates remain active"
+  }
+}

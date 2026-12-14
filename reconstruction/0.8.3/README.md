@@ -1,6 +1,6 @@
 # Bramble Ball 0.8.3 reconstruction (version code 13)
 
-Owner approved reconstruction on 2026-12-14. This is a source candidate, not a signed or published APK. Version code 12 remains reserved for the lost 0.8.2 binary. The original game is reconstructed only from the exact private 0.8.1 source archive. Preserve the Control Test ID, origin, storage key and signing identity. No files from the public 0.7.2 game are silently substituted.
+Owner approved reconstruction on 2026-12-14. BB-013 has now compiled and linted both configurations and produced a private signed Control Test candidate; public release and device verification remain separate gates. Version code 12 remains reserved for the lost 0.8.2 binary. The original game is reconstructed only from the exact private 0.8.1 source archive. Preserve the Control Test ID, origin, storage key and signing identity. No files from the public 0.7.2 game are silently substituted.
 
 ## Rebuild from GitHub and the owner archive
 
@@ -13,7 +13,11 @@ Owner approved reconstruction on 2026-12-14. This is a source candidate, not a s
 
 ## Testing
 
-From overlay directory: `javac -d /tmp/bb-policy UpdatePolicy.java UpdatePolicyTest.java` and `java -cp /tmp/bb-policy com.oxieg3n.thornshift.UpdatePolicyTest` (use a suitable path on Windows). `python -m unittest -v test_prepare_feed`. All 25 JVM checks and five publisher groups passed on synthetic data. Twelve standalone Node game suites passed on recovered 0.8.1 and integrated 0.8.3 candidate; native Android compilation, signing, device/installer behavior and live HTTP remain unverified. No release was made.
+From overlay directory: `javac -d /tmp/bb-policy UpdatePolicy.java UpdatePolicyTest.java` and `java -cp /tmp/bb-policy com.oxieg3n.thornshift.UpdatePolicyTest` (use a suitable path on Windows). `python -m unittest -v test_prepare_feed`. All 25 JVM checks and five publisher groups passed on synthetic data. Twelve standalone Node game suites passed on recovered 0.8.1 and integrated 0.8.3 candidate. BB-013 additionally passed real Gradle release builds and lint for direct (zero errors, 22 warnings) and offline (zero errors, five warnings), then signed with the verified existing key and checked v2/v3 signatures, alignment, package, version and game asset bytes. Device/installer behavior and live HTTP remain unverified. No public release was made.
+
+### Native Back handling and lint
+
+Both manifests explicitly enable `android:enableOnBackInvokedCallback`. API 33+ uses the native callback already registered in `MainActivity.onCreate`; the legacy `onBackPressed` override remains for API 26-32. The integration script adds a method-scoped `SuppressLint("GestureBackNavigation")` with that rationale because the detector reports the legacy override even when the native callback is registered. No global lint rule or build gate is disabled and no AndroidX dependency is introduced. See [Android's Back migration guide](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture) and [Activity.onBackPressed](https://developer.android.com/reference/android/app/Activity#onBackPressed()). Actual gesture/button behavior remains in BB-014.
 
 ## Implementation notes
 
