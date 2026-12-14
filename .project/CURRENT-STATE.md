@@ -16,7 +16,7 @@ Evidence levels: S = committed source inspected/documented; A = recovered 0.8.1 
 | Android host min API 26, target 36 | Built/linted and verified from both 0.8.3 APKs B; physical compatibility U |
 | 0.8.1 separately signed Control Test | Recovered A; hash/HTML and v2/v3 signer freshly verified B; distinct package/save |
 | Native updater, progress ork, download/security/install/reopen | Reconstructed 0.8.3 native code compiled/linted/signed B; policy tests pass; real HTTP/install/reopen U |
-| GitHub feed and asset | Pending; no feed file or GitHub Release at audit start |
+| GitHub feed and asset | Pending; no feed file or GitHub Release at BB-014 preparation; release UI requires sign-in |
 | Website and media | Owner-designated URL; prior kit exists; live deployment/download unverified |
 | Google Play | Proposed; organization verification, policy-compliant separate update channel and listing pending |
 
@@ -25,4 +25,11 @@ Public main source 0.7.2; 0.8.1 recovered archive; historical 0.8.2 candidate; 0
 ## Current 0.8.3 candidate — BB-013 complete
 Owner-approved overlay on exact 0.8.1; public main game remains 0.7.2. Source/build commit `9d858137ad98d5936bd57a19d93e476cb40ec1f3` on `reconstruct-updater-0.8.3`. Direct and default offline release builds pass lint (0 errors; 22 and 5 warnings). Signed direct APK is 37,810,874 bytes, SHA-256 `079be7cbd7445ffb82734d81bbc8eabc8d1aa0b679d1407d01185800bd2b7ac0`; original Control Test signer, code 13, v2/v3, alignment, package, permissions, release mode, compiled Back flag and exact asset bytes verified. All 255 game files/212 recordings unchanged. Twelve game suites, 25 JVM policy checks, five publisher groups and 47 independent APK checks passed.
 
-Next is BB-014 disposable-device bootstrap/save retention and a higher-code in-app upgrade; no live HTTP/device/installer/reopen result is claimed. No public release or active feed. See HANDOFF and evidence/BB-013.md for artifacts, remaining warnings and exact next steps.
+At the BB-013 checkpoint, next was BB-014 disposable-device bootstrap/save retention and a higher-code in-app upgrade; no live HTTP/device/installer/reopen result is claimed. No public release or active feed. See HANDOFF and evidence/BB-013.md for artifacts, remaining warnings and exact next steps.
+
+## Current 0.8.4 update preparation — BB-014 in progress
+Owner reports 0.8.3 installed successfully. New branch `test-update-0.8.4` carries the minimal native version/first-launch confirmation overlay on the exact verified BB-013 backup. Signed 0.8.4/code 14 APK: 37,810,874 bytes, SHA-256 `20c98e856d9ce3f90f59dfcf77101c5fb3cf49b89751d011e9186da64de914f8`. Same Control Test package/certificate, v2/v3/alignment and actual asset equality verified. Direct/offline release builds and lint pass (0 errors;23/5 warnings); 25 JVM checks and 5 publisher groups pass. All 255 game files/212 Oggs unchanged.
+
+The prepared APK is private. Release upload access, public byte verification and feed activation remain pending, followed by actual 0.8.3→0.8.4 download/install/reopen/save checks. The owner report does not close all BB-014 tests. No website/public release result inferred. See evidence/BB-014.md and current HANDOFF.
+
+BB-014 final preparation evidence: **59/59 independent APK checks passed**, including exact 0.8.3 policy acceptance of the real code14 metadata and bytes. Source/build commit `d4e782beb1465149ec85685b9bef908841aa59b9`. Signed APK and complete private source backup are durably retained; exact backup hash and recovery instructions are in HANDOFF.md. Public HTTP/feed and device update remain unverified.

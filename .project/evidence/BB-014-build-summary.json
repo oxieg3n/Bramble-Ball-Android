@@ -1,0 +1,110 @@
+{
+  "task": "BB-014",
+  "prepared_at_utc": "2026-12-14T19:40:31Z",
+  "state": "signed candidate prepared; publication and device test pending",
+  "source_branch": "test-update-0.8.4",
+  "source_base_commit": "4d08001988f4928a21e7ce62958ed99572ff60a9",
+  "base_main_commit": "0db505c9bf2b8d046e707168318ac08765481687",
+  "owner_report": "0.8.3 APK installed successfully; no further device result reported",
+  "apk": {
+    "versionName": "0.8.4",
+    "versionCode": 14,
+    "packageName": "com.oxieg3n.brambleball.controltest",
+    "size": 37810874,
+    "sha256": "20c98e856d9ce3f90f59dfcf77101c5fb3cf49b89751d011e9186da64de914f8",
+    "filename": "Bramble-Ball-0.8.4-Control-Test.apk",
+    "certificate_sha256": "7ff82a57154053eb5bfc5e44e37b565849739aabf47792efd664ba1a355e4935",
+    "same_signer_as_083": true,
+    "signature_v2": true,
+    "signature_v3": true,
+    "zip_integrity": true,
+    "zip_alignment": true,
+    "debuggable": false,
+    "same_game_and_background_as_083": true,
+    "publisher_package_check": true,
+    "public_asset_verified": false,
+    "feed_activated": false
+  },
+  "inputs": {
+    "base_archive_sha256": "5ff1b6a9a272bf4095281214346e553d11f4d24045984f298715341620ac7e3b",
+    "changed_project_files": [
+      "RECONSTRUCTION.md",
+      "android/app/build.gradle",
+      "android/app/src/direct/java/com/oxieg3n/thornshift/StartupGate.java"
+    ],
+    "unchanged_game_file_count": 255,
+    "unchanged_ogg_count": 212,
+    "html_sha256": "b9c2f62d0b2b610545dac3e176f48f35c87f702d31178480eecce7f1fec0027a",
+    "html_bytes": 49145069,
+    "matches_installed_083_apk_html": true
+  },
+  "lint": {
+    "direct": {
+      "counts": {
+        "Fatal": 0,
+        "Error": 0,
+        "Warning": 23
+      },
+      "issue_counts": {
+        "UnusedAttribute": 1,
+        "DiscouragedApi": 1,
+        "DataExtractionRules": 1,
+        "DrawAllocation": 3,
+        "ObsoleteSdkInt": 1,
+        "UnusedResources": 1,
+        "MonochromeLauncherIcon": 1,
+        "SetTextI18n": 14
+      }
+    },
+    "offline": {
+      "counts": {
+        "Fatal": 0,
+        "Error": 0,
+        "Warning": 5
+      },
+      "issue_counts": {
+        "UnusedAttribute": 1,
+        "DiscouragedApi": 1,
+        "DataExtractionRules": 1,
+        "ObsoleteSdkInt": 1,
+        "MonochromeLauncherIcon": 1
+      }
+    }
+  },
+  "tests": {
+    "direct_release_build": "passed",
+    "offline_release_build": "passed on sequential retry after shared cache lock",
+    "jvm_policy_checks_passed": 25,
+    "publisher_unittest_groups_passed": 5,
+    "game_suites": "not repeated; all 255 game files and exact packaged HTML unchanged from verified BB-013",
+    "native_review": "passed, read-only independent review",
+    "device_update": "not run",
+    "public_bytes": "not verified",
+    "feed": "not activated"
+  },
+  "toolchain": {
+    "jdk": "21.0.2",
+    "gradle": "8.13",
+    "agp": "8.13.2",
+    "platform": "36 revision 2",
+    "build_tools": "35.0.0"
+  },
+  "source_build_commit": "d4e782beb1465149ec85685b9bef908841aa59b9",
+  "independent_apk_review": {
+    "passed": 59,
+    "total": 59,
+    "report": "BB-014-apk-review.json",
+    "exact_083_policy_accepts_actual_code14_apk": true
+  },
+  "source_backup": {
+    "filename": "Bramble-Ball-0.8.4-BB-014-Source.zip",
+    "size": 37799376,
+    "sha256": "218f926a73bcc57301717536ceba3485892f4db031edfe0112ee6876cca091bb",
+    "entries": 349,
+    "source_build_commit": "d4e782beb1465149ec85685b9bef908841aa59b9",
+    "zip_integrity": true,
+    "game_and_native_source_matches_verified_build": true,
+    "signing_material_included": false,
+    "generated_pages_included": false
+  }
+}
