@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "task": "BB-016",
+  "release_id": 482267045,
+  "asset_id": 881640274,
+  "tag": "v0.8.5",
+  "tag_commit": "7a6ac0b94645e2bab022da21168f4bcb3cbce319",
+  "source_build_commit": "cdaa917b681966de763494fb85bc86aeea897cfd",
+  "target_branch": "update-runner-0.8.5",
+  "release_url": "https://github.com/oxieg3n/Bramble-Ball-Android/releases/tag/v0.8.5",
+  "asset_url": "https://github.com/oxieg3n/Bramble-Ball-Android/releases/download/v0.8.5/Bramble-Ball-0.8.5-Control-Test.apk",
+  "published_at": "2026-12-14T20:40:31Z",
+  "draft": false,
+  "prerelease": true,
+  "github_immutable_flag": false,
+  "project_policy": "Published version/asset bytes are never replaced; future changes require higher versionCode.",
+  "apk": {
+    "name": "Bramble-Ball-0.8.5-Control-Test.apk",
+    "bytes": 38298369,
+    "sha256": "aa5afd37ab304193199683b73097c4ced4819af3789162af4800a9c7f61644d9"
+  },
+  "feed_status": "Live fixed feed independently verified",
+  "feed": {
+    "url": "https://raw.githubusercontent.com/oxieg3n/Bramble-Ball-Android/main/updates/control-test/latest.json",
+    "activation_commit": "1acac2593cdcbab7ca486c7b278dc475d2727459",
+    "bytes": 342,
+    "sha256": "90bc8f710022116950378f96893f5bc37a1b9a852f5e27e45b54bbda04ff50f0",
+    "live_checks_passed": 17,
+    "live_verified_at": "2026-12-14T20:43:35.711845+00:00"
+  },
+  "public_apk_checks_passed": 28,
+  "public_identity_checks_passed": 11
+}

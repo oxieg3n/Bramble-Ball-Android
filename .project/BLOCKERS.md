@@ -4,14 +4,14 @@
 |---|---|---|
 | B-01 | Superseded by D-013 | Owner selected 0.8.3 reconstruction; exact historical 0.8.2 recovery is not a current build prerequisite. Code 12 remains reserved. |
 | B-02 | Open, P0 | Original preview signer unavailable. 0.8.1 Control Test uses different ID/key; it cannot update the original 0.8.0 preview or automatically share its saves. Preserve original app; owner retains Control Test signing backup privately. No uninstall or clear-data workaround. |
-| B-03 | Resolved for Control Test 0.8.4 | Approved APK published and anonymous public bytes verified (20/20); feed activated last and exact live feed/original-policy checks passed (13/13). Evidence and immutable IDs are in HANDOFF. Website/Play remain separate. |
+| B-03 | Resolved for Control Test 0.8.4 and 0.8.5 | Both approved assets publicly verified; latest code 15 has 28/28 public APK and 17/17 actual feed/policy checks. Exact release/feed IDs in HANDOFF. Website/Play remain separate. |
 | B-04 | Partially resolved by owner report; detailed checks open, P1 | Owner reports successful 0.8.3→0.8.4 in-app upgrade. No independent device observation, device/Android/WebView details, exact permission/confirmation/reopen flow, save-retention comparison or broader failure/controller/performance results were supplied. Retain these remaining checks. |
 | B-05 | Partially resolved | Actual apksigner/package verification completed in BB-013. New browser and device regressions remain unrun; historical browser timing/audio observations are not new device evidence. |
 | B-06 | Open, P1 | Website URL https://games.oxieg3n.com/BrambleBall could not be retrieved by web check. Verify deployment and download target; prior website/media kits are not evidence of live hosting. |
 | B-07 | Open, P2 | Play account/organization verification and channel policy. New personal accounts subject to 12 testers/14 days requirement; organization verification involves D-U-N-S when applicable. Paid registration alone is not a waiver. Play build must exclude self-updating APK installer; use Play-managed updates. |
 | B-08 | Closed for bundled APK assets, 2026-12-14 | The owner confirmed that the artwork and audio are 100% original creations of theirs and cleared for distribution, authorizing the prepared 0.8.4 Control Test APK publication (D-017). Full source archives, audio masters, signing material and private recovery records remain private. |
 
-## Current BB-016 scope and evidence limits
+## Historical initial BB-016 scope and evidence limits
 
 The owner reports successful 0.8.3→0.8.4 updating and requests an in-game ork appearance for the progress runner. BB-016 is in progress on `update-runner-0.8.5`, planned 0.8.5/code 15. Existing original Runner atlas/index is available; this initial documentation checkpoint does not establish renderer completion, build success or a new APK/release. Those are the next implementation/verification steps. No new signing identity, save reset or repeat asset-ownership question is required. B-03/B-08 remain resolved for their documented 0.8.4 scope; B-04 retains the specific unverified device/save/failure results above. Earlier checkpoints below are historical.
 
@@ -40,3 +40,6 @@ The owner confirmed the originality and distribution clearance of the bundled ar
 
 ## Historical live delivery before owner result (2026-12-14)
 B-03 is resolved for the public 0.8.4 asset and active feed. B-08 is closed by the owner's originality/distribution confirmation in D-017. B-04 still needs actual device installation, reopening, saved-state retention and broader Android/controller results. B-06 website and B-07 Play remain open. Earlier upload/sign-in/feed-pending entries above are historical and superseded by this checkpoint.
+
+## Current BB-016 disposition
+0.8.5 original Runner implementation, builds/lint, same-signer APK, public delivery/feed, source backup and handoff are complete. B-03 remains resolved; B-08 original-asset clearance remains closed; B-09 toolchain remains resolved. B-04 now has owner-reported 0.8.3→0.8.4 success, while physical 0.8.5 appearance and detailed device/save/failure results remain pending. No publication or build blocker remains for this delivered update. Website/Play/original-preview identity limitations are unchanged.

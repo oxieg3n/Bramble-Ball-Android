@@ -1,10 +1,10 @@
 # Current state | 2026-12-14
 
-## CURRENT — owner-reported upgrade success; BB-016 visual update in progress
+## CURRENT — BB-016 complete; 0.8.5 live
 
-The owner reports that the 0.8.3→0.8.4 in-app update worked. This is OWNER-REPORTED evidence only; device/OS/WebView, precise prompts/reopening, saved-state retention and broader failure cases are not established. The published 0.8.4/code 14 APK and feed remain the last verified live release.
+The owner reports successful 0.8.3→0.8.4 in-app updating (O). BB-016 is now delivered as 0.8.5/code 15: actual original mint Runner on the native progress bar, small gait/bob/lean, real-byte position and static Ready pose. Both builds/lint and 71 independent artifact checks pass; 28 actual public-APK and 17 actual live-feed/original-policy checks pass; release/tag identity checks 11/11. Feed activation `1acac2593cdcbab7ca486c7b278dc475d2727459`. Full source/APK/preview retained; see HANDOFF for exact hashes/IDs. Active branch `update-runner-0.8.5`, source/build `cdaa917b681966de763494fb85bc86aeea897cfd`.
 
-Active branch `update-runner-0.8.5`, base `4c32f5b5983b442ac206554713d06ba9090c6edf`. Planned 0.8.5/code 15 replaces the loading-bar character with the original mint Runner sprite selected in `crew.json` (`Runner/#41ffd3/0/0`, atlas 0, rectangle 864,432,144,144). Keep the game/save bytes, signer, updater validation and measured download progress intact. Integration, both release/lint builds, 25 policy/five publisher groups and initial signed-APK checks pass. Independent renderer review passes 45 state/size/density cases and nine continuous envelopes. Independent actual-APK review passes 71/71; browser visual review and durable source backup are complete; public delivery is pending. See HANDOFF and evidence/BB-016.md. Earlier sections below retain their checkpoint-specific status.
+All 255 game files/212 recordings, HTML, background, host, manifests and security policy/receiver are unchanged. Physical 0.8.5 appearance/update and detailed device/save/failure cases remain unverified. Next owner action: fully close/reopen 0.8.4 online, update and inspect the Ready-screen Runner after installation. Preserve published 14/15 and reserved 12; future changed APK requires 16+. Earlier sections below retain their historical checkpoint status.
 
 Evidence levels: S = committed source inspected/documented; A = recovered 0.8.1 artifact and fresh assembler/Node checks; B = verified BB-013 build and signed APK; P = prior recorded tests only; O = OWNER-REPORTED result; U = unverified/not published. A feature can be implemented/tested without a public GitHub Release.
 
@@ -22,8 +22,8 @@ Evidence levels: S = committed source inspected/documented; A = recovered 0.8.1 
 | Android host min API 26, target 36 | Built/linted and verified from both 0.8.3 APKs B; physical compatibility U |
 | 0.8.1 separately signed Control Test | Recovered A; hash/HTML and v2/v3 signer freshly verified B; distinct package/save |
 | Native updater, progress ork, download/security/install/reopen | Compiled/linted/signed B; public HTTP/feed verified in BB-014; 0.8.3→0.8.4 upgrade success O; detailed installer/reopen/save/failure results U |
-| GitHub feed and asset | LIVE: v0.8.4 public prerelease; public APK 20/20 and live feed/original-policy 13/13 checks pass; owner reports 0.8.3→0.8.4 update succeeded O; detailed device/save results remain U |
-| Original in-game Runner on loading bar | BB-016 in progress, planned 0.8.5/code 15; exact sprite integrated; native build/lint and geometry review pass; same-signer code 15 APK locally verified; independent review complete; publication pending |
+| GitHub feed and asset | LIVE: v0.8.5 prerelease; 28/28 public APK, 17/17 live feed/policy and 11/11 identity checks pass; prior update success owner-reported O; physical 0.8.5 results U |
+| Original in-game Runner on loading bar | BB-016 complete: exact original sprite integrated, built/signed, visually reviewed and published as 0.8.5/code 15; owner appearance feedback pending |
 | Website and media | Owner-designated URL; prior kit exists; live deployment/download unverified |
 | Google Play | Proposed; organization verification, policy-compliant separate update channel and listing pending |
 

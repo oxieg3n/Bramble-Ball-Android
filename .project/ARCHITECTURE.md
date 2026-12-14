@@ -28,3 +28,6 @@ Public overlay on `reconstruct-updater-0.8.3/reconstruction/0.8.3`: apply.py int
 
 ## 0.8.4 native confirmation
 New public overlay `reconstruction/0.8.4/` pins exact BB-013 private source ZIP. Only version metadata and direct StartupGate change: show installed PackageInfo version and keep one-time acknowledgement in native SharedPreferences `bb-update-ui/last_shown_code`. No newer update or unavailable feed can show the confirmation; Play/Back then uses existing game launch. Early skip does not consume unseen confirmation. No game storage/format/network/installer-policy change; offline source separation preserved.
+
+## 0.8.5 original Runner
+Public overlay `reconstruction/0.8.5/` pins the verified full 0.8.4 source. Direct-only `update-runner.webp` is an unchanged copy of original crew0.webp. Native Runner decodes/crops the original mint 144px tile once and releases the full atlas; small boot lifts/bob/lean affect pose, while clamped measured percentage alone positions the character. Endpoint margins and font-metric text fit the 76dp row. Existing first-launch notice keeps a static Ready character with no percent/track. Pause/resume/failure/destroy calls control only gait. Security policy, receiver, host, manifests, game and saves remain unchanged; offline packaging excludes all direct assets/implementation.
