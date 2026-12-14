@@ -12,3 +12,5 @@
 | B-08 | Open, P1 | Review rights/redistribution clearance of bundled recordings and artwork before public audio asset publication. Preserve masters privately; never upload signing-recovery documents or secrets. |
 
 Do not close blockers without evidence. User action is required only where owner-controlled files, signing, account verification, release permission or physical device access are needed. See TASKS.
+
+2026-12-14 follow-up: B-01 still open after Library, previous conversation, GitHub release/artifact and current workspace checks. New read-only scanner can identify exact candidate bytes and source/inventory leads in the original authorized workspace or owner backups; no match in current runtime. No blocker closed. B-03 and B-04 remain; no publishing or device access in this checkpoint.

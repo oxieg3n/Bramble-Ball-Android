@@ -20,3 +20,6 @@ Pending: physical Android/Windows Gradle, 0.8.2 recovery and fresh native/browse
 
 ## OPPS cold-start review (2026-12-14T14:07:42Z)
 Remote main at 8623aef49a38a5dfd4a981b0a4364fff5e9abb22: all seven mandatory startup and seven supporting project docs retrieved successfully; Git tree verified all 20 changed Markdown files nonempty; commit comparison confirms no source changes. Concept, architecture, environment, commands, status, decisions, releases, blockers and next action are discoverable without conversation. Documentation recovery passed. Actual clean clone/build from GitHub not run (sandbox DNS and SDK limitations); exact 0.8.2 bytes absent so updater recovery and device test remain blocked. This does not count as release validation.
+
+## Recovery utility checkpoint (2026-12-14)
+Four Python unittest cases passed against synthetic fixtures: bounded digest rejects short/long streams; exact APK vs equal-size impostor and ZIP member detection including deduplication and named signing archive exclusion; unverified source/inventory leads and malformed ZIP/missing-root reporting; old version rejection. Local /mnt/data scan returned exit 2, no matches/errors. These are recovery-tool tests only, not 0.8.2 native/browser/device validation. Tested script Git blob fe35b8b44e95c68533a3d06b2fcfa12ee1f07b12; test blob 9be7f7f9e392e709724f13b014c6f3d1e6001f42.
