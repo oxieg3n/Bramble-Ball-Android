@@ -17,3 +17,6 @@ On recovered 0.8.1 source archive (comment 3d7ebad73837c0faa0c5f998612731127ca51
 6. Report each check as passed, failed, not run or prior-only; do not erase failing evidence. Add focused regression before fix and rerun impacted suites.
 
 Pending: physical Android/Windows Gradle, 0.8.2 recovery and fresh native/browser suite, real download/install/restart, website public byte verification, Play release review.
+
+## OPPS cold-start review (2026-12-14T14:07:42Z)
+Remote main at 8623aef49a38a5dfd4a981b0a4364fff5e9abb22: all seven mandatory startup and seven supporting project docs retrieved successfully; Git tree verified all 20 changed Markdown files nonempty; commit comparison confirms no source changes. Concept, architecture, environment, commands, status, decisions, releases, blockers and next action are discoverable without conversation. Documentation recovery passed. Actual clean clone/build from GitHub not run (sandbox DNS and SDK limitations); exact 0.8.2 bytes absent so updater recovery and device test remain blocked. This does not count as release validation.
