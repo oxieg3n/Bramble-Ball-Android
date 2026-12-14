@@ -21,3 +21,6 @@ Evidence levels: S = committed source inspected/documented; A = recovered 0.8.1 
 | Google Play | Proposed; organization verification, policy-compliant separate update channel and listing pending |
 
 Public source 0.7.2; 0.8.1 recovered archive; 0.8.2 candidate only. Game balance is documented in GAME-DESIGN.md; prior and fresh seeded victories are regression evidence, not proof of universal difficulty or real-device performance. No production release inferred.
+
+## Current 0.8.3 candidate
+Owner-approved overlay on exact 0.8.1; main game remains 0.7.2. Native startup, fixed feed, bounded download/hash/package/signer checks, installer, cancel/offline, byte-driven crystal-runner and direct-only permissions implemented as source; original art reused. All gameplay unchanged; 12 game suites, 25 JVM policy checks and five publisher groups passed. Native Android build/signing/install/reopen and live HTTP unverified. No signed APK or live feed. Full source backed up privately; see current HANDOFF.

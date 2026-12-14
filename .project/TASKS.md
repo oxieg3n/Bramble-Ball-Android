@@ -5,11 +5,11 @@ Owner = project owner; Agent = authorized developer. Status is as of 2026-12-14.
 | ID | Priority/status | Owner | Depends | Acceptance |
 |---|---|---|---|---|
 | BB-000 | P0 complete | Agent | none | Verified all 20 documentation changes on main; startup and supporting docs read back; no source change |
-| BB-001 | P0 blocked | Agent + owner if needed | old workspace/export | Recover exact 0.8.2 tree, inventory, candidate, artwork and logs; verify hashes; preserve 0.8.1 fallback |
-| BB-002 | P0 pending | Agent | BB-001 | Compare against live main; attach verified source to reviewed branch without overwriting OPPS or concurrent work; source checkout reproducible |
-| BB-003 | P0 blocked | Agent | BB-001, BB-002, authorized publication access | Verify signer/package/code/hash, publish candidate asset, retrieve public bytes, then activate strict channel feed; no secret leakage |
-| BB-004 | P0 pending | Agent + owner | BB-003 | Deliver one-time Control Test-compatible APK and clean background; verify same-package 0.8.1→0.8.2 with disposable save and later higher-code auto-update |
-| BB-005 | P1 pending | Agent + owner | BB-001 | Test bad hash, size, signer, old/same version, HTTP failure, cancellation, permission denial, installer callback, reopen, offline skip, true percent |
+| BB-001 | Superseded by owner (0.8.3) | Agent + owner if needed | old workspace/export | Recover exact 0.8.2 tree, inventory, candidate, artwork and logs; verify hashes; preserve 0.8.1 fallback |
+| BB-002 | Superseded | Agent | BB-001 | Compare against live main; attach verified source to reviewed branch without overwriting OPPS or concurrent work; source checkout reproducible |
+| BB-003 | Superseded | Agent | BB-001, BB-002, authorized publication access | Verify signer/package/code/hash, publish candidate asset, retrieve public bytes, then activate strict channel feed; no secret leakage |
+| BB-004 | Superseded | Agent + owner | BB-003 | Deliver one-time Control Test-compatible APK and clean background; verify same-package 0.8.1→0.8.2 with disposable save and later higher-code auto-update |
+| BB-005 | P1 pending | Agent + owner | BB-013 | Test bad hash, size, signer, old/same version, HTTP failure, cancellation, permission denial, installer callback, reopen, offline skip, true percent |
 | BB-006 | P1 pending | Agent | Android device | Phone/tablet, controller, input, audio, first match performance, multi-round heat/memory; log hardware/WebView and measurements |
 | BB-007 | P1 pending | Agent | SDK/JDK/Gradle | Reproducible Windows Gradle/debug and clean Linux build; package/signature/asset audit |
 | BB-008 | P1 pending | Agent | BB-003 | Website HTTPS, mobile, trailer/screenshots, truthful APK download and update instructions checked |
@@ -18,3 +18,10 @@ Owner = project owner; Agent = authorized developer. Status is as of 2026-12-14.
 | BB-011 | P0 ongoing | Agent | every checkpoint | Update memory and push safely, verify remote, preserve evidence and blockers |
 
 No open GitHub issues were returned at audit start. This is the canonical backlog unless owner decides to mirror to issues.
+
+| ID | Priority/status | Owner | Depends | Acceptance |
+|---|---|---|---|---|
+| BB-012 | P0 complete (source only) | Agent | Owner approval | 0.8.3 overlay, verified private integrated backup, unchanged game, policy/publisher/game tests |
+| BB-013 | P0 next, blocked here by SDK | Agent | Android SDK/JDK | Build/lint direct and offline; secure same-signer code 13 APK, actual permission/signature/package/asset checks |
+| BB-014 | P0 pending | Agent + owner | BB-013, disposable device | Manual 0.8.1 to 0.8.3 bootstrap then higher-code in-app upgrade, preserve saves, test failures and actual installer/reopen |
+| BB-015 | P0 pending | Agent | BB-013/014, rights and publication | Immutable approved release asset, independent public byte verification, feed last, then website |

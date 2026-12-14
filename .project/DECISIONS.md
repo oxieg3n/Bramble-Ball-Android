@@ -12,3 +12,6 @@
 - D-010 (technical, safety): Verify strict HTTPS endpoint, version code monotonicity, exact package, size, SHA-256, signing identity; abort on mismatch. Publish asset first, feed last. No cleartext, arbitrary URL or native bridge to web game.
 - D-011 (owner, 2026-12-14): OPPS v1.0 in existing public repository; memory synchronized each meaningful checkpoint. No separate documentation repository, no credentials or private operational records. No release just for documentation.
 - D-012 (technical recommendation, pending owner/store approval): Separate direct APK update channel and Play-managed channel to satisfy Play permissions policies; choose permanent store ID/signing before submission. No claim of store publication.
+
+- D-013 (owner, 2026-12-14): Reconstruct updater from verified 0.8.1 as 0.8.3/code 13 rather than recover lost 0.8.2. Code 12 reserved.
+- D-014 (technical): Preserve game bytes; opt-in direct channel via `-PcontrolTest=true` and separate default offline build; Android-confirmed installation, optional reopen notification/manual reopen; existing Scrapjaw art and native byte-positioned runner as replacement, not original lost art. Full game archive private until clearance; public reproducible overlay references exact owner archive.

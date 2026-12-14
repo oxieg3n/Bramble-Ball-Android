@@ -14,3 +14,6 @@
 Do not close blockers without evidence. User action is required only where owner-controlled files, signing, account verification, release permission or physical device access are needed. See TASKS.
 
 2026-12-14 follow-up: B-01 still open after Library, previous conversation, GitHub release/artifact and current workspace checks. New read-only scanner can identify exact candidate bytes and source/inventory leads in the original authorized workspace or owner backups; no match in current runtime. No blocker closed. B-03 and B-04 remain; no publishing or device access in this checkpoint.
+
+## Reconstruction update
+B-01 superseded by owner decision to reconstruct 0.8.3, not recovered. B-02 remains for original preview; Control Test key must be verified securely. B-03 through B-08 remain. B-09 (P0): current runtime lacks Android SDK platform 36, Build Tools 35.0.0/apksigner and device; local GitHub DNS unavailable. Build in capable environment for BB-013. Public overlay and private integrated backup exist; no signed APK or feed.

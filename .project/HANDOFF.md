@@ -1,5 +1,16 @@
 # Authoritative handoff | OPPS v1.0
 
+## CURRENT checkpoint | 2026-12-14 | supersedes historical recovery-only instructions
+Owner explicitly approved reconstruction rather than continuing lost 0.8.2 recovery. Candidate 0.8.3/versionCode 13, code 12 reserved. Active branch `reconstruct-updater-0.8.3`; source commits `de8511c3baf9003fcc2bcf723b6d342f97af53aa` and `0078e0c9ae7e5eb7b15f82faf93aaa51d08286f5`. Eight overlay files in `reconstruction/0.8.3/` include integration script, native gate/receiver/policy, tests, publisher and README. Git blob SHAs verified on upload. Main game remains 0.7.2; overlay is not a full public 0.8.3 checkout. Public redistribution review remains open.
+
+Recovered original 0.8.1 source ZIP and APK matched known SHA-256. Applied final overlay in a fresh directory; all game/ files unchanged, 212 Ogg recordings preserved; both generated pages match actual 0.8.1 APK HTML (49,145,069 bytes, SHA-256 `b9c2f62d0b2b610545dac3e176f48f35c87f702d31178480eecce7f1fec0027a`). Twelve standalone game suites, 25 JVM policy checks and five publisher unittest groups passed; XML permission split verified. Native Android compile, lint, real HTTP, signing and device tests not run: no SDK/apksigner/device, local GitHub DNS unavailable. No signed candidate, release, feed or website deployment. No signing material accessed. Existing Scrapjaw art reused, title and crystal-runner native; original lost art not recovered. Offline default excludes installer code and permissions.
+
+Durable private backup: owner's Library `/Bramble Ball/Bramble-Ball-0.8.3-Reconstructed-Source.zip`, 37,755,900 bytes SHA-256 `897321535544062e2f0dfa78ded4f9d0cdcd7b55ff7f0b75ffb4ae6f1b74d2e8`. ZIP integrity checked; complete integrated source and overlay, generated pages excluded. Original 0.8.1 and signing backup retained separately. No private URLs or secrets committed.
+
+**Exact next action BB-013:** use capable SDK Platform 36/Build Tools 35.0.0/JDK 17 or 21, check out active branch and apply overlay to verified 0.8.1 archive (or verify/extract private 0.8.3 backup). Run assembler, `gradlew -PcontrolTest=true :app:assembleRelease :app:lintRelease`, default offline build and lint. Fix compile defects, verify permission split, align/sign with existing Control Test key only, compare cert/package/version/assets. Then BB-014 real device manual bootstrap and higher-code in-app upgrade using disposable saved profile; BB-015 approved immutable asset/public byte verification/feed last. Follow overlay README. No uninstall or save clearing. Historical recovery records follow; BB-001 superseded, not recovered.
+
+---
+
 Last updated: 2026-12-14T14:07:42Z. Objective: finish publication/recovery of existing 0.8.2 startup updater, with save preservation and animated progress. Do not redesign the existing game. Default/active remote branch main; last source commit 8daaa28f4a1581b5a0038e73d78134b63e34dc0f (0.7.2). Previous handoff-only commit c7654d0ac2ea07eb52dfecc032492361ac633e71. OPPS implementation commit 8623aef49a38a5dfd4a981b0a4364fff5e9abb22 is documentation only; get current SHA from Git rather than a self-referential hash. Previous local branch github-startup-updates-0.8.2, HEAD 3d7ebad (0.8.1), 0.8.2 uncommitted at prior checkpoint; not a verified remote branch.
 
 ## Evidence and completed work
