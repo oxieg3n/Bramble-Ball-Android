@@ -1,11 +1,12 @@
 # Releases and update channels
 
-## Current live channel
-**Control Test 0.8.4 / code 14 is published; the fixed feed is active.** [Release](https://github.com/oxieg3n/Bramble-Ball-Android/releases/tag/v0.8.4). Release ID 482218446; asset ID 881478171; tag commit `2af657ddb586b14afb5c24931ccd036afd22b7c6`; feed activation `9552b9f8491d2cab69d3f010e1f3351f05e66c53`. Public APK 20/20 and actual live feed/original-policy 13/13 checks passed. Owner reports successful 0.8.3→0.8.4 in-app updating; detailed device/save/failure results remain unverified. See [current evidence](evidence/BB-014.md). Preparation records below are historical.
+## Current live channel — 0.8.5/code 15
 
-## Planned next update — BB-016, 0.8.5/code 15
+[Control Test prerelease v0.8.5](https://github.com/oxieg3n/Bramble-Ball-Android/releases/tag/v0.8.5) published 2026-12-14T20:40:31Z. Release ID 482267045; asset ID 881640274; tag commit `7a6ac0b94645e2bab022da21168f4bcb3cbce319`; source/build commit `cdaa917b681966de763494fb85bc86aeea897cfd`. APK 38,298,369 bytes, SHA-256 `aa5afd37ab304193199683b73097c4ced4819af3789162af4800a9c7f61644d9`. Existing original Control Test package/certificate, v2/v3 and alignment verified; exact original Runner artwork, game/save behavior preserved.
 
-Active branch `update-runner-0.8.5`, base `4c32f5b5983b442ac206554713d06ba9090c6edf`. Owner requested an actual in-game ork on the loading bar after reporting that the 0.8.4 update worked. Plan reuses the original mint Runner atlas sprite; keep the same package/signer, real-byte progress, updater security and game/save bytes. Renderer implementation, both release/lint builds and local same-signer APK verification pass. Prepared APK is 38,298,369 bytes, SHA-256 `aa5afd37ab304193199683b73097c4ced4819af3789162af4800a9c7f61644d9`. Independent review and durable backups are complete; release and public-byte/feed checks remain pending; no live 0.8.5 publication is claimed. Preserve live 0.8.4/code 14 bytes and its feed until any later immutable verified release is ready. See evidence/BB-016.md and D-019/D-020.
+Public APK 28/28 and independent release/tag identity 11/11 checks pass. Feed activated last in `1acac2593cdcbab7ca486c7b278dc475d2727459`; actual fixed feed/original-policy 17/17 checks pass. Feed 342 bytes, SHA-256 `90bc8f710022116950378f96893f5bc37a1b9a852f5e27e45b54bbda04ff50f0`. Both builds/lint and 71 independent APK checks pass. Source/APK backups retained; exact provenance in [BB-016 report](evidence/BB-016.md).
+
+The owner reports successful prior 0.8.3→0.8.4 updating. Physical 0.8.5 appearance/update and detailed device/save/failure results remain feedback. Old 0.8.4 paints the new download; original Runner becomes visible after installing/reopening 0.8.5 and during future updates. Preserve published 0.8.4/code 14 and 0.8.5/code 15 under project immutability policy; any changed future APK uses code 16+. GitHub immutable-release flag is false; this does not authorize replacing bytes. Website and Play were not changed. Preparation records below are historical.
 
 At the historical initial 2026-12-14 audit, GitHub /releases returned [], /actions/runs total_count 0, updates/control-test/latest.json 404. Public source baseline 0.7.2 is not a published GitHub APK release. Official intended distribution https://github.com/oxieg3n/Bramble-Ball-Android/releases and website https://games.oxieg3n.com/BrambleBall (live download unverified).
 
@@ -21,7 +22,7 @@ At the historical initial 2026-12-14 audit, GitHub /releases returned [], /actio
 | 0.8.2 | 12 | same Control Test ID; historical lost candidate, reserved code |
 | 0.8.3 | 13 | signed/verified private Control Test candidate, BB-013 complete; owner reports installed; no public release |
 | 0.8.4 | 14 | PUBLIC Control Test prerelease; exact APK/feed verified; successful in-app update OWNER-REPORTED; immutable |
-| 0.8.5 | 15 | BB-016 original Runner built/signed on update-runner-0.8.5; local checks pass; independent review complete; publication pending |
+| 0.8.5 | 15 | PUBLIC Control Test prerelease; exact APK/feed/identities verified; original Runner, same signer; physical appearance feedback pending |
 
 0.8.1 APK SHA-256 a2fb112ea71787e316bad986aef468c9948024ade0cb3844d9a8c8d9ed2a647e (fresh); certificate SHA-256 7ff82a57154053eb5bfc5e44e37b565849739aabf47792efd664ba1a355e4935 (fresh BB-013 verification). 0.8.2 expected Bramble-Ball-0.8.2-Control-Test.apk, 40,145,471 bytes; SHA-256 06369ea3615ade10231e901bc7e854d09e1eabe0937c4fbebba105876a530a21; same 0.8.1 certificate according to prior handoff; min SDK 26, target 36. HTML 49,145,069 bytes SHA-256 b9c2f62d0b2b610545dac3e176f48f35c87f702d31178480eecce7f1fec0027a. Other prior APK hashes in VERIFICATION.md. These are provenance records, not download links. Version 12 reserved for exact candidate; any different shipped binary uses higher code.
 

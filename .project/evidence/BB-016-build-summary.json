@@ -2,7 +2,7 @@
   "task": "BB-016",
   "versionName": "0.8.5",
   "versionCode": 15,
-  "status": "verified/backed-up; public delivery pending",
+  "status": "Published; actual public APK and fixed live feed verified",
   "source_archive": {
     "file": "Bramble-Ball-0.8.4-BB-014-Source.zip",
     "sha256": "218f926a73bcc57301717536ceba3485892f4db031edfe0112ee6876cca091bb"
@@ -24,7 +24,7 @@
     "zip_alignment": 4,
     "game_html_sha256": "b9c2f62d0b2b610545dac3e176f48f35c87f702d31178480eecce7f1fec0027a",
     "original_runner_atlas_sha256": "1d30501861d845bd8c86bdb41b19bb9f2b424418f5dc0fef600aa6ebd6671359",
-    "public_asset_verified": false,
+    "public_asset_verified": true,
     "device_tested": false
   },
   "lint": {
@@ -79,5 +79,12 @@
   "durable_source_and_apk_saved": true,
   "browser_preview_state_width_checks_passed": 18,
   "browser_preview_endpoint_gait_checks_passed": 48,
-  "browser_preview_limitation": "Canvas implementation preview; not an Android-device screenshot"
+  "browser_preview_limitation": "Canvas implementation preview; not an Android-device screenshot",
+  "public_apk_checks_passed": 28,
+  "live_feed_policy_checks_passed": 17,
+  "public_release_identity_checks_passed": 11,
+  "release_id": 482267045,
+  "asset_id": 881640274,
+  "tag_commit": "7a6ac0b94645e2bab022da21168f4bcb3cbce319",
+  "feed_activation_commit": "1acac2593cdcbab7ca486c7b278dc475d2727459"
 }

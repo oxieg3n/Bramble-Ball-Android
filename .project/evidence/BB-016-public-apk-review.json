@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "task": "BB-016",
+  "verification": "Independent public release APK",
+  "startedAtUtc": "2026-12-14T20:41:50.489022+00:00",
+  "publicUrl": "https://github.com/oxieg3n/Bramble-Ball-Android/releases/download/v0.8.5/Bramble-Ball-0.8.5-Control-Test.apk",
+  "releaseTag": "v0.8.5",
+  "releaseId": 482267045,
+  "assetId": 881640274,
+  "tagCommit": "7a6ac0b94645e2bab022da21168f4bcb3cbce319",
+  "publicationObservedAtUtc": null,
+  "releaseMetadataSource": "Independent anonymous GitHub release and tag API reads; see public-release-identities.json.",
+  "checks": {
+    "public_http_200": true,
+    "verified_tls": true,
+    "no_origin_auth_or_cookies": true,
+    "strict_redirects": true,
+    "identity_encoding": true,
+    "content_length_matches": true,
+    "public_exact_size": true,
+    "public_exact_sha256": true,
+    "public_equals_local_signed_original": true,
+    "actual_apksigner_verifies": true,
+    "actual_zipalign_passes": true,
+    "single_pinned_signer": true,
+    "actual_signature_v2": true,
+    "actual_signature_v3": true,
+    "actual_package_and_version": true,
+    "actual_sdk": true,
+    "actual_release_not_debuggable": true,
+    "actual_exact_permissions": true,
+    "actual_back_callback_enabled": true,
+    "actual_cleartext_disabled": true,
+    "actual_backup_disabled": true,
+    "actual_private_receiver": true,
+    "public_zip_integrity": true,
+    "actual_exact_assets": true,
+    "actual_unchanged_game_html": true,
+    "actual_original_runner_atlas": true,
+    "actual_original_background": true,
+    "existing_publisher_accepts_package_signature": true
+  },
+  "http": {
+    "status": 200,
+    "originAuthenticationUsed": false,
+    "cookiesUsed": false,
+    "requestHeaderNames": [
+      "accept-encoding",
+      "user-agent"
+    ],
+    "userAgent": "BrambleBall-Direct-Updater/1",
+    "acceptEncoding": "identity",
+    "verifiedTls": true,
+    "redirects": [
+      {
+        "status": 302,
+        "hostname": "release-assets.githubusercontent.com"
+      }
+    ],
+    "finalHostname": "release-assets.githubusercontent.com",
+    "contentEncoding": "identity",
+    "contentLengthHeader": "38298369",
+    "signedRedirectQueriesRecorded": false
+  },
+  "apk": {
+    "filename": "Bramble-Ball-0.8.5-Control-Test.apk",
+    "materializedRelativePath": "public-download/Bramble-Ball-0.8.5-Control-Test.apk",
+    "bytes": 38298369,
+    "sha256": "aa5afd37ab304193199683b73097c4ced4819af3789162af4800a9c7f61644d9",
+    "packageName": "com.oxieg3n.brambleball.controltest",
+    "versionName": "0.8.5",
+    "versionCode": 15,
+    "minSdk": 26,
+    "targetSdk": 36,
+    "certificateSha256": "7ff82a57154053eb5bfc5e44e37b565849739aabf47792efd664ba1a355e4935",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.REQUEST_INSTALL_PACKAGES"
+    ],
+    "htmlSha256": "b9c2f62d0b2b610545dac3e176f48f35c87f702d31178480eecce7f1fec0027a",
+    "runnerAtlasSha256": "1d30501861d845bd8c86bdb41b19bb9f2b424418f5dc0fef600aa6ebd6671359",
+    "backgroundSha256": "4fed32a2610af813691c99b1dbbacd4a2fc2ca0e4221920f23c79a5fbc98e294"
+  },
+  "verifiedFeedCandidate": {
+    "bytes": 342,
+    "sha256": "90bc8f710022116950378f96893f5bc37a1b9a852f5e27e45b54bbda04ff50f0",
+    "path": "verified-feed-candidate.json"
+  },
+  "scope": "Actual anonymous public GET and independent checks of the materialized response bytes; no repository, release, feed or signing changes.",
+  "verifiedAtUtc": "2026-12-14T20:42:03.399333+00:00",
+  "passedChecks": 28,
+  "totalChecks": 28,
+  "status": "PASS",
+  "publishedAtUtc": "2026-12-14T20:40:31Z",
+  "releaseIdentityVerifiedAtUtc": "2026-12-14T20:44:19.219761+00:00"
+}
