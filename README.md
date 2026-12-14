@@ -29,7 +29,7 @@ The battle uses the checked-in artwork under `game/art/cache/`. After changing c
 
 Official project site: https://games.oxieg3n.com/BrambleBall (deployment and download destination require verification). [GitHub releases](https://github.com/oxieg3n/Bramble-Ball-Android/releases) is the intended distribution location; no GitHub releases were present on 2026-12-14. Do not treat source snapshots as published APKs.
 
-The separate 0.8.1 Control Test preview and 0.8.2 startup updater candidate are development builds; see [.project/RELEASES.md](.project/RELEASES.md) for version and signing details. Never uninstall an older game to resolve a signature mismatch. Screenshots and trailer exist in the owner's media kit but are not verified as published; no invented public links.
+The separate 0.8.1 Control Test preview is a private development build; lost 0.8.2 is superseded by [0.8.3 source-only reconstruction](https://github.com/oxieg3n/Bramble-Ball-Android/tree/reconstruct-updater-0.8.3/reconstruction/0.8.3). Android build, signing, device validation and release remain pending; see [.project/RELEASES.md](.project/RELEASES.md) for version and signing details. Never uninstall an older game to resolve a signature mismatch. Screenshots and trailer exist in the owner's media kit but are not verified as published; no invented public links.
 
 ## Developer entry point
 
