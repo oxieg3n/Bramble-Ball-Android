@@ -1,0 +1,1312 @@
+{
+  "task": "BB-016",
+  "review": "independent native runner source and geometry review",
+  "result": "PASS; no material source or bounds issue found",
+  "source": "reconstruction/0.8.5/StartupGate.java",
+  "source_sha256": "fdde8480a163a4f6e412bee6e69d80501e1e0450aad4dbd309429e232e891158",
+  "integrated_source_equal_to_overlay": true,
+  "method": "Analytic rectangle envelope using exact trigonometric extrema; angle, bob, and lifts independently over-approximated to cover every phase in [0,2*pi]. One source pixel filtering pad and one device pixel raster pad included.",
+  "continuous_ranges": {
+    "lean_degrees": [
+      1.2,
+      3.8
+    ],
+    "bob_source_pixels": [
+      0,
+      2.8
+    ],
+    "boot_lift_source_pixels": [
+      0,
+      2.0
+    ]
+  },
+  "tile_alpha_bbox_exclusive": [
+    13,
+    20,
+    131,
+    133
+  ],
+  "filtered_source_regions": {
+    "full": [
+      12,
+      19,
+      132,
+      134
+    ],
+    "body": [
+      12,
+      19,
+      132,
+      122
+    ],
+    "boots": [
+      [
+        [
+          39,
+          115,
+          73,
+          134
+        ],
+        2.0
+      ],
+      [
+        [
+          71,
+          115,
+          105,
+          134
+        ],
+        2.0
+      ]
+    ]
+  },
+  "animated_local_envelope": [
+    -59.86118648919059,
+    -120.53679406783345,
+    67.09194324112302,
+    3.173847522952304
+  ],
+  "exact_original_atlas_sha256": "1d30501861d845bd8c86bdb41b19bb9f2b424418f5dc0fef600aa6ebd6671359",
+  "security_and_host_files_unchanged": {
+    "android/app/src/main/AndroidManifest.xml": true,
+    "android/app/src/direct/AndroidManifest.xml": true,
+    "android/app/src/main/java/com/oxieg3n/thornshift/MainActivity.java": true,
+    "android/app/src/direct/java/com/oxieg3n/thornshift/UpdatePolicy.java": true,
+    "android/app/src/direct/java/com/oxieg3n/thornshift/UpdateReceiver.java": true
+  },
+  "all_game_files_unchanged": true,
+  "game_file_count": 255,
+  "cases_passed": 45,
+  "cases": [
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 1,
+      "state": "Checking",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 34.099115,
+      "scale": 0.43716814,
+      "sprite_bounds_dp": [
+        6.869027,
+        3.502832,
+        61.329204,
+        55.777168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        6.869027,
+        3.502832,
+        31.389115,
+        17.05
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.14,
+      "pass": true
+    },
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 1,
+      "state": "Ready",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 120.0,
+      "scale": 0.43716814,
+      "sprite_bounds_dp": [
+        92.769912,
+        3.502832,
+        147.230088,
+        55.777168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        92.769912,
+        3.502832,
+        92.769912,
+        18.911327
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.14,
+      "pass": true
+    },
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 1,
+      "state": "0%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 34.099115,
+      "scale": 0.43716814,
+      "sprite_bounds_dp": [
+        6.929711,
+        0.645154,
+        64.429575,
+        56.727505
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        6.929711,
+        0.645154,
+        31.389115,
+        17.05
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.14,
+      "pass": true
+    },
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 1,
+      "state": "50%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 120.0,
+      "scale": 0.43716814,
+      "sprite_bounds_dp": [
+        92.830596,
+        0.645154,
+        150.33046,
+        56.727505
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        31.389115,
+        0.645154,
+        31.389115,
+        17.05
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.14,
+      "pass": true
+    },
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 1,
+      "state": "100%",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 205.900885,
+      "scale": 0.43716814,
+      "sprite_bounds_dp": [
+        178.670796,
+        3.502832,
+        233.130973,
+        55.777168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        31.389115,
+        3.502832,
+        6.869027,
+        17.05
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.14,
+      "pass": true
+    },
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 2,
+      "state": "Checking",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 34.099115,
+      "scale": 0.87433628,
+      "sprite_bounds_dp": [
+        7.369027,
+        4.002832,
+        60.829204,
+        55.277168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        7.369027,
+        4.002832,
+        31.889115,
+        17.55
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.64,
+      "pass": true
+    },
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 2,
+      "state": "Ready",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 120.0,
+      "scale": 0.87433628,
+      "sprite_bounds_dp": [
+        93.269912,
+        4.002832,
+        146.730088,
+        55.277168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        93.269912,
+        4.002832,
+        93.269912,
+        19.411327
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.64,
+      "pass": true
+    },
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 2,
+      "state": "0%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 34.099115,
+      "scale": 0.87433628,
+      "sprite_bounds_dp": [
+        7.429711,
+        1.145154,
+        63.929575,
+        56.227505
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        7.429711,
+        1.145154,
+        31.889115,
+        17.55
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.64,
+      "pass": true
+    },
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 2,
+      "state": "50%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 120.0,
+      "scale": 0.87433628,
+      "sprite_bounds_dp": [
+        93.330596,
+        1.145154,
+        149.83046,
+        56.227505
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        31.889115,
+        1.145154,
+        31.889115,
+        17.55
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.64,
+      "pass": true
+    },
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 2,
+      "state": "100%",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 205.900885,
+      "scale": 0.87433628,
+      "sprite_bounds_dp": [
+        179.170796,
+        4.002832,
+        232.630973,
+        55.277168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        31.889115,
+        4.002832,
+        7.369027,
+        17.55
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.64,
+      "pass": true
+    },
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 3,
+      "state": "Checking",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 34.099115,
+      "scale": 1.31150442,
+      "sprite_bounds_dp": [
+        7.535693,
+        4.169499,
+        60.662537,
+        55.110501
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        7.535693,
+        4.169499,
+        32.055782,
+        17.716667
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.806667,
+      "pass": true
+    },
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 3,
+      "state": "Ready",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 120.0,
+      "scale": 1.31150442,
+      "sprite_bounds_dp": [
+        93.436578,
+        4.169499,
+        146.563422,
+        55.110501
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        93.436578,
+        4.169499,
+        93.436578,
+        19.577994
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.806667,
+      "pass": true
+    },
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 3,
+      "state": "0%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 34.099115,
+      "scale": 1.31150442,
+      "sprite_bounds_dp": [
+        7.596378,
+        1.31182,
+        63.762909,
+        56.060838
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        7.596378,
+        1.31182,
+        32.055782,
+        17.716667
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.806667,
+      "pass": true
+    },
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 3,
+      "state": "50%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 120.0,
+      "scale": 1.31150442,
+      "sprite_bounds_dp": [
+        93.497263,
+        1.31182,
+        149.663793,
+        56.060838
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        32.055782,
+        1.31182,
+        32.055782,
+        17.716667
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.806667,
+      "pass": true
+    },
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 3,
+      "state": "100%",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 205.900885,
+      "scale": 1.31150442,
+      "sprite_bounds_dp": [
+        179.337463,
+        4.169499,
+        232.464307,
+        55.110501
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        32.055782,
+        4.169499,
+        7.535693,
+        17.716667
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.806667,
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 1,
+      "state": "Checking",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 34.099115,
+      "scale": 0.43716814,
+      "sprite_bounds_dp": [
+        6.869027,
+        3.502832,
+        61.329204,
+        55.777168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        6.869027,
+        3.502832,
+        31.389115,
+        17.05
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.14,
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 1,
+      "state": "Ready",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 140.0,
+      "scale": 0.43716814,
+      "sprite_bounds_dp": [
+        112.769912,
+        3.502832,
+        167.230088,
+        55.777168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        112.769912,
+        3.502832,
+        112.769912,
+        18.911327
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.14,
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 1,
+      "state": "0%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 34.099115,
+      "scale": 0.43716814,
+      "sprite_bounds_dp": [
+        6.929711,
+        0.645154,
+        64.429575,
+        56.727505
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        6.929711,
+        0.645154,
+        31.389115,
+        17.05
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.14,
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 1,
+      "state": "50%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 140.0,
+      "scale": 0.43716814,
+      "sprite_bounds_dp": [
+        112.830596,
+        0.645154,
+        170.33046,
+        56.727505
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        31.389115,
+        0.645154,
+        31.389115,
+        17.05
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.14,
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 1,
+      "state": "100%",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 245.900885,
+      "scale": 0.43716814,
+      "sprite_bounds_dp": [
+        218.670796,
+        3.502832,
+        273.130973,
+        55.777168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        31.389115,
+        3.502832,
+        6.869027,
+        17.05
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.14,
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 2,
+      "state": "Checking",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 34.099115,
+      "scale": 0.87433628,
+      "sprite_bounds_dp": [
+        7.369027,
+        4.002832,
+        60.829204,
+        55.277168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        7.369027,
+        4.002832,
+        31.889115,
+        17.55
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.64,
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 2,
+      "state": "Ready",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 140.0,
+      "scale": 0.87433628,
+      "sprite_bounds_dp": [
+        113.269912,
+        4.002832,
+        166.730088,
+        55.277168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        113.269912,
+        4.002832,
+        113.269912,
+        19.411327
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.64,
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 2,
+      "state": "0%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 34.099115,
+      "scale": 0.87433628,
+      "sprite_bounds_dp": [
+        7.429711,
+        1.145154,
+        63.929575,
+        56.227505
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        7.429711,
+        1.145154,
+        31.889115,
+        17.55
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.64,
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 2,
+      "state": "50%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 140.0,
+      "scale": 0.87433628,
+      "sprite_bounds_dp": [
+        113.330596,
+        1.145154,
+        169.83046,
+        56.227505
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        31.889115,
+        1.145154,
+        31.889115,
+        17.55
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.64,
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 2,
+      "state": "100%",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 245.900885,
+      "scale": 0.87433628,
+      "sprite_bounds_dp": [
+        219.170796,
+        4.002832,
+        272.630973,
+        55.277168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        31.889115,
+        4.002832,
+        7.369027,
+        17.55
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.64,
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 3,
+      "state": "Checking",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 34.099115,
+      "scale": 1.31150442,
+      "sprite_bounds_dp": [
+        7.535693,
+        4.169499,
+        60.662537,
+        55.110501
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        7.535693,
+        4.169499,
+        32.055782,
+        17.716667
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.806667,
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 3,
+      "state": "Ready",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 140.0,
+      "scale": 1.31150442,
+      "sprite_bounds_dp": [
+        113.436578,
+        4.169499,
+        166.563422,
+        55.110501
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        113.436578,
+        4.169499,
+        113.436578,
+        19.577994
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.806667,
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 3,
+      "state": "0%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 34.099115,
+      "scale": 1.31150442,
+      "sprite_bounds_dp": [
+        7.596378,
+        1.31182,
+        63.762909,
+        56.060838
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        7.596378,
+        1.31182,
+        32.055782,
+        17.716667
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.806667,
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 3,
+      "state": "50%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 140.0,
+      "scale": 1.31150442,
+      "sprite_bounds_dp": [
+        113.497263,
+        1.31182,
+        169.663793,
+        56.060838
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        32.055782,
+        1.31182,
+        32.055782,
+        17.716667
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.806667,
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 3,
+      "state": "100%",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 245.900885,
+      "scale": 1.31150442,
+      "sprite_bounds_dp": [
+        219.337463,
+        4.169499,
+        272.464307,
+        55.110501
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        32.055782,
+        4.169499,
+        7.535693,
+        17.716667
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.806667,
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 1,
+      "state": "Checking",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 34.099115,
+      "scale": 0.43716814,
+      "sprite_bounds_dp": [
+        6.869027,
+        3.502832,
+        61.329204,
+        55.777168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        6.869027,
+        3.502832,
+        31.389115,
+        17.05
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.14,
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 1,
+      "state": "Ready",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 300.0,
+      "scale": 0.43716814,
+      "sprite_bounds_dp": [
+        272.769912,
+        3.502832,
+        327.230088,
+        55.777168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        272.769912,
+        3.502832,
+        272.769912,
+        18.911327
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.14,
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 1,
+      "state": "0%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 34.099115,
+      "scale": 0.43716814,
+      "sprite_bounds_dp": [
+        6.929711,
+        0.645154,
+        64.429575,
+        56.727505
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        6.929711,
+        0.645154,
+        31.389115,
+        17.05
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.14,
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 1,
+      "state": "50%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 300.0,
+      "scale": 0.43716814,
+      "sprite_bounds_dp": [
+        272.830596,
+        0.645154,
+        330.33046,
+        56.727505
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        31.389115,
+        0.645154,
+        31.389115,
+        17.05
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.14,
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 1,
+      "state": "100%",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 565.900885,
+      "scale": 0.43716814,
+      "sprite_bounds_dp": [
+        538.670796,
+        3.502832,
+        593.130973,
+        55.777168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        31.389115,
+        3.502832,
+        6.869027,
+        17.05
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.14,
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 2,
+      "state": "Checking",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 34.099115,
+      "scale": 0.87433628,
+      "sprite_bounds_dp": [
+        7.369027,
+        4.002832,
+        60.829204,
+        55.277168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        7.369027,
+        4.002832,
+        31.889115,
+        17.55
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.64,
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 2,
+      "state": "Ready",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 300.0,
+      "scale": 0.87433628,
+      "sprite_bounds_dp": [
+        273.269912,
+        4.002832,
+        326.730088,
+        55.277168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        273.269912,
+        4.002832,
+        273.269912,
+        19.411327
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.64,
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 2,
+      "state": "0%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 34.099115,
+      "scale": 0.87433628,
+      "sprite_bounds_dp": [
+        7.429711,
+        1.145154,
+        63.929575,
+        56.227505
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        7.429711,
+        1.145154,
+        31.889115,
+        17.55
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.64,
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 2,
+      "state": "50%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 300.0,
+      "scale": 0.87433628,
+      "sprite_bounds_dp": [
+        273.330596,
+        1.145154,
+        329.83046,
+        56.227505
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        31.889115,
+        1.145154,
+        31.889115,
+        17.55
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.64,
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 2,
+      "state": "100%",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 565.900885,
+      "scale": 0.87433628,
+      "sprite_bounds_dp": [
+        539.170796,
+        4.002832,
+        592.630973,
+        55.277168
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        31.889115,
+        4.002832,
+        7.369027,
+        17.55
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.64,
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 3,
+      "state": "Checking",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 34.099115,
+      "scale": 1.31150442,
+      "sprite_bounds_dp": [
+        7.535693,
+        4.169499,
+        60.662537,
+        55.110501
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        7.535693,
+        4.169499,
+        32.055782,
+        17.716667
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.806667,
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 3,
+      "state": "Ready",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 300.0,
+      "scale": 1.31150442,
+      "sprite_bounds_dp": [
+        273.436578,
+        4.169499,
+        326.563422,
+        55.110501
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        273.436578,
+        4.169499,
+        273.436578,
+        19.577994
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.806667,
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 3,
+      "state": "0%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 34.099115,
+      "scale": 1.31150442,
+      "sprite_bounds_dp": [
+        7.596378,
+        1.31182,
+        63.762909,
+        56.060838
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        7.596378,
+        1.31182,
+        32.055782,
+        17.716667
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.806667,
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 3,
+      "state": "50%",
+      "continuous_all_phase_envelope": true,
+      "anchor_dp": 300.0,
+      "scale": 1.31150442,
+      "sprite_bounds_dp": [
+        273.497263,
+        1.31182,
+        329.663793,
+        56.060838
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        32.055782,
+        1.31182,
+        32.055782,
+        17.716667
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.806667,
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 3,
+      "state": "100%",
+      "continuous_all_phase_envelope": false,
+      "anchor_dp": 565.900885,
+      "scale": 1.31150442,
+      "sprite_bounds_dp": [
+        539.337463,
+        4.169499,
+        592.464307,
+        55.110501
+      ],
+      "all_shape_clearances_dp_left_top_right_bottom": [
+        32.055782,
+        4.169499,
+        7.535693,
+        17.716667
+      ],
+      "text_bottom_clearance_dp_with_raster_allowance": 0.806667,
+      "pass": true
+    }
+  ],
+  "continuous_all_progress_and_all_phase_envelopes": [
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 1,
+      "percent_interval": [
+        0,
+        100
+      ],
+      "phase_interval": [
+        0,
+        "2*pi"
+      ],
+      "minimum_clearances_dp_left_top_right_bottom": [
+        6.929711,
+        0.645154,
+        3.768655,
+        19.272495
+      ],
+      "pass": true
+    },
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 2,
+      "percent_interval": [
+        0,
+        100
+      ],
+      "phase_interval": [
+        0,
+        "2*pi"
+      ],
+      "minimum_clearances_dp_left_top_right_bottom": [
+        7.429711,
+        1.145154,
+        4.268655,
+        19.772495
+      ],
+      "pass": true
+    },
+    {
+      "width_dp": 240,
+      "height_dp": 76,
+      "density": 3,
+      "percent_interval": [
+        0,
+        100
+      ],
+      "phase_interval": [
+        0,
+        "2*pi"
+      ],
+      "minimum_clearances_dp_left_top_right_bottom": [
+        7.596378,
+        1.31182,
+        4.435322,
+        19.939162
+      ],
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 1,
+      "percent_interval": [
+        0,
+        100
+      ],
+      "phase_interval": [
+        0,
+        "2*pi"
+      ],
+      "minimum_clearances_dp_left_top_right_bottom": [
+        6.929711,
+        0.645154,
+        3.768655,
+        19.272495
+      ],
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 2,
+      "percent_interval": [
+        0,
+        100
+      ],
+      "phase_interval": [
+        0,
+        "2*pi"
+      ],
+      "minimum_clearances_dp_left_top_right_bottom": [
+        7.429711,
+        1.145154,
+        4.268655,
+        19.772495
+      ],
+      "pass": true
+    },
+    {
+      "width_dp": 280,
+      "height_dp": 76,
+      "density": 3,
+      "percent_interval": [
+        0,
+        100
+      ],
+      "phase_interval": [
+        0,
+        "2*pi"
+      ],
+      "minimum_clearances_dp_left_top_right_bottom": [
+        7.596378,
+        1.31182,
+        4.435322,
+        19.939162
+      ],
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 1,
+      "percent_interval": [
+        0,
+        100
+      ],
+      "phase_interval": [
+        0,
+        "2*pi"
+      ],
+      "minimum_clearances_dp_left_top_right_bottom": [
+        6.929711,
+        0.645154,
+        3.768655,
+        19.272495
+      ],
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 2,
+      "percent_interval": [
+        0,
+        100
+      ],
+      "phase_interval": [
+        0,
+        "2*pi"
+      ],
+      "minimum_clearances_dp_left_top_right_bottom": [
+        7.429711,
+        1.145154,
+        4.268655,
+        19.772495
+      ],
+      "pass": true
+    },
+    {
+      "width_dp": 600,
+      "height_dp": 76,
+      "density": 3,
+      "percent_interval": [
+        0,
+        100
+      ],
+      "phase_interval": [
+        0,
+        "2*pi"
+      ],
+      "minimum_clearances_dp_left_top_right_bottom": [
+        7.596378,
+        1.31182,
+        4.435322,
+        19.939162
+      ],
+      "pass": true
+    }
+  ],
+  "lifecycle_review": [
+    "Pause/resume only toggles visual gait; existing network/install behavior is unchanged.",
+    "Failure and destroy stop gait; late guarded UI tasks do not run after destroy.",
+    "Ready is static and centered, omits the track and percentage, and keeps existing first-launch Play/Back acknowledgement behavior.",
+    "100 percent is static; horizontal download anchor is computed only from the clamped reported byte percentage.",
+    "Rendering reuses bitmap, paint, and font metrics; no explicit per-frame object creation."
+  ],
+  "limitations": [
+    "This evidence does not execute Android Canvas, verify an APK, or replace physical-device visual inspection.",
+    "Glyph bottom positioning follows Android FontMetrics algebra; actual glyph shapes, width and legibility require the render preview or device.",
+    "The mathematical bounds establish containment, not subjective quality of the small boot seam or motion.",
+    "Installed 0.8.4 renders the 0.8.5 download. The new renderer appears after 0.8.5 installation and during later downloads."
+  ]
+}

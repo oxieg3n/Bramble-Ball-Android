@@ -4,7 +4,7 @@
 
 The owner reports that the 0.8.3→0.8.4 in-app update worked. This is OWNER-REPORTED evidence only; device/OS/WebView, precise prompts/reopening, saved-state retention and broader failure cases are not established. The published 0.8.4/code 14 APK and feed remain the last verified live release.
 
-Active branch `update-runner-0.8.5`, base `4c32f5b5983b442ac206554713d06ba9090c6edf`. Planned 0.8.5/code 15 replaces the loading-bar character with the original mint Runner sprite selected in `crew.json` (`Runner/#41ffd3/0/0`, atlas 0, rectangle 864,432,144,144). Keep the game/save bytes, signer, updater validation and measured download progress intact. Integration, visual review, build/lint, signed-APK verification and release are pending at this checkpoint. See HANDOFF and evidence/BB-016.md. Earlier sections below retain their checkpoint-specific status.
+Active branch `update-runner-0.8.5`, base `4c32f5b5983b442ac206554713d06ba9090c6edf`. Planned 0.8.5/code 15 replaces the loading-bar character with the original mint Runner sprite selected in `crew.json` (`Runner/#41ffd3/0/0`, atlas 0, rectangle 864,432,144,144). Keep the game/save bytes, signer, updater validation and measured download progress intact. Integration, both release/lint builds, 25 policy/five publisher groups and initial signed-APK checks pass. Independent renderer review passes 45 state/size/density cases and nine continuous envelopes. Independent actual-APK review passes 71/71; browser visual review, durable source backup and public delivery are pending. See HANDOFF and evidence/BB-016.md. Earlier sections below retain their checkpoint-specific status.
 
 Evidence levels: S = committed source inspected/documented; A = recovered 0.8.1 artifact and fresh assembler/Node checks; B = verified BB-013 build and signed APK; P = prior recorded tests only; O = OWNER-REPORTED result; U = unverified/not published. A feature can be implemented/tested without a public GitHub Release.
 
@@ -23,7 +23,7 @@ Evidence levels: S = committed source inspected/documented; A = recovered 0.8.1 
 | 0.8.1 separately signed Control Test | Recovered A; hash/HTML and v2/v3 signer freshly verified B; distinct package/save |
 | Native updater, progress ork, download/security/install/reopen | Compiled/linted/signed B; public HTTP/feed verified in BB-014; 0.8.3→0.8.4 upgrade success O; detailed installer/reopen/save/failure results U |
 | GitHub feed and asset | LIVE: v0.8.4 public prerelease; public APK 20/20 and live feed/original-policy 13/13 checks pass; owner reports 0.8.3→0.8.4 update succeeded O; detailed device/save results remain U |
-| Original in-game Runner on loading bar | BB-016 in progress, planned 0.8.5/code 15; sprite source selected and index checked; renderer/build/release U |
+| Original in-game Runner on loading bar | BB-016 in progress, planned 0.8.5/code 15; exact sprite integrated; native build/lint and geometry review pass; same-signer code 15 APK locally verified; final review/publication pending |
 | Website and media | Owner-designated URL; prior kit exists; live deployment/download unverified |
 | Google Play | Proposed; organization verification, policy-compliant separate update channel and listing pending |
 
