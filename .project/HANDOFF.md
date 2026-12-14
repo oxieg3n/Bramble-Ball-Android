@@ -1,7 +1,10 @@
 # Authoritative handoff | OPPS v1.0
 
-## CURRENT checkpoint | BB-014 update prepared | 2026-12-14
-**Next action: make the prepared 0.8.4 Control Test update available through the fixed GitHub channel, then observe the owner's 0.8.3→0.8.4 in-app test.** Owner reported that the exact BB-013 0.8.3 APK installed successfully and requested this small update. Treat installation as owner-reported; saved-state retention and in-app replacement remain unverified.
+## CURRENT checkpoint | BB-014 update prepared; publication authorized | 2026-12-14
+
+**Next action: complete authenticated GitHub release upload of the existing signed 0.8.4 APK, independently verify the public bytes, and activate the fixed Control Test feed last.** Then observe the owner's 0.8.3→0.8.4 in-app test. Owner reported that the exact BB-013 0.8.3 APK installed successfully and requested this small update. Treat installation as owner-reported; saved-state retention and in-app replacement remain unverified.
+
+On 2026-12-14, in response to the publication clearance question, the owner confirmed that the artwork and audio are 100% original creations of theirs and cleared for distribution. D-017 records authorization to publish the prepared 0.8.4 Control Test APK and closes B-08 for its bundled assets. Use the exact existing signed artifact below; no rebuild is needed. Full source archives, audio masters, signing material and private recovery records remain private. This authorization checkpoint does not claim a release upload, public byte verification, feed activation or device update result.
 
 Active source branch: **`test-update-0.8.4`**, based on verified `4d08001988f4928a21e7ce62958ed99572ff60a9`. Verified source/build commit `d4e782beb1465149ec85685b9bef908841aa59b9`. New overlay `reconstruction/0.8.4/` applies to the exact private BB-013 source ZIP. Original 0.8.3 overlay and public main 0.7.2 gameplay are preserved. Read [BB-014 evidence](evidence/BB-014.md), [machine summary](evidence/BB-014-build-summary.json) and the new overlay README before proceeding.
 
@@ -12,7 +15,7 @@ Active source branch: **`test-update-0.8.4`**, based on verified `4d08001988f492
 - Both release builds/lint pass: direct 0 errors/23 warnings, offline 0 errors/5 warnings. 25 JVM policy checks and 5 publisher groups pass; independent native source review and **59/59 actual APK checks** pass. The exact 0.8.3 policy accepts the actual code14 APK bytes and ignores equal code14; these are local checks, not live HTTP/device results. Existing game suites were not repeated because exact source/asset equality was established. First concurrent offline cache-lock failure resolved by sequential invocation; retained in evidence.
 
 ### Exact remaining work
-1. The GitHub release UI requires sign-in, and the connector cannot upload Release assets. Complete authorized publication access and existing redistribution readiness B-08. Upload only the verified APK as a published Control Test prerelease at tag `v 0.8.4`, exact filename above. No release/tag/feed/website was changed in this preparation checkpoint.
+1. The authenticated GitHub release form is available, and the connector cannot upload Release assets. Upload only the existing verified APK as a published Control Test prerelease at tag `v0.8.4`, exact filename above. Owner authorization and bundled-asset clearance are recorded in D-017; B-08 is closed for this APK. Record the actual release and asset identifiers after upload succeeds.
 2. Independently retrieve public bytes and run existing publisher against 0.8.4/code 14. Commit the verified schema 1 feed to `main/updates/control-test/latest.json` **last**. Do not substitute a Library attachment or alternate branch URL; installed 0.8.3 has fixed endpoints. Do not use the shared feed for synthetic rejection fixtures. All compatible lower-code Control Test installs become eligible.
 3. Have the owner fully close/reopen 0.8.3 online, observe download/permission/Android confirmation, reopen if needed, and verify 0.8.4 plus saved rigs, progression/checkpoint and volume values. No uninstall, clear data, force downgrade or unnecessary repeat of completed BB-013 work. Record device/OS/WebView and actual observations. Broader BB-005/014 device cases remain open.
 
