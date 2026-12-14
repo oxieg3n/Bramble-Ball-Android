@@ -29,8 +29,11 @@ The battle uses the checked-in artwork under `game/art/cache/`. After changing c
 
 Official project site: https://games.oxieg3n.com/BrambleBall (deployment and download destination require verification). [GitHub releases](https://github.com/oxieg3n/Bramble-Ball-Android/releases) is the intended distribution location; no GitHub releases were present on 2026-12-14. Do not treat source snapshots as published APKs.
 
-The separate 0.8.1 Control Test preview is a private development build; lost 0.8.2 is superseded by [0.8.3 source-only reconstruction](https://github.com/oxieg3n/Bramble-Ball-Android/tree/reconstruct-updater-0.8.3/reconstruction/0.8.3). Android build, signing, device validation and release remain pending; see [.project/RELEASES.md](.project/RELEASES.md) for version and signing details. Never uninstall an older game to resolve a signature mismatch. Screenshots and trailer exist in the owner's media kit but are not verified as published; no invented public links.
+The separate 0.8.1 Control Test preview is a private development build; lost 0.8.2 is superseded by [0.8.3 reconstruction](https://github.com/oxieg3n/Bramble-Ball-Android/tree/reconstruct-updater-0.8.3/reconstruction/0.8.3). BB-013 Android build/lint, signing and APK verification are complete; BB-014 device validation and public release remain pending; see [.project/RELEASES.md](.project/RELEASES.md) for version and signing details. Never uninstall an older game to resolve a signature mismatch. Screenshots and trailer exist in the owner's media kit but are not verified as published; no invented public links.
 
 ## Developer entry point
 
 Read [START-HERE.md](START-HERE.md), [AGENTS.md](AGENTS.md), and the authoritative [.project/HANDOFF.md](.project/HANDOFF.md). OPPS v1.0 governs every session. The public source, recovered private build evidence, and released artifacts are tracked separately.
+
+## BB-013 build complete
+The 0.8.3 Control Test candidate has passed both native release builds/lint, existing-signer verification and independent APK review. It remains an owner-private test artifact; no public release/feed is active. [Current handoff](.project/HANDOFF.md) and [verification report](.project/evidence/BB-013.md) identify exact bytes and next BB-014 device checks. Public main gameplay remains 0.7.2; use the active reconstruction branch plus the exact private archive for current source.

@@ -17,3 +17,6 @@ Dates below are Git timestamps in UTC or prior artifact evidence; "source commit
 | OPPS v1.0 | 2026-12-14 | Documentation-only audit and persistent memory checkpoint; no game version bump or APK publication. |
 
 | 0.8.3 | 2026-12-14 | Owner-approved reconstruction on exact 0.8.1; native updater overlay committed on `reconstruct-updater-0.8.3`; 25 JVM policy checks, 5 publisher groups, 12 game suites and unchanged HTML verified. Android build/signing/device/release pending. |
+
+## 2026-12-14 — BB-013 native build and signing
+Compiled and linted both 0.8.3 release configurations with pinned tools. Made native Back callback opt-in explicit and documented the legacy API26-32 lint exception without disabling project lint. Signed code13 with the verified existing Control Test identity; validated v2/v3, alignment, actual manifest/DEX separation and exact unchanged game assets. Independent APK review passed 47/47; direct lint 0 errors/22 warnings; offline 0 errors/5 warnings. Private artifact only; BB-014 device and BB-015 publication gates remain. See .project/evidence/BB-013.md.

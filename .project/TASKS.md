@@ -11,8 +11,8 @@ Owner = project owner; Agent = authorized developer. Status is as of 2026-12-14.
 | BB-004 | Superseded | Agent + owner | BB-003 | Deliver one-time Control Test-compatible APK and clean background; verify same-package 0.8.1→0.8.2 with disposable save and later higher-code auto-update |
 | BB-005 | P1 pending | Agent + owner | BB-013 | Test bad hash, size, signer, old/same version, HTTP failure, cancellation, permission denial, installer callback, reopen, offline skip, true percent |
 | BB-006 | P1 pending | Agent | Android device | Phone/tablet, controller, input, audio, first match performance, multi-round heat/memory; log hardware/WebView and measurements |
-| BB-007 | P1 pending | Agent | SDK/JDK/Gradle | Reproducible Windows Gradle/debug and clean Linux build; package/signature/asset audit |
-| BB-008 | P1 pending | Agent | BB-003 | Website HTTPS, mobile, trailer/screenshots, truthful APK download and update instructions checked |
+| BB-007 | P1 partially complete | Agent | SDK/JDK/Gradle | Linux release builds/lint and package/signature/assets verified in BB-013; Windows/debug still pending |
+| BB-008 | P1 pending | Agent | BB-015 | Website HTTPS, mobile, trailer/screenshots, truthful APK download and update instructions checked |
 | BB-009 | P2 pending | Owner + agent | verified entity/account | Play organization verification, store identity, AAB and Play signing, policy review and Play-managed updates; no sideload installer in Play package |
 | BB-010 | P2 ongoing | Agent | reproducible evidence | Balance/bug triage with seeds, rigs, inputs, tests and device feedback; no speculative redesign |
 | BB-011 | P0 ongoing | Agent | every checkpoint | Update memory and push safely, verify remote, preserve evidence and blockers |
@@ -22,6 +22,8 @@ No open GitHub issues were returned at audit start. This is the canonical backlo
 | ID | Priority/status | Owner | Depends | Acceptance |
 |---|---|---|---|---|
 | BB-012 | P0 complete (source only) | Agent | Owner approval | 0.8.3 overlay, verified private integrated backup, unchanged game, policy/publisher/game tests |
-| BB-013 | P0 in progress; source and signer verified, toolchain recovered | Agent | Android SDK/JDK | Build/lint direct and offline; secure same-signer code 13 APK, actual permission/signature/package/asset checks |
-| BB-014 | P0 pending | Agent + owner | BB-013, disposable device | Manual 0.8.1 to 0.8.3 bootstrap then higher-code in-app upgrade, preserve saves, test failures and actual installer/reopen |
+| BB-013 | P0 complete: both release builds/lint and signed APK verified | Agent | Android SDK/JDK | Build/lint direct and offline; secure same-signer code 13 APK, actual permission/signature/package/asset checks |
+| BB-014 | P0 next; requires disposable Android device | Agent + owner | BB-013, disposable device | Manual 0.8.1 to 0.8.3 bootstrap then higher-code in-app upgrade, preserve saves, test failures and actual installer/reopen |
 | BB-015 | P0 pending | Agent | BB-013/014, rights and publication | Immutable approved release asset, independent public byte verification, feed last, then website |
+
+BB-013 evidence: source/build commit `9d858137ad98d5936bd57a19d93e476cb40ec1f3`; [build report](evidence/BB-013.md). Retain 22 direct/five offline nonblocking lint warnings for BB-010/BB-006 follow-up; no global suppression or device result inferred.

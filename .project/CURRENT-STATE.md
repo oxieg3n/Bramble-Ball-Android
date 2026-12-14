@@ -1,6 +1,6 @@
 # Current state | 2026-12-14
 
-Evidence levels: S = committed source inspected/documented; A = recovered 0.8.1 artifact and fresh assembler/Node checks; P = prior recorded tests only; U = unverified/not published. A feature can be implemented/tested without a public GitHub Release.
+Evidence levels: S = committed source inspected/documented; A = recovered 0.8.1 artifact and fresh assembler/Node checks; B = verified BB-013 build and signed APK; P = prior recorded tests only; U = unverified/not published. A feature can be implemented/tested without a public GitHub Release.
 
 | Feature | Status and evidence |
 |---|---|
@@ -13,14 +13,16 @@ Evidence levels: S = committed source inspected/documented; A = recovered 0.8.1 
 | Music/SFX sliders and louder battle music | Implemented S+A; prior mixer browser tests P |
 | Full 212 recordings | Implemented in recovered 0.8.0/0.8.1 A; 212 Ogg and exact asset bytes fresh; offline decode/routes P |
 | Mandatory ball tracking, MOVE + FIRE, right-stick aim removed | Implemented/tested A; 0.8.1 ball-tracking and reload fresh; real hardware U |
-| Android host min API 26, target 36 | Implemented S+A; packaging history P; physical compatibility U |
-| 0.8.1 separately signed Control Test | Recovered A; hash/HTML fresh; prior signature P; distinct package/save |
-| Native updater, progress ork, download/security/install/reopen | 0.8.2 prior implementation/test report P; exact source and APK absent here U |
+| Android host min API 26, target 36 | Built/linted and verified from both 0.8.3 APKs B; physical compatibility U |
+| 0.8.1 separately signed Control Test | Recovered A; hash/HTML and v2/v3 signer freshly verified B; distinct package/save |
+| Native updater, progress ork, download/security/install/reopen | Reconstructed 0.8.3 native code compiled/linted/signed B; policy tests pass; real HTTP/install/reopen U |
 | GitHub feed and asset | Pending; no feed file or GitHub Release at audit start |
 | Website and media | Owner-designated URL; prior kit exists; live deployment/download unverified |
 | Google Play | Proposed; organization verification, policy-compliant separate update channel and listing pending |
 
-Public source 0.7.2; 0.8.1 recovered archive; 0.8.2 candidate only. Game balance is documented in GAME-DESIGN.md; prior and fresh seeded victories are regression evidence, not proof of universal difficulty or real-device performance. No production release inferred.
+Public main source 0.7.2; 0.8.1 recovered archive; historical 0.8.2 candidate; 0.8.3 signed private candidate verified in BB-013. Game balance is documented in GAME-DESIGN.md; prior and fresh seeded victories are regression evidence, not proof of universal difficulty or real-device performance. No production release inferred.
 
-## Current 0.8.3 candidate
-Owner-approved overlay on exact 0.8.1; main game remains 0.7.2. Native startup, fixed feed, bounded download/hash/package/signer checks, installer, cancel/offline, byte-driven crystal-runner and direct-only permissions implemented as source; original art reused. All gameplay unchanged; 12 game suites, 25 JVM policy checks and five publisher groups passed. Native Android build/signing/install/reopen and live HTTP unverified. No signed APK or live feed. Full source backed up privately; see current HANDOFF.
+## Current 0.8.3 candidate — BB-013 complete
+Owner-approved overlay on exact 0.8.1; public main game remains 0.7.2. Source/build commit `9d858137ad98d5936bd57a19d93e476cb40ec1f3` on `reconstruct-updater-0.8.3`. Direct and default offline release builds pass lint (0 errors; 22 and 5 warnings). Signed direct APK is 37,810,874 bytes, SHA-256 `079be7cbd7445ffb82734d81bbc8eabc8d1aa0b679d1407d01185800bd2b7ac0`; original Control Test signer, code 13, v2/v3, alignment, package, permissions, release mode, compiled Back flag and exact asset bytes verified. All 255 game files/212 recordings unchanged. Twelve game suites, 25 JVM policy checks, five publisher groups and 47 independent APK checks passed.
+
+Next is BB-014 disposable-device bootstrap/save retention and a higher-code in-app upgrade; no live HTTP/device/installer/reopen result is claimed. No public release or active feed. See HANDOFF and evidence/BB-013.md for artifacts, remaining warnings and exact next steps.

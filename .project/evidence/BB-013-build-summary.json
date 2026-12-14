@@ -92,5 +92,16 @@
   "initial_failures": {
     "environment": "Gradle dependency fetch failed due runtime proxy/TLS trust; corrected outside source with pinned versions unchanged",
     "source_lint": "Native compilation succeeded; initial target-36 GestureBackNavigation error addressed by explicit native callback manifest flag and method-scoped legacy fallback annotation; all lint gates remain active"
-  }
+  },
+  "private_source_backup": {
+    "file_name": "Bramble-Ball-0.8.3-BB-013-Source.zip",
+    "bytes": 37798656,
+    "sha256": "5ff1b6a9a272bf4095281214346e553d11f4d24045984f298715341620ac7e3b",
+    "zip_entries": 352,
+    "integrity": "passed",
+    "game_files": 255,
+    "signing_material": false,
+    "source_build_commit": "9d858137ad98d5936bd57a19d93e476cb40ec1f3"
+  },
+  "source_build_commit": "9d858137ad98d5936bd57a19d93e476cb40ec1f3"
 }
