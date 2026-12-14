@@ -1,5 +1,8 @@
 # Releases and update channels
 
+## Current live channel
+**Control Test 0.8.4 / code 14 is published; the fixed feed is active.** [Release](https://github.com/oxieg3n/Bramble-Ball-Android/releases/tag/v0.8.4). Release ID 482218446; asset ID 881478171; tag commit `2af657ddb586b14afb5c24931ccd036afd22b7c6`; feed activation `9552b9f8491d2cab69d3f010e1f3351f05e66c53`. Public APK 20/20 and actual live feed/original-policy 13/13 checks passed. Actual device update/save result pending. See [current evidence](evidence/BB-014.md). Preparation records below are historical.
+
 As of 2026-12-14 audit, GitHub /releases returned [], /actions/runs total_count 0, updates/control-test/latest.json 404. Public source baseline 0.7.2 is not a published GitHub APK release. Official intended distribution https://github.com/oxieg3n/Bramble-Ball-Android/releases and website https://games.oxieg3n.com/BrambleBall (live download unverified).
 
 | Version | Code | ID / state |
@@ -13,7 +16,7 @@ As of 2026-12-14 audit, GitHub /releases returned [], /actions/runs total_count 
 | 0.8.1 | 11 | com.oxieg3n.brambleball.controltest; Bramble Ball Test, separate save; recovered APK and source ZIP |
 | 0.8.2 | 12 | same Control Test ID; historical lost candidate, reserved code |
 | 0.8.3 | 13 | signed/verified private Control Test candidate, BB-013 complete; owner reports installed; no public release |
-| 0.8.4 | 14 | signed/verified BB-014 update; owner authorized public Control Test publication on 2026-12-14; upload, public byte verification, feed activation and in-app test pending |
+| 0.8.4 | 14 | PUBLIC Control Test prerelease; exact APK and live feed verified; owner-device result pending |
 
 0.8.1 APK SHA-256 a2fb112ea71787e316bad986aef468c9948024ade0cb3844d9a8c8d9ed2a647e (fresh); certificate SHA-256 7ff82a57154053eb5bfc5e44e37b565849739aabf47792efd664ba1a355e4935 (fresh BB-013 verification). 0.8.2 expected Bramble-Ball-0.8.2-Control-Test.apk, 40,145,471 bytes; SHA-256 06369ea3615ade10231e901bc7e854d09e1eabe0937c4fbebba105876a530a21; same 0.8.1 certificate according to prior handoff; min SDK 26, target 36. HTML 49,145,069 bytes SHA-256 b9c2f62d0b2b610545dac3e176f48f35c87f702d31178480eecce7f1fec0027a. Other prior APK hashes in VERIFICATION.md. These are provenance records, not download links. Version 12 reserved for exact candidate; any different shipped binary uses higher code.
 
@@ -44,8 +47,11 @@ Private verified build-source backup: `Bramble-Ball-0.8.3-BB-013-Source.zip`, 37
 
 No 0.8.4 GitHub Release/tag or active feed at preparation. The authenticated GitHub release form is available; the connector cannot upload release assets. Publication is now authorized under D-017: use the existing signed APK without rebuilding, published prerelease tag `v0.8.4`, exact APK filename, independent public byte verification through the existing 0.8.3 publisher, then main feed last. Draft/private artifacts cannot exercise installed 0.8.3. Shared feed reaches all compatible lower-code Control Test installations; this legitimate small update is distinct from synthetic invalid-package tests. The owner must test from installed 0.8.3, not manually install 0.8.4 as the primary in-app test.
 
-BB-014 final preparation evidence: **59/59 independent APK checks passed**, including exact 0.8.3 policy acceptance of the real code14 metadata and bytes. Source/build commit `d4e782beb1465149ec85685b9bef908841aa59b9`. Signed APK and complete private source backup are durably retained; exact backup hash and recovery instructions are in HANDOFF.md. Public HTTP/feed and device update remain unverified.
+BB-014 final preparation evidence: **59/59 independent APK checks passed**, including exact 0.8.3 policy acceptance of the real code 14 metadata and bytes. Source/build commit `d4e782beb1465149ec85685b9bef908841aa59b9`. Signed APK and complete private source backup are durably retained; exact backup hash and recovery instructions are in HANDOFF.md. Public HTTP/feed and device update remain unverified.
 
 ## Owner distribution clearance and publication authorization (2026-12-14)
 
 The owner confirmed that the artwork and audio are 100% original creations of theirs and cleared for distribution in response to the prepared 0.8.4 publication question. D-017 authorizes public distribution of the bundled assets in this verified Control Test APK and closes B-08 for that scope. Full source archives, audio masters, signing material and private recovery records remain private. Next: authenticated GitHub release upload, independent verification of the exact public APK bytes, and activation of `main/updates/control-test/latest.json` last. Record actual publication and device results separately; this authorization alone establishes neither.
+
+## Preserve published 0.8.4 bytes
+APK SHA-256 `20c98e856d9ce3f90f59dfcf77101c5fb3cf49b89751d011e9186da64de914f8`, 37,810,874 bytes. Feed 342 bytes, SHA-256 `b9b08f283372c4a3e9f2e8c9de5b19e48c9490597bc99a2a9522e59fbfd77ae7`. Original 0.8.3 policy accepts actual returned feed and public APK bytes; code 14 ignores itself. Never replace this asset or reuse code 14 for different bytes; future changed APK requires code 15+ and a new immutable release. Source archives, masters and signing key remain private. Website/Play were not changed.

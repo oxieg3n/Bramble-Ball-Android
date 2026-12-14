@@ -1,0 +1,41 @@
+{
+  "release_id": 482218446,
+  "tag": "v0.8.4",
+  "target_commitish": "test-update-0.8.4",
+  "tag_commit": "2af657ddb586b14afb5c24931ccd036afd22b7c6",
+  "draft": false,
+  "prerelease": true,
+  "published_at": "2026-12-14T19:59:48Z",
+  "html_url": "https://github.com/oxieg3n/Bramble-Ball-Android/releases/tag/v0.8.4",
+  "assets": [
+    {
+      "id": 881478171,
+      "name": "Bramble-Ball-0.8.4-Control-Test.apk",
+      "size": 37810874,
+      "digest": "sha256:20c98e856d9ce3f90f59dfcf77101c5fb3cf49b89751d011e9186da64de914f8",
+      "state": "uploaded",
+      "url": "https://github.com/oxieg3n/Bramble-Ball-Android/releases/download/v0.8.4/Bramble-Ball-0.8.4-Control-Test.apk"
+    }
+  ],
+  "publisher_checks_passed": true,
+  "publisher_public_bytes_verified": true,
+  "publisher_signature_alignment_verified": true,
+  "feed_url": "https://raw.githubusercontent.com/oxieg3n/Bramble-Ball-Android/main/updates/control-test/latest.json",
+  "feed_sha256": "b9b08f283372c4a3e9f2e8c9de5b19e48c9490597bc99a2a9522e59fbfd77ae7",
+  "feed_public_readback": "PASS: anonymous HTTP200; exact342 bytes; original0.8.3 policy accepts actual response and APK",
+  "device_update_result": "pending owner test",
+  "owner_distribution_clearance": "D-017",
+  "feed_activation_commit": "9552b9f8491d2cab69d3f010e1f3351f05e66c53",
+  "feed_verified_at": "2026-12-14T20:05:45.675825+00:00",
+  "public_apk_review": {
+    "passed": 20,
+    "total": 20,
+    "report": "BB-014-public-apk-review.json"
+  },
+  "live_feed_review": {
+    "passed": 13,
+    "total": 13,
+    "report": "BB-014-live-feed-review.json"
+  },
+  "state": "Public Control Test prerelease and update feed live; on-device test pending"
+}
