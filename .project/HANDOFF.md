@@ -1,6 +1,26 @@
 # Authoritative handoff | OPPS v1.0
 
-## CURRENT checkpoint | 0.8.4 update live; owner-device test next | 2026-12-14
+## CURRENT checkpoint | BB-016 runner artwork update in progress | 2026-12-14
+
+**Next action: implement and verify the original in-game Runner on the native loading bar, planned as 0.8.5 / code 15.** Active branch [update-runner-0.8.5](https://github.com/oxieg3n/Bramble-Ball-Android/tree/update-runner-0.8.5), created from `4c32f5b5983b442ac206554713d06ba9090c6edf`. Local branch and remote branch head were verified at that base before this documentation checkpoint. The integrator is implementing; no 0.8.5 renderer, APK, build, test or release is declared complete here.
+
+### Owner report and current scope
+The owner said: “That worked. Update went through beautifully.” In context this reports successful 0.8.3→0.8.4 in-app updating. Classify it as **OWNER-REPORTED**, not an independently observed device test. Hardware, Android/WebView versions, exact permission/confirmation/reopen behavior, saved-state retention and the broader rejection/failure suite were not reported. BB-014 therefore has a positive reported upgrade result while its detailed validation remains open.
+
+The owner then requested that the crystal-carrying loading-bar ork look like one of the actual in-game orks. BB-016 is a focused visual update: reuse the existing mint Runner in `game/art/cache/crew0.webp`, selected by `game/art/cache/crew.json` key `Runner/#41ffd3/0/0` = `[0,864,432,144]`. The source rectangle is `(x=864,y=432,width=144,height=144)` on atlas 0. The checked-out atlas is 485,980 bytes, SHA-256 `1d30501861d845bd8c86bdb41b19bb9f2b424418f5dc0fef600aa6ebd6671359`. This verifies the source reference, not completed rendering. No new generated character art is planned.
+
+### Preserve the verified checkpoint
+- Published 0.8.4/code 14 remains immutable: 37,810,874-byte APK, SHA-256 `20c98e856d9ce3f90f59dfcf77101c5fb3cf49b89751d011e9186da64de914f8`. Preserve its release/tag/asset and existing feed until a later verified release is ready. BB-016 is planned as a separate 0.8.5/code 15 artifact; do not reuse 14 or reserved 12.
+- Preserve `com.oxieg3n.brambleball.controltest`, the existing Control Test signer, exact game HTML/255 game files/212 recordings, WebView origin, save key and native version acknowledgement. Do not uninstall, clear data, force downgrade or alter game saves.
+- Keep the fixed HTTPS feed, URL/version/size/hash/package/certificate validation, direct/offline permission split, cancellation, offline play, installer and reopen behavior. Runner position and numerical progress remain based on actual downloaded bytes; animation does not manufacture progress.
+- Existing owner asset clearance D-017 remains recorded. Full source archives, masters, signing material and private recovery records remain private.
+
+### Next verification and synchronization
+Review the native visual integration against the selected sprite and check layout/progress at 0%, intermediate progress and 100%, plus checking/error states. Then run the affected direct/offline build and lint gates, verify the same-signer code 15 APK and unchanged game/security boundaries, and record actual evidence. Publication retains immutable-asset verification and feed-last ordering. This initial checkpoint contains documentation only; root owns implementation, build, signing, publication and synchronization. See [BB-016 evidence](evidence/BB-016.md). Prior verified build and publication records below remain preserved as historical checkpoints.
+
+---
+
+## Historical checkpoint | 0.8.4 update live; owner result not yet reported | 2026-12-14
 
 **Next action: have the owner fully close and reopen installed 0.8.3 online, observe the in-app update to 0.8.4, and report installation, reopening and save retention. Do not rebuild or republish the verified APK.** The owner reports successful 0.8.3 installation; no 0.8.4 device result is yet reported.
 

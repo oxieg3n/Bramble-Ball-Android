@@ -26,3 +26,6 @@ Owner reports 0.8.3 installed successfully. Added native installed-version label
 
 ## 2026-12-14 — 0.8.4 Control Test prerelease and feed live
 Owner confirmed original artwork/audio distribution clearance. Published exact verified code 14 APK without rebuilding; public byte/signature verification 20/20 passed, then activated fixed feed and verified actual anonymous feed with original 0.8.3 policy (13/13). Release v0.8.4, tag 2af657d, feed activation 9552b9f. Native version confirmation is the small change; actual owner-device update and save retention remain pending. Current handoff and evidence record exact next steps.
+
+## 2026-12-14 — owner-reported 0.8.4 success; BB-016 started
+The owner reports that the 0.8.3→0.8.4 in-app update worked and requests that the loading-bar ork match an actual in-game ork. BB-016 on `update-runner-0.8.5` plans 0.8.5/code 15 using the original mint Runner atlas sprite. This initial checkpoint records the owner report and visual scope only; renderer, build, artifact verification and release are pending. Detailed device/save/failure results are not inferred. Published 0.8.4/code 14 remains immutable. See .project/evidence/BB-016.md.
