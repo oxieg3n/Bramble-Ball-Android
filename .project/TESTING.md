@@ -1,6 +1,14 @@
 # Testing and evidence
 
-## Fresh 2026-12-14 audit
+## CURRENT — BB-016 initial evidence and verification plan (2026-12-14)
+
+**OWNER-REPORTED:** the 0.8.3→0.8.4 in-app update succeeded (“That worked. Update went through beautifully.”). This is not an independently observed Android test. Device/Android/WebView details, prompts, exact reopen path, explicit saved-state retention and broader failure cases remain unverified. Existing BB-014 public APK 20/20 and live-feed/policy 13/13 results remain retained prior evidence.
+
+**Observed source reference:** checked-out `crew.json` contains `Runner/#41ffd3/0/0` = `[0,864,432,144]`; `crew0.webp` is 485,980 bytes, SHA-256 `1d30501861d845bd8c86bdb41b19bb9f2b424418f5dc0fef600aa6ebd6671359`. Planned native source rectangle is 864,432,144,144. This lookup establishes artwork provenance only.
+
+**Not yet run/completed for 0.8.5:** renderer integration or visual acceptance; affected direct/offline compile and lint; code 15 signing/package/asset checks; public asset/feed verification; on-device 0.8.5 result. Planned checks cover the original sprite appearance, crystal visibility, 0/intermediate/100% layout and checking/error states, actual-byte position independent of animation timing, retained cancellation/offline behavior, exact unchanged game/save inputs, same certificate and unchanged permissions/security boundaries. Reuse prior unchanged-game evidence after byte comparison instead of rerunning completed work without a concrete risk. See evidence/BB-016.md.
+
+## Historical 2026-12-14 audit
 On recovered 0.8.1 source archive (comment 3d7ebad73837c0faa0c5f998612731127ca51093), Python assembler created two 49,145,069-byte pages matching each other and actual Control Test APK assets/index.html, SHA-256 b9c2f62d0b2b610545dac3e176f48f35c87f702d31178480eecce7f1fec0027a. 212 .ogg files. All 12 discovered standalone checks/*.js exited 0 (arsenal, audio-events, ball-tracking, battle-sound, campaign, clearance, expansion, forge, gauntlet, rail, reload, simtest). Clearance: 62,472 motion/shrink frames, min deck clearance 0.619, 2,395,796 unit pair checks. This rerun tests 0.8.1, not 0.8.2. No Playwright module/apksigner; no fresh browser, Android packaging/signature or device test.
 
 ## Historical evidence (not fresh)
@@ -16,7 +24,7 @@ On recovered 0.8.1 source archive (comment 3d7ebad73837c0faa0c5f998612731127ca51
 5. For the current 0.8.3 updater, run the committed overlay policy/publisher tests and verify the real signed APK as in BB-013. Historical 0.8.2 suites remain prior-only evidence. Live HTTP/installer coverage is BB-014. Test no network, timeout, malformed JSON, wrong host/redirect, stale/equal code, size/hash/cert/ID mismatch, interrupted download, cancellation, Play now, denied install-source permission, system confirmation/decline, callback failure, successful replacement and reopen fallback. Confirm progress 0→100 is based on real bytes, not timer. Use the exact signed 0.8.3/code 13 APK for 0.8.1→0.8.3 bootstrap, then a controlled compatible code 14+ test update; validate saves and actual running version. Never activate production feed for a synthetic test. Recheck published bytes before live activation.
 6. Report each check as passed, failed, not run or prior-only; do not erase failing evidence. Add focused regression before fix and rerun impacted suites.
 
-Current pending work: BB-014 physical Android/emulator checks, real download/install/restart and saved profiles; Windows/debug build, new browser/device performance checks, website/public-byte verification and Play release review. BB-013 Linux release/lint/signature/artifact checks are complete; 0.8.2 recovery was superseded.
+Current pending work: BB-016 visual integration and affected artifact checks; detailed BB-014 device/save/failure validation beyond the owner-reported successful upgrade; Windows/debug build, new browser/device performance checks, website verification and Play release review. BB-013 Linux release/lint/signature/artifact checks are complete; 0.8.2 recovery was superseded.
 
 ## OPPS cold-start review (2026-12-14T14:07:42Z)
 Remote main at 8623aef49a38a5dfd4a981b0a4364fff5e9abb22: all seven mandatory startup and seven supporting project docs retrieved successfully; Git tree verified all 20 changed Markdown files nonempty; commit comparison confirms no source changes. Concept, architecture, environment, commands, status, decisions, releases, blockers and next action are discoverable without conversation. Documentation recovery passed. Actual clean clone/build from GitHub not run (sandbox DNS and SDK limitations); exact 0.8.2 bytes absent so updater recovery and device test remain blocked. This does not count as release validation.
@@ -40,5 +48,5 @@ Owner reports 0.8.3 installed successfully; no additional device conclusion infe
 
 BB-014 final preparation evidence: **59/59 independent APK checks passed**, including exact 0.8.3 policy acceptance of the real code14 metadata and bytes. Source/build commit `d4e782beb1465149ec85685b9bef908841aa59b9`. Signed APK and complete private source backup are durably retained; exact backup hash and recovery instructions are in HANDOFF.md. Public HTTP/feed and device update remain unverified.
 
-## Live public APK and feed verification (2026-12-14)
+## Historical live public APK and feed verification before owner report (2026-12-14)
 Existing signed 0.8.4 published without rebuild. The publisher verified public bytes before feed activation. Independent anonymous downloaded APK passed 20/20 checks including actual signature/package/alignment and byte equality. Exact live raw feed returned HTTP 200, 342 bytes and passed 13/13 checks with original 0.8.3 User-Agent/policy against actual network response: accept from 13, ignore from 14, public APK stream valid. Evidence: BB-014-public-apk-review.json and BB-014-live-feed-review.json. On-device installation/reopening/save retention and version-notice display remain unverified. Prior 59 artifact checks and exact game-byte equality retained; no broad rebuild/test duplication.

@@ -2,6 +2,10 @@
 
 Owner = project owner; Agent = authorized developer. Status is as of 2026-12-14.
 
+## Current priority
+
+BB-016 on `update-runner-0.8.5`: replace the generic loading-bar character with the existing in-game Runner, planned 0.8.5/code 15. The owner reports the prior 0.8.3→0.8.4 upgrade worked; do not repeat that as an unstarted test or close the remaining device/save/failure checks without evidence. Renderer integration/build/verification/publication are still pending. Preserve 0.8.4/code 14 and all prior checkpoints. See evidence/BB-016.md.
+
 | ID | Priority/status | Owner | Depends | Acceptance |
 |---|---|---|---|---|
 | BB-000 | P0 complete | Agent | none | Verified all 20 documentation changes on main; startup and supporting docs read back; no source change |
@@ -23,10 +27,13 @@ No open GitHub issues were returned at audit start. This is the canonical backlo
 |---|---|---|---|---|
 | BB-012 | P0 complete (source only) | Agent | Owner approval | 0.8.3 overlay, verified private integrated backup, unchanged game, policy/publisher/game tests |
 | BB-013 | P0 complete: both release builds/lint and signed APK verified | Agent | Android SDK/JDK | Build/lint direct and offline; secure same-signer code 13 APK, actual permission/signature/package/asset checks |
-| BB-014 | P0 in progress; live 0.8.4 update ready for owner-device test | Agent + owner | BB-013, disposable device | Manual 0.8.1 to 0.8.3 bootstrap then higher-code in-app upgrade, preserve saves, test failures and actual installer/reopen |
+| BB-014 | Partially complete: 0.8.3→0.8.4 success OWNER-REPORTED; detailed device/save/failure checks open | Agent + owner | BB-013, disposable device | Manual 0.8.1 to 0.8.3 bootstrap then higher-code in-app upgrade, preserve saves, test failures and actual installer/reopen |
 | BB-015 | Public Control Test asset/feed verified; website follow-up pending | Agent | BB-013/014, rights and publication | Immutable approved release asset, independent public byte verification, feed last, then website |
+| BB-016 | P0 in progress; planned 0.8.5/code 15 | Agent | Owner visual request; verified 0.8.4 baseline | Reuse exact original mint Runner sprite on loading bar; review appearance/real-byte progress, pass affected direct/offline build/lint and same-signer artifact checks, preserve game/save/security bytes and immutable code 14; verify any later public asset before feed activation |
 
 BB-013 evidence: source/build commit `9d858137ad98d5936bd57a19d93e476cb40ec1f3`; [build report](evidence/BB-013.md). Retain 22 direct/five offline nonblocking lint warnings for BB-010/BB-006 follow-up; no global suppression or device result inferred.
+
+## Historical 0.8.4 preparation and publication notes
 
 BB-014 preparation: owner reports 0.8.3 installed successfully;0.8.4/code 14 native version confirmation built/linted/signed/locally verified on `test-update-0.8.4`. Actual in-app upgrade/save checks remain pending. BB-015 controlled delivery prerequisite: release UI sign-in/publication readiness, immutable exact APK, public bytes and feed last. See evidence/BB-014.md.
 
