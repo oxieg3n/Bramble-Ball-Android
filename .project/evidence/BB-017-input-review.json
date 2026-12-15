@@ -1,0 +1,252 @@
+{
+  "task": "BB-017",
+  "checked_utc": "2026-12-15T13:34:37.029821+00:00",
+  "repository_head": "61fe9470ed45063e91a14f486430403e88326a17",
+  "status": "PASS",
+  "passed_checks": 37,
+  "total_checks": 37,
+  "source_archive": {
+    "canonical_name": "Bramble-Ball-0.8.6-BB-017-Source.zip",
+    "size": 38308575,
+    "sha256": "54f08144bc892a385cecd8bf60d039179c8a9dd037f93f0c9fb44884bcff8f5a",
+    "project_files": 354
+  },
+  "checks": [
+    {
+      "name": "exact source archive size/hash",
+      "passed": true
+    },
+    {
+      "name": "source ZIP integrity",
+      "passed": true
+    },
+    {
+      "name": "source ZIP entry count",
+      "passed": true
+    },
+    {
+      "name": "all extracted project files match pinned archive",
+      "passed": true,
+      "detail": {
+        "files": 354,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "archive overlay equals current canonical README.md",
+      "passed": true
+    },
+    {
+      "name": "archive overlay equals current canonical apply.py",
+      "passed": true
+    },
+    {
+      "name": "archive overlay equals current canonical music-boost.js",
+      "passed": true
+    },
+    {
+      "name": "focused test equals canonical overlay",
+      "passed": true
+    },
+    {
+      "name": "exact candidate version",
+      "passed": true
+    },
+    {
+      "name": "Control Test identity and source separation",
+      "passed": true
+    },
+    {
+      "name": "SDK and Java language pins",
+      "passed": true
+    },
+    {
+      "name": "Gradle and AGP pins",
+      "passed": true
+    },
+    {
+      "name": "generated pages exact candidate bytes",
+      "passed": true
+    },
+    {
+      "name": "unique intended HTML change game/audio.js",
+      "passed": true
+    },
+    {
+      "name": "unique intended HTML change game/score.js",
+      "passed": true
+    },
+    {
+      "name": "only two music edits distinguish entire bundled game from verified 0.8.5",
+      "passed": true
+    },
+    {
+      "name": "all 212 original Ogg files retained and packaged exactly",
+      "passed": true
+    },
+    {
+      "name": "all audio containers are Ogg Opus",
+      "passed": true
+    },
+    {
+      "name": "unchanged canonical native StartupGate.java",
+      "passed": true
+    },
+    {
+      "name": "unchanged canonical native UpdatePolicy.java",
+      "passed": true
+    },
+    {
+      "name": "unchanged canonical native UpdateReceiver.java",
+      "passed": true
+    },
+    {
+      "name": "exact original runner atlas retained",
+      "passed": true
+    },
+    {
+      "name": "exact original background retained",
+      "passed": true
+    },
+    {
+      "name": "original Runner mapping retained",
+      "passed": true
+    },
+    {
+      "name": "main source manifest permissions",
+      "passed": true
+    },
+    {
+      "name": "main source manifest Back/backup/cleartext",
+      "passed": true
+    },
+    {
+      "name": "main source receiver boundary",
+      "passed": true
+    },
+    {
+      "name": "direct source manifest permissions",
+      "passed": true
+    },
+    {
+      "name": "direct source manifest Back/backup/cleartext",
+      "passed": true
+    },
+    {
+      "name": "direct source receiver boundary",
+      "passed": true
+    },
+    {
+      "name": "stable native origin pause event and WebView isolation",
+      "passed": true
+    },
+    {
+      "name": "native lifecycle and Back integration retained",
+      "passed": true
+    },
+    {
+      "name": "save key legacy backup and lifecycle listener retained",
+      "passed": true
+    },
+    {
+      "name": "2.5x battle/rage constants and preserved ducks/menu",
+      "passed": true
+    },
+    {
+      "name": "saved 0-100 sliders master and compressor retained",
+      "passed": true
+    },
+    {
+      "name": "current restored focused music test passed",
+      "passed": true
+    },
+    {
+      "name": "supplied build runner matches retained reviewed pin",
+      "passed": true
+    }
+  ],
+  "relevant_source_sha256": {
+    "game/audio.js": "7ce02c65af72dd96278ca3cd0f9bfa226e9bc2a326cc963948938273e7559f65",
+    "game/score.js": "2145541ff7d3188be6f2568efc4e6ea0a96f77a8f915fb19703158c53d459fe1",
+    "game/career.js": "24a98ecadbaa71072a5309ee4e74b2dde315aa4334c7e849ec65569740919595",
+    "game/play.js": "d6f8020adc7b0d5fd0c8044087528a56c9089e48f6f0c60dcefec5a0bc650c47",
+    "game/controller.js": "f2ff2a9b210be032c6e0dad645d368b456e6d52b517282ea53446a01f26ebf12",
+    "checks/music-boost.js": "6bfa8cf01268d91cd55c0a50eab3ca49962c6e2874e7dfb10c74b98fadf1654a",
+    "checks/volume.cjs": "509148f575a786d80d96eadc161d254ed54841d56b13e1e389fcf3170cc91136",
+    "assemble.py": "48d5b4b57304f8bb6204d9bc6cc52c175cc75fd9f5d7f97ff98f6fab300dd65f",
+    "android/app/build.gradle": "87daa2798f7e125ebdaf26e1f1bcca56e297f3a39aa8e89cf6e3411115f05415",
+    "android/build.gradle": "6844d442e0ae87ec0b784c8afe5598878784c4fa41aced1e9389a9b3bfb25666",
+    "android/gradle/wrapper/gradle-wrapper.properties": "771795cf9eded83bfe7d538887684504469545246afa414b08c25b38fd6afcf8",
+    "android/gradle/wrapper/gradle-wrapper.jar": "81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f",
+    "android/app/src/main/java/com/oxieg3n/thornshift/MainActivity.java": "4dc50b53a4de6f675dacca446938979a13ae1b4d366088d582060e4d8f157219",
+    "android/app/src/main/AndroidManifest.xml": "c6807e9acd947543ef6f10b3e830f66b7a8d4342024148262f9b0df23df4b730",
+    "android/app/src/direct/AndroidManifest.xml": "f146133f178dd340eacfa556df42eff1bad8c0e780196fb094304dc34374b37f",
+    "android/app/src/offline/java/com/oxieg3n/thornshift/StartupGate.java": "8b55134bf05bab61a0f976a5d41d3c6b98dd33922481e4dc69937aca9b9512b2",
+    "android/app/src/direct/java/com/oxieg3n/thornshift/StartupGate.java": "fdde8480a163a4f6e412bee6e69d80501e1e0450aad4dbd309429e232e891158",
+    "android/app/src/direct/java/com/oxieg3n/thornshift/UpdatePolicy.java": "76b6ae0a44b44a91dde57bb5e6bd55b967ca0762b11dd1e74134db7ec22e1318",
+    "android/app/src/direct/java/com/oxieg3n/thornshift/UpdateReceiver.java": "02413f7a3bca0880a4b3216fd3b71f394e4478269373423e6d7ea0c198ebf957",
+    "android/app/src/direct/assets/update-background.webp": "4fed32a2610af813691c99b1dbbacd4a2fc2ca0e4221920f23c79a5fbc98e294",
+    "android/app/src/direct/assets/update-runner.webp": "1d30501861d845bd8c86bdb41b19bb9f2b424418f5dc0fef600aa6ebd6671359"
+  },
+  "game_file_count": 255,
+  "ogg_file_count": 212,
+  "audio_inventory_sha256": "5d3c233098cbfb092b25675ef435bc07a8bfcb6b332f62b94daf91314807c421",
+  "generated_html": {
+    "size": 49145198,
+    "sha256": "b5653103fb2902ba724c94a61e6ea91976a15d934869c4f883fa83e70957b6f1",
+    "both_outputs_equal": true,
+    "prior_085_recreated_by_reversing_exact_two_music_edits": {
+      "size": 49145069,
+      "sha256": "b9c2f62d0b2b610545dac3e176f48f35c87f702d31178480eecce7f1fec0027a"
+    }
+  },
+  "focused_test": {
+    "name": "checks/music-boost.js",
+    "exit": 0,
+    "output": "PASS 2.5x battle/rage gains, 10 stages and 2 missions, menu/duck restoration, sliders/zero and pause preview (mock audio nodes)",
+    "scope": "Existing focused mixer test using mock Web Audio nodes; no broad Node suites repeated."
+  },
+  "build_runner_review": {
+    "executed": false,
+    "sha256": "80c89837c1c0e295b5a03b1048ab92be5a5ea22c1329b4a45a6bd83c2c8e9afd",
+    "blocking_source_defect_found": false,
+    "findings": [
+      {
+        "id": "R1",
+        "priority": "important handoff gap",
+        "finding": "Only signed direct APK and receipts/logs are retained; offline APK and actual lint reports are inside TemporaryDirectory and deleted on exit.",
+        "recommendation": "Preserve actual offline APK and lint reports before cleanup so independent artifact checks can inspect them."
+      },
+      {
+        "id": "R2",
+        "priority": "independent APK gate",
+        "finding": "Badging-only manifest checks do not verify private UpdateReceiver, Back callback, allowBackup or usesCleartextTraffic.",
+        "recommendation": "Inspect compiled manifest XML in independent actual-APK review."
+      },
+      {
+        "id": "R3",
+        "priority": "independent APK gate",
+        "finding": "DEX separation checks three raw byte strings, not class/type tables; it does not establish complete absence of installer/network/Runner classes offline.",
+        "recommendation": "Parse actual DEX class/type tables and verify offline updater isolation."
+      },
+      {
+        "id": "R4",
+        "priority": "environment evidence",
+        "finding": "Java preflight checks executable existence, not JDK major/compiler availability.",
+        "recommendation": "Record actual JDK/compiler version and pinned SDK/Gradle verification."
+      }
+    ],
+    "intentional_limits": [
+      "Browser checks are opt-in; the receipt lists only those actually run.",
+      "Full combat listening is explicitly unverified by the runner.",
+      "Original-policy candidate acceptance and public URL/feed checks belong to subsequent independent release gates.",
+      "Runner neither publishes nor activates a feed."
+    ]
+  },
+  "limitations": [
+    "MainActivity/source manifests match the exact verified 0.8.6 archive and their compatibility contracts were inspected; the private 0.8.5 full source ZIP was not separately recovered for a new file-by-file native comparison.",
+    "Prior-page SHA-256 equivalence establishes unchanged bundled gameplay/assets/audio except the two intended mixer edits.",
+    "No source, generated pages, build configuration, signing material, repository or feed was modified.",
+    "No native build, APK signature review, browser audio, full-combat listening, physical device test or publication is claimed by this review."
+  ]
+}
