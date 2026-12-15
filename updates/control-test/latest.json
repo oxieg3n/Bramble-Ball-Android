@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "packageName": "com.oxieg3n.brambleball.controltest",
-  "versionCode": 15,
-  "versionName": "0.8.5",
-  "url": "https://github.com/oxieg3n/Bramble-Ball-Android/releases/download/v0.8.5/Bramble-Ball-0.8.5-Control-Test.apk",
+  "versionCode": 16,
+  "versionName": "0.8.6",
+  "url": "https://github.com/oxieg3n/Bramble-Ball-Android/releases/download/v0.8.6/Bramble-Ball-0.8.6-Control-Test.apk",
   "size": 38298369,
-  "sha256": "aa5afd37ab304193199683b73097c4ced4819af3789162af4800a9c7f61644d9"
+  "sha256": "789e15e3e2ed8cc9a4478eadc71155a6d6ecaca2fce8771f9748f068b2a9746a"
 }
