@@ -1,5 +1,15 @@
 # Current state | 2026-12-14
 
+## Current execution checkpoint — 2026-12-15 BB-017 resumed
+
+The owner explicitly resumed BB-017 compilation, signing, verification and publication. Current remote heads were verified as main `10817f1f232bf74b83c5b0b3c0a1ec370d9c6c17` and active `61fe9470ed45063e91a14f486430403e88326a17`; all required startup memory was read. The provided 0.8.6 source archive exactly matches the retained 38,308,575-byte SHA-256 `54f08144bc892a385cecd8bf60d039179c8a9dd037f93f0c9fb44884bcff8f5a`. ZIP integrity and a fresh assembly pass; both pages are 49,145,198 bytes with SHA-256 `b5653103fb2902ba724c94a61e6ea91976a15d934869c4f883fa83e70957b6f1`. No implementation changes were required.
+
+The currently exposed command environment is a Linux workspace; this is not evidence that anything was removed from the owner's BLACKHAT-BASE Windows installation. Git clone and official HTTPS tool downloads work in this session. The build-toolchain worker has restored the pinned JDK/Gradle/SDK archives with matching checksums; isolated trust/proxy configuration and native build invocation are the next step. The former DNS failure is historical to the previous execution environment; no causal conclusion about High versus Pro is established. The original private Control Test key was securely recovered, its certificate matches the pinned signer and its private-key public component matches that certificate. No signing secret enters public Git or delivery archives.
+
+Separate direct/offline native build trees are prepared. Independent source review and affected browser/audio verification are in progress. The 0.8.6 native builds/lint, APK signing/verification, release and feed activation are not yet complete. Live code15/0.8.5 is preserved. Next: finish both pinned release/lint builds sequentially, retain both actual APKs and lint evidence, verify affected audio, sign the direct code16 APK with the existing identity, independently verify it, publish the new immutable asset, verify public bytes and activate the fixed feed last. Owner-device listening/save/failure tests remain distinct from automated evidence.
+
+Earlier environment and candidate-only paragraphs below are historical and superseded where this checkpoint provides fresh observations.
+
 ## CURRENT — BB-017 / 0.8.6 candidate
 
 Owner reports 0.8.5 worked great and requests maximum in-game music volume 250% of its current level. BB-017 is a narrow battle-music change for candidate 0.8.6/code 16; normal battle base gain 0.38→0.95 and enraged boss music stem 0.235→0.5875 (2.5×, +7.96 dB before compression). Keep menu gain 0.31, ducked warning/result base 0.105 and rage 0.065, ambience, SFX, master gain/compressor and the saved 0–100 slider unchanged. At 40%, unducked battle gain equals the previous maximum. Existing runner, controls, all 212 recordings, game mechanics, save format and updater security remain unchanged.
