@@ -1,0 +1,16 @@
+{
+  "task": "BB-017",
+  "checkpoint": "resumed-inputs-recovered",
+  "utc": "2026-12-15T13:32:15.809299+00:00",
+  "active_base": "61fe9470ed45063e91a14f486430403e88326a17",
+  "main_base": "10817f1f232bf74b83c5b0b3c0a1ec370d9c6c17",
+  "archive_bytes": 38308575,
+  "archive_sha256": "54f08144bc892a385cecd8bf60d039179c8a9dd037f93f0c9fb44884bcff8f5a",
+  "html_bytes": 49145198,
+  "html_sha256": "b5653103fb2902ba724c94a61e6ea91976a15d934869c4f883fa83e70957b6f1",
+  "source_changes": false,
+  "original_signer_verified": true,
+  "native_build_complete": false,
+  "published": false,
+  "live_version_code": 15
+}
