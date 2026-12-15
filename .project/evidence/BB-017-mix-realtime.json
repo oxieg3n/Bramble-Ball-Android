@@ -1,0 +1,663 @@
+{
+  "task": "BB-017",
+  "startedAtUtc": "2026-12-15T13:41:46.641Z",
+  "status": "FAIL",
+  "htmlSha256": "b5653103fb2902ba724c94a61e6ea91976a15d934869c4f883fa83e70957b6f1",
+  "method": "Real-time native Chromium Web Audio. Unchanged game-created compressor and routing; native ScriptProcessorNode observes captured frames via splitter/merger taps in parallel with the original destination. Meter output is silent. Dense injected combat events respect existing voice caps, rate limits, priorities, panning, ducking and synthesized accents. No modules are loaded and the page CSP is retained.",
+  "profile": "Disposable, offline Playwright browser context; owner saves not accessed",
+  "fixtures": [
+    {
+      "name": "scrapjaw-full-battle",
+      "stage": 1,
+      "theme": "scrapjaw",
+      "rage": false,
+      "alignment": {
+        "musicOnlyCombinedSamplePeakBeforeCompression": 0.6004829416275024,
+        "peakFrame": 1031246,
+        "sampleRate": 44100,
+        "sourceDurationSeconds": 98.82399092970522,
+        "fixtureStartOffsetSeconds": 19.384263038548752,
+        "peakPlacedAboutSecondsAfterRestart": 4
+      },
+      "sampleRate": 44100,
+      "frames": 530432,
+      "callbackTimestampDiscontinuities": 128,
+      "maxCallbackTimestampErrorFrames": 640.0000000000059,
+      "durationSeconds": 12.027936507936507,
+      "eventsTicks": 243,
+      "started": {
+        "shot_repeater": 21,
+        "orc_hit": 60,
+        "crystal_pickup": 61,
+        "spike_hit": 81,
+        "orc_down": 27,
+        "crystal_drop": 19,
+        "wisp_bolt": 14,
+        "crystal_bank": 49,
+        "vo_haul": 1,
+        "chain_arc": 38,
+        "blast_core": 17,
+        "melee": 7,
+        "shield_block": 35,
+        "active_burst": 37,
+        "ui_confirm": 40,
+        "goal_enemy": 19,
+        "mammoth": 19,
+        "colossus_slam": 19,
+        "ui_tap": 9,
+        "shot_hammer": 21,
+        "shot_pulse": 40
+      },
+      "maxLiveVoices": 14,
+      "maxNotes": 5,
+      "musicGainStates": [
+        0.95
+      ],
+      "rageGainStates": [],
+      "minimumCompressorReductionDb": -2.9605703353881836,
+      "failed": [],
+      "finalPage": "fight",
+      "buses": {
+        "musicBus": {
+          "peak": [
+            0.6823669672012329,
+            0.6445861458778381
+          ],
+          "peakDbfs": [
+            -3.3196401030902285,
+            -3.8143806607264135
+          ],
+          "rms": [
+            0.11373661167931527,
+            0.1306203797807866
+          ],
+          "samples": [
+            530432,
+            530432
+          ],
+          "atOrAboveFullScale": [
+            0,
+            0
+          ],
+          "nonFinite": 0
+        },
+        "effectsAndAmbienceBus": {
+          "peak": [
+            1.103298544883728,
+            1.165454387664795
+          ],
+          "peakDbfs": [
+            0.8538609079509257,
+            1.329905624517293
+          ],
+          "rms": [
+            0.17364563601263297,
+            0.1550915435308336
+          ],
+          "samples": [
+            530432,
+            530432
+          ],
+          "atOrAboveFullScale": [
+            8,
+            2
+          ],
+          "nonFinite": 0
+        },
+        "masterBeforeCompressor": {
+          "peak": [
+            1.051266074180603,
+            1.0138723850250244
+          ],
+          "peakDbfs": [
+            0.4342529870504819,
+            0.11966588560164299
+          ],
+          "rms": [
+            0.18239274552900844,
+            0.17856648538606812
+          ],
+          "samples": [
+            530432,
+            530432
+          ],
+          "atOrAboveFullScale": [
+            6,
+            2
+          ],
+          "nonFinite": 0
+        },
+        "afterCompressor": {
+          "peak": [
+            0.954392671585083,
+            0.9379421472549438
+          ],
+          "peakDbfs": [
+            -0.40545808211009227,
+            -0.5564789659536831
+          ],
+          "rms": [
+            0.2133135068637887,
+            0.20989791960803852
+          ],
+          "samples": [
+            530432,
+            530432
+          ],
+          "atOrAboveFullScale": [
+            0,
+            0
+          ],
+          "nonFinite": 0
+        }
+      },
+      "pass": false
+    },
+    {
+      "name": "grindmaw-enraged",
+      "stage": 3,
+      "theme": "grindmaw",
+      "rage": true,
+      "power": "redline",
+      "alignment": {
+        "musicOnlyCombinedSamplePeakBeforeCompression": 0.7334356252849102,
+        "peakFrame": 4319815,
+        "sampleRate": 44100,
+        "sourceDurationSeconds": 101.05299319727891,
+        "fixtureStartOffsetSeconds": 93.95498866213151,
+        "peakPlacedAboutSecondsAfterRestart": 4
+      },
+      "sampleRate": 44100,
+      "frames": 530432,
+      "callbackTimestampDiscontinuities": 140,
+      "maxCallbackTimestampErrorFrames": 895.9999999999136,
+      "durationSeconds": 12.027936507936507,
+      "eventsTicks": 244,
+      "started": {
+        "shot_repeater": 20,
+        "orc_hit": 58,
+        "crystal_pickup": 59,
+        "spike_hit": 82,
+        "orc_down": 27,
+        "crystal_drop": 18,
+        "wisp_bolt": 12,
+        "crystal_bank": 49,
+        "vo_haul": 1,
+        "chain_arc": 35,
+        "blast_core": 18,
+        "melee": 4,
+        "shield_block": 35,
+        "active_burst": 37,
+        "ui_confirm": 39,
+        "goal_enemy": 19,
+        "mammoth": 19,
+        "colossus_slam": 16,
+        "ui_tap": 9,
+        "boss_rage": 4,
+        "vo_grindmaw_rage": 4,
+        "shot_hammer": 21,
+        "shot_pulse": 40,
+        "redline_warn": 1,
+        "redline_cast": 1
+      },
+      "maxLiveVoices": 14,
+      "maxNotes": 5,
+      "musicGainStates": [
+        0.105,
+        0.95
+      ],
+      "rageGainStates": [
+        0.065,
+        0.5875
+      ],
+      "minimumCompressorReductionDb": -3.919933319091797,
+      "failed": [],
+      "finalPage": "fight",
+      "buses": {
+        "musicBus": {
+          "peak": [
+            0.6623165607452393,
+            0.8333050012588501
+          ],
+          "peakDbfs": [
+            -3.5786877119761877,
+            -1.583920233099223
+          ],
+          "rms": [
+            0.11471265592861182,
+            0.11940414685877852
+          ],
+          "samples": [
+            530432,
+            530432
+          ],
+          "atOrAboveFullScale": [
+            0,
+            0
+          ],
+          "nonFinite": 0
+        },
+        "effectsAndAmbienceBus": {
+          "peak": [
+            1.1931599378585815,
+            1.0844740867614746
+          ],
+          "peakDbfs": [
+            1.5339732568738693,
+            0.7043835823116783
+          ],
+          "rms": [
+            0.181330750442842,
+            0.16860819984536687
+          ],
+          "samples": [
+            530432,
+            530432
+          ],
+          "atOrAboveFullScale": [
+            18,
+            7
+          ],
+          "nonFinite": 0
+        },
+        "masterBeforeCompressor": {
+          "peak": [
+            1.1984868049621582,
+            1.216357707977295
+          ],
+          "peakDbfs": [
+            1.5726651384628072,
+            1.7012262315564302
+          ],
+          "rms": [
+            0.1888697174661549,
+            0.18168767176713949
+          ],
+          "samples": [
+            530432,
+            530432
+          ],
+          "atOrAboveFullScale": [
+            13,
+            14
+          ],
+          "nonFinite": 0
+        },
+        "afterCompressor": {
+          "peak": [
+            0.9829930663108826,
+            0.9832010269165039
+          ],
+          "peakDbfs": [
+            -0.1489909103673202,
+            -0.14715353034217443
+          ],
+          "rms": [
+            0.21738259834581047,
+            0.20898948471806783
+          ],
+          "samples": [
+            530432,
+            530432
+          ],
+          "atOrAboveFullScale": [
+            0,
+            0
+          ],
+          "nonFinite": 0
+        }
+      },
+      "pass": false
+    },
+    {
+      "name": "butcher-enraged",
+      "stage": 6,
+      "theme": "butcher",
+      "rage": true,
+      "power": "cleave",
+      "alignment": {
+        "musicOnlyCombinedSamplePeakBeforeCompression": 0.581540676193239,
+        "peakFrame": 4498192,
+        "sampleRate": 44100,
+        "sourceDurationSeconds": 102,
+        "fixtureStartOffsetSeconds": 97.99981859410431,
+        "peakPlacedAboutSecondsAfterRestart": 4
+      },
+      "sampleRate": 44100,
+      "frames": 530432,
+      "callbackTimestampDiscontinuities": 120,
+      "maxCallbackTimestampErrorFrames": 639.9999999999277,
+      "durationSeconds": 12.027936507936507,
+      "eventsTicks": 243,
+      "started": {
+        "shot_repeater": 20,
+        "orc_hit": 57,
+        "crystal_pickup": 59,
+        "spike_hit": 81,
+        "orc_down": 24,
+        "crystal_drop": 18,
+        "wisp_bolt": 8,
+        "crystal_bank": 49,
+        "vo_haul": 1,
+        "chain_arc": 35,
+        "blast_core": 17,
+        "melee": 7,
+        "shield_block": 35,
+        "active_burst": 40,
+        "ui_confirm": 39,
+        "goal_enemy": 19,
+        "mammoth": 19,
+        "colossus_slam": 15,
+        "ui_tap": 9,
+        "boss_rage": 4,
+        "vo_butcher_rage": 4,
+        "shot_hammer": 21,
+        "shot_pulse": 40,
+        "cleave_warn": 1,
+        "cleave_cast": 1
+      },
+      "maxLiveVoices": 14,
+      "maxNotes": 5,
+      "musicGainStates": [
+        0.105,
+        0.95
+      ],
+      "rageGainStates": [
+        0.065,
+        0.5875
+      ],
+      "minimumCompressorReductionDb": -3.1693828105926514,
+      "failed": [],
+      "finalPage": "fight",
+      "buses": {
+        "musicBus": {
+          "peak": [
+            0.6608400940895081,
+            0.5994392037391663
+          ],
+          "peakDbfs": [
+            -3.5980723127366865,
+            -4.445097146031615
+          ],
+          "rms": [
+            0.10790161423769053,
+            0.10977355575164617
+          ],
+          "samples": [
+            530432,
+            530432
+          ],
+          "atOrAboveFullScale": [
+            0,
+            0
+          ],
+          "nonFinite": 0
+        },
+        "effectsAndAmbienceBus": {
+          "peak": [
+            1.0328032970428467,
+            1.0116288661956787
+          ],
+          "peakDbfs": [
+            0.2803523133862822,
+            0.10042426340059588
+          ],
+          "rms": [
+            0.1823183810004277,
+            0.17218740003306873
+          ],
+          "samples": [
+            530432,
+            530432
+          ],
+          "atOrAboveFullScale": [
+            2,
+            2
+          ],
+          "nonFinite": 0
+        },
+        "masterBeforeCompressor": {
+          "peak": [
+            1.0825902223587036,
+            0.9951328635215759
+          ],
+          "peakDbfs": [
+            0.689282007015925,
+            -0.042378625445116315
+          ],
+          "rms": [
+            0.18641160909469492,
+            0.17976280974813777
+          ],
+          "samples": [
+            530432,
+            530432
+          ],
+          "atOrAboveFullScale": [
+            4,
+            0
+          ],
+          "nonFinite": 0
+        },
+        "afterCompressor": {
+          "peak": [
+            0.9582459926605225,
+            0.9381853342056274
+          ],
+          "peakDbfs": [
+            -0.3704597653764318,
+            -0.5542272052948168
+          ],
+          "rms": [
+            0.21745346773661048,
+            0.20985058210308763
+          ],
+          "samples": [
+            530432,
+            530432
+          ],
+          "atOrAboveFullScale": [
+            0,
+            0
+          ],
+          "nonFinite": 0
+        }
+      },
+      "pass": false
+    },
+    {
+      "name": "gorruk-enraged",
+      "stage": 9,
+      "theme": "gorruk",
+      "rage": true,
+      "power": "gravity",
+      "alignment": {
+        "musicOnlyCombinedSamplePeakBeforeCompression": 0.6113429605904966,
+        "peakFrame": 1210261,
+        "sampleRate": 44100,
+        "sourceDurationSeconds": 130.28598639455782,
+        "fixtureStartOffsetSeconds": 23.44356009070296,
+        "peakPlacedAboutSecondsAfterRestart": 4
+      },
+      "sampleRate": 44100,
+      "frames": 530432,
+      "callbackTimestampDiscontinuities": 128,
+      "maxCallbackTimestampErrorFrames": 384.0000000000987,
+      "durationSeconds": 12.027936507936507,
+      "eventsTicks": 243,
+      "started": {
+        "shot_repeater": 19,
+        "orc_hit": 59,
+        "crystal_pickup": 59,
+        "spike_hit": 81,
+        "orc_down": 27,
+        "crystal_drop": 17,
+        "wisp_bolt": 10,
+        "crystal_bank": 49,
+        "vo_haul": 1,
+        "chain_arc": 36,
+        "blast_core": 16,
+        "melee": 4,
+        "shield_block": 35,
+        "active_burst": 40,
+        "ui_confirm": 39,
+        "goal_enemy": 19,
+        "mammoth": 19,
+        "colossus_slam": 15,
+        "ui_tap": 9,
+        "boss_rage": 4,
+        "vo_gorruk_rage": 4,
+        "shot_hammer": 21,
+        "shot_pulse": 40,
+        "gravity_warn": 1,
+        "gravity_cast": 1,
+        "gravity_hold": 1
+      },
+      "maxLiveVoices": 14,
+      "maxNotes": 5,
+      "musicGainStates": [
+        0.105,
+        0.95
+      ],
+      "rageGainStates": [
+        0.065,
+        0.5875
+      ],
+      "minimumCompressorReductionDb": -4.149339199066162,
+      "failed": [],
+      "finalPage": "fight",
+      "buses": {
+        "musicBus": {
+          "peak": [
+            0.6960733532905579,
+            0.6694492697715759
+          ],
+          "peakDbfs": [
+            -3.1468998270217052,
+            -3.4856465565502974
+          ],
+          "rms": [
+            0.11736995415635104,
+            0.12092809310408985
+          ],
+          "samples": [
+            530432,
+            530432
+          ],
+          "atOrAboveFullScale": [
+            0,
+            0
+          ],
+          "nonFinite": 0
+        },
+        "effectsAndAmbienceBus": {
+          "peak": [
+            1.1809732913970947,
+            1.0974266529083252
+          ],
+          "peakDbfs": [
+            1.4448015165374475,
+            0.8075100716471574
+          ],
+          "rms": [
+            0.19947098430691765,
+            0.19033186611638725
+          ],
+          "samples": [
+            530432,
+            530432
+          ],
+          "atOrAboveFullScale": [
+            20,
+            13
+          ],
+          "nonFinite": 0
+        },
+        "masterBeforeCompressor": {
+          "peak": [
+            1.0973268747329712,
+            1.275854229927063
+          ],
+          "peakDbfs": [
+            0.8067203135179692,
+            2.116021156124842
+          ],
+          "rms": [
+            0.20375690513971118,
+            0.1982438349118816
+          ],
+          "samples": [
+            530432,
+            530432
+          ],
+          "atOrAboveFullScale": [
+            6,
+            13
+          ],
+          "nonFinite": 0
+        },
+        "afterCompressor": {
+          "peak": [
+            0.9754279851913452,
+            1.0008583068847656
+          ],
+          "peakDbfs": [
+            -0.2160957716939072,
+            0.007451961299107938
+          ],
+          "rms": [
+            0.23274283350308358,
+            0.22598087631593813
+          ],
+          "samples": [
+            530432,
+            530432
+          ],
+          "atOrAboveFullScale": [
+            0,
+            1
+          ],
+          "nonFinite": 0
+        }
+      },
+      "pass": false
+    }
+  ],
+  "limits": [
+    "Digital sample peaks, not intersample true peaks or physical speaker/headphone measurements.",
+    "Stress fixtures are not full naturally played encounters or exhaustive audio-state proofs.",
+    "No claim of human listening, subjective loudness, Android WebView equivalence or physical-device clipping."
+  ],
+  "browserVersion": "159.0.8154.59",
+  "graph": {
+    "sampleRate": 44100,
+    "master": 0.8799999952316284,
+    "musicSlider": 1,
+    "effectsSlider": 1,
+    "compressor": {
+      "threshold": -6,
+      "knee": 6,
+      "ratio": 10,
+      "attack": 0.003000000026077032,
+      "release": 0.18000000715255737
+    },
+    "musicLevels": {
+      "menu": 0.31,
+      "battle": 0.95,
+      "duck": 0.105,
+      "rage": 0.5875,
+      "rageDuck": 0.065
+    },
+    "recordingCount": 212
+  },
+  "decodedEffects": {
+    "requested": 180,
+    "decoded": 180,
+    "invalid": [],
+    "failed": []
+  },
+  "pageErrors": [],
+  "httpRequests": [],
+  "htmlUnchanged": true,
+  "completedAtUtc": "2026-12-15T13:42:46.594Z"
+}
