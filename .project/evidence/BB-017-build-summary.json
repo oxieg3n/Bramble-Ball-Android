@@ -35,9 +35,9 @@
     "aligned": true
   },
   "publisher_package_check": "PASS",
-  "public_asset_verified": false,
-  "feed_activated": false,
-  "independent_apk_review": "PASS 66/66",
+  "public_asset_verified": true,
+  "feed_activated": true,
+  "independent_apk_review": "PASS66/66",
   "device_tests": "not performed",
   "lint_warning_note": "The restored pinned toolchain reports 21 direct and 6 offline warnings, including the AndroidGradlePluginVersion notice that Gradle8.14.9 is available. Build pin remains8.13; zero errors. No warning suppression or dependency update was introduced.",
   "browser_suites": {
@@ -46,5 +46,7 @@
     "checks/layers.cjs": "PASS",
     "checks/score.cjs": "PASS"
   },
-  "signed_apk_privately_retained": true
+  "signed_apk_privately_retained": true,
+  "full_audio_review": "COMPLETE_WITH_QUALIFICATION",
+  "live_feed": "PASS18/18"
 }

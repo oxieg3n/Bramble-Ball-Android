@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "task": "BB-017",
+  "verification": "Independent public release and tag identities",
+  "startedAtUtc": "2026-12-15T13:48:36.826695+00:00",
+  "checks": {
+    "anonymous_verified_https_api": true,
+    "release_id_expected": true,
+    "asset_id_expected": true,
+    "version_tag_expected": true,
+    "tag_commit_expected": true,
+    "public_prerelease": true,
+    "publication_time_present": true,
+    "asset_uploaded": true,
+    "asset_size_expected": true,
+    "asset_digest_expected": true,
+    "asset_url_expected": true
+  },
+  "release": {
+    "version": "0.8.6",
+    "releaseId": 483290986,
+    "tag": "v0.8.6",
+    "tagRef": "refs/tags/v0.8.6",
+    "tagObjectType": "commit",
+    "tagCommit": "0d8af5a597cf52631dc7d683fcf8ed7d7eded25c",
+    "publishedAtUtc": "2026-12-15T13:48:14Z",
+    "draft": false,
+    "prerelease": true,
+    "githubImmutableFlag": false,
+    "releaseUrl": "https://github.com/oxieg3n/Bramble-Ball-Android/releases/tag/v0.8.6",
+    "asset": {
+      "id": 885308352,
+      "filename": "Bramble-Ball-0.8.6-Control-Test.apk",
+      "bytes": 38298369,
+      "digest": "sha256:789e15e3e2ed8cc9a4478eadc71155a6d6ecaca2fce8771f9748f068b2a9746a",
+      "state": "uploaded",
+      "url": "https://github.com/oxieg3n/Bramble-Ball-Android/releases/download/v0.8.6/Bramble-Ball-0.8.6-Control-Test.apk"
+    }
+  },
+  "originAuthenticationUsed": false,
+  "cookiesUsed": false,
+  "redirectsAllowed": false,
+  "passedChecks": 11,
+  "totalChecks": 11,
+  "status": "PASS",
+  "verifiedAtUtc": "2026-12-15T13:48:41.695366+00:00"
+}

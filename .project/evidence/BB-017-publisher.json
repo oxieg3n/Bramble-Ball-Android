@@ -1,0 +1,9 @@
+{
+  "task": "BB-017",
+  "utc": "2026-12-15T13:48:43.061073+00:00",
+  "publisher": "reconstruction/0.8.3/prepare_feed.py",
+  "local_package_signature_alignment": "PASS",
+  "actual_anonymous_public_size_and_sha256": "PASS",
+  "feed_candidate_written": true,
+  "feed_activated": false
+}

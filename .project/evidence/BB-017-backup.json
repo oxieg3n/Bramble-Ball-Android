@@ -1,0 +1,20 @@
+{
+  "task": "BB-017",
+  "file_name": "Bramble-Ball-0.8.6-BB-017-Verified-Source.zip",
+  "bytes": 38409788,
+  "sha256": "c2115b6d50be2dd56a64f662298ee491eec58d794db852cd77127ef4bdbdb262",
+  "entries": 384,
+  "zip_integrity": "PASS",
+  "original_product_source_preserved": true,
+  "signing_material_included": false,
+  "generated_APKs_or_HTML_included": false,
+  "library_retention": "succeeded",
+  "retention_bytes_verified": true,
+  "apk_backup": {
+    "file_name": "Bramble-Ball-0.8.6-Control-Test.apk",
+    "bytes": 38298369,
+    "sha256": "789e15e3e2ed8cc9a4478eadc71155a6d6ecaca2fce8771f9748f068b2a9746a",
+    "library_retention": "succeeded"
+  },
+  "note": "Complete source and final release evidence retained privately. The archive includes the publication checkpoint; current Git documentation adds this retention receipt and is authoritative for later handoff changes. No private signing or Library recovery identifiers are published."
+}

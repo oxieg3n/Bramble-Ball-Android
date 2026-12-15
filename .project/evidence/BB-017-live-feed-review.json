@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "task": "BB-017",
+  "verification": "Exact live fixed feed with original 0.8.3 policy and actual public APK stream",
+  "startedAtUtc": "2026-12-15T13:50:08.836222+00:00",
+  "activationCommit": "c2693b3d2151a3228704bde5451afa6518a93b75",
+  "activationCommitSource": "Coordinating agent; exact fixed public feed independently retrieved",
+  "url": "https://raw.githubusercontent.com/oxieg3n/Bramble-Ball-Android/main/updates/control-test/latest.json",
+  "userAgent": "BrambleBall-Direct-Updater/1",
+  "acceptEncoding": "identity",
+  "originAuthenticationUsed": false,
+  "cookiesUsed": false,
+  "redirectsAllowed": false,
+  "checks": {
+    "live_http_200": true,
+    "verified_tls": true,
+    "no_origin_auth_or_cookies": true,
+    "exact_original_user_agent": true,
+    "no_feed_redirect": true,
+    "identity_encoding": true,
+    "bounded_feed_length": true,
+    "content_length_matches": true,
+    "actual_feed_equals_verified_candidate": true,
+    "actual_feed_exact_sha256": true,
+    "old_policy_accepts_code16_from13": true,
+    "old_policy_accepts_code16_from14": true,
+    "old_policy_accepts_code16_from15": true,
+    "old_policy_ignores_code16_from16": true,
+    "old_policy_ignores_code16_from17": true,
+    "old_policy_verifies_public_stream_size_hash": true,
+    "old_policy_progress_is_monotonic_and_bounded": true,
+    "original_policy_verified_full_public_apk": true
+  },
+  "httpStatus": 200,
+  "contentLengthHeader": "342",
+  "contentEncoding": "identity",
+  "bytes": 342,
+  "sha256": "e1037e5c9f7d605e87d798841627ba9cdc540e34d51879fb285ff678ca8c1593",
+  "expectedBytes": 342,
+  "expectedSha256": "e1037e5c9f7d605e87d798841627ba9cdc540e34d51879fb285ff678ca8c1593",
+  "parsedFeed": {
+    "schema": 1,
+    "packageName": "com.oxieg3n.brambleball.controltest",
+    "versionCode": 16,
+    "versionName": "0.8.6",
+    "url": "https://github.com/oxieg3n/Bramble-Ball-Android/releases/download/v0.8.6/Bramble-Ball-0.8.6-Control-Test.apk",
+    "size": 38298369,
+    "sha256": "789e15e3e2ed8cc9a4478eadc71155a6d6ecaca2fce8771f9748f068b2a9746a"
+  },
+  "oldPolicyResults": {
+    "accepted_from": {
+      "13": true,
+      "14": true,
+      "15": true
+    },
+    "ignored_from": {
+      "16": true,
+      "17": true
+    },
+    "stream_verified": true,
+    "progress_monotonic_bounded": true,
+    "verified_bytes": 38298369
+  },
+  "policySource": "reconstruction/0.8.3/UpdatePolicy.java",
+  "policySourceSha256": "76b6ae0a44b44a91dde57bb5e6bd55b967ca0762b11dd1e74134db7ec22e1318",
+  "harnessSourceSha256": "be7aa525e572dd6eb8ca3af6e12b0d45ac3b31b622f5fd3e57c3cf4197fecaa7",
+  "publicApkPreviouslyVerifiedSha256": "789e15e3e2ed8cc9a4478eadc71155a6d6ecaca2fce8771f9748f068b2a9746a",
+  "scope": "The actual exact no-query fixed-URL response is passed to the original policy parser; its verifier receives the independently downloaded public APK. No synthetic feed substitution or Android installation inference.",
+  "passedChecks": 18,
+  "totalChecks": 18,
+  "status": "PASS",
+  "verifiedAtUtc": "2026-12-15T13:50:12.927143+00:00"
+}
