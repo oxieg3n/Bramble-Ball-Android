@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15 — BB-017 0.8.6 published and updater activated
+
+Built/linted both release configurations with pinned tools, signed code 16 using the original Control Test identity, and passed 37 independent input/66 actual APK checks. The exact two approved music-gain changes remain the only game changes; native DEX is identical to 0.8.5. Four affected browser suites passed; full-mix measurements and their real-time transient qualification are preserved. Published immutable-by-policy v0.8.6, verified actual public bytes 28/28 and release identities 11/11, then activated the fixed feed last and verified it 18/18. Prior releases preserved 30/30; full source and signed APK retained. Physical 0.8.6 listening/update/save results remain owner feedback. See .project/evidence/BB-017.md.
+
 Dates below are Git timestamps in UTC or prior artifact evidence; "source committed" is not a GitHub Release.
 
 | Version | Date | Evidence and changes |

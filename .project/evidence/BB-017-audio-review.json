@@ -1,0 +1,240 @@
+{
+  "task": "BB-017",
+  "reviewedAtUtc": "2026-12-15T13:47:41.256175+00:00",
+  "status": "COMPLETE_WITH_QUALIFICATION",
+  "htmlSha256": "b5653103fb2902ba724c94a61e6ea91976a15d934869c4f883fa83e70957b6f1",
+  "htmlBytes": 49145198,
+  "htmlUnchanged": true,
+  "browserVersion": "159.0.8154.59",
+  "officialBrowserArchiveSha256": "175781202ddace36fc99c5f7ea3d610bb43a6e0bebe318ac61fd4480b0d3f693",
+  "browserChecks": [
+    {
+      "test": "checks/volume.cjs",
+      "passed": true,
+      "returnCode": 0,
+      "elapsedSeconds": 7.344,
+      "browserPolicyBlocked": false,
+      "passMessages": [
+        "PASS independent volume, real previews, silence at zero, master mute and unchanged pause cursor",
+        "PASS controller and keyboard, interrupted drag, saved levels, unaffected run, menu, battle and boss gains"
+      ]
+    },
+    {
+      "test": "checks/audio.cjs",
+      "passed": true,
+      "returnCode": 0,
+      "elapsedSeconds": 14.161,
+      "browserPolicyBlocked": false,
+      "passMessages": [
+        "PASS touch unlock, persistent mute, Workshop theme and ambience, title output and 19 original effects",
+        "PASS battle loop, pause and resume, distinct collection and delivery, return to menu",
+        "PASS both mission warnings and campaign boss, warning resumed after Android pause event and real draft",
+        "PASS 50 distinct sampled gameplay cues offline, no page errors or HTTP requests"
+      ]
+    },
+    {
+      "test": "checks/layers.cjs",
+      "passed": true,
+      "returnCode": 0,
+      "elapsedSeconds": 12.667,
+      "browserPolicyBlocked": false,
+      "passMessages": [
+        "PASS 32 music, ambience and rage loops with native playback, no stale layers, synchronized after draft and pause",
+        "PASS returning home cancels queued result and restores the regular title volume"
+      ]
+    },
+    {
+      "test": "checks/score.cjs",
+      "passed": true,
+      "returnCode": 0,
+      "elapsedSeconds": 1.489,
+      "browserPolicyBlocked": false,
+      "passMessages": [
+        "PASS 91 score and announcement routes including 22 rivals, 8 boss powers, fallback and 3 synchronized rage layers"
+      ]
+    }
+  ],
+  "scopeOfScoreCheck": "Real browser execution of dispatch logic with stand-in buffers; score.cjs is not decoded-audio or sound-quality evidence.",
+  "realDecodedCoverage": {
+    "effectRecordings": 180,
+    "musicAmbienceRageLoopsCoveredByLayersTest": 32,
+    "collectiveBundledRecordingCoverage": 212,
+    "allPlayedSimultaneously": false
+  },
+  "gameGraph": {
+    "sampleRate": 44100,
+    "master": 0.8799999952316284,
+    "musicSlider": 1,
+    "effectsSlider": 1,
+    "compressor": {
+      "threshold": -6,
+      "knee": 6,
+      "ratio": 10,
+      "attack": 0.003000000026077032,
+      "release": 0.18000000715255737
+    },
+    "musicLevels": {
+      "menu": 0.31,
+      "battle": 0.95,
+      "duck": 0.105,
+      "rage": 0.5875,
+      "rageDuck": 0.065
+    },
+    "recordingCount": 212
+  },
+  "realTimeStressObservations": [
+    {
+      "fixture": "scrapjaw-full-battle",
+      "sampleRate": 44100,
+      "framesCaptured": 530432,
+      "channelSamplesCaptured": 1060864,
+      "maximumPostCompressorSamplePeak": 0.954392671585083,
+      "maximumPostCompressorSamplePeakDbfs": -0.40545808211009227,
+      "atOrAboveFullScale": 0,
+      "fullScaleFractionOfCapturedChannelSamples": 0.0,
+      "maxLiveVoices": 14,
+      "callbackTimestampDiscontinuities": 128,
+      "continuousCoverageProven": false,
+      "musicGainStates": [
+        0.95
+      ],
+      "rageGainStates": []
+    },
+    {
+      "fixture": "grindmaw-enraged",
+      "sampleRate": 44100,
+      "framesCaptured": 530432,
+      "channelSamplesCaptured": 1060864,
+      "maximumPostCompressorSamplePeak": 0.9832010269165039,
+      "maximumPostCompressorSamplePeakDbfs": -0.14715353034217443,
+      "atOrAboveFullScale": 0,
+      "fullScaleFractionOfCapturedChannelSamples": 0.0,
+      "maxLiveVoices": 14,
+      "callbackTimestampDiscontinuities": 140,
+      "continuousCoverageProven": false,
+      "musicGainStates": [
+        0.105,
+        0.95
+      ],
+      "rageGainStates": [
+        0.065,
+        0.5875
+      ]
+    },
+    {
+      "fixture": "butcher-enraged",
+      "sampleRate": 44100,
+      "framesCaptured": 530432,
+      "channelSamplesCaptured": 1060864,
+      "maximumPostCompressorSamplePeak": 0.9582459926605225,
+      "maximumPostCompressorSamplePeakDbfs": -0.3704597653764318,
+      "atOrAboveFullScale": 0,
+      "fullScaleFractionOfCapturedChannelSamples": 0.0,
+      "maxLiveVoices": 14,
+      "callbackTimestampDiscontinuities": 120,
+      "continuousCoverageProven": false,
+      "musicGainStates": [
+        0.105,
+        0.95
+      ],
+      "rageGainStates": [
+        0.065,
+        0.5875
+      ]
+    },
+    {
+      "fixture": "gorruk-enraged",
+      "sampleRate": 44100,
+      "framesCaptured": 530432,
+      "channelSamplesCaptured": 1060864,
+      "maximumPostCompressorSamplePeak": 1.0008583068847656,
+      "maximumPostCompressorSamplePeakDbfs": 0.007451961299107938,
+      "atOrAboveFullScale": 1,
+      "fullScaleFractionOfCapturedChannelSamples": 9.426278957528958e-07,
+      "maxLiveVoices": 14,
+      "callbackTimestampDiscontinuities": 128,
+      "continuousCoverageProven": false,
+      "musicGainStates": [
+        0.105,
+        0.95
+      ],
+      "rageGainStates": [
+        0.065,
+        0.5875
+      ]
+    }
+  ],
+  "deterministicGorrukComparison": [
+    {
+      "variant": "prior-0.8.5",
+      "battleGain": 0.38,
+      "rageGain": 0.235,
+      "sampleRate": 44100,
+      "framesRendered": 617400,
+      "channelSamplesRendered": 1234800,
+      "maximumPostCompressorSamplePeak": 0.9507169127464294,
+      "maximumPostCompressorSamplePeakDbfs": -0.4389756030857956,
+      "atOrAboveFullScale": 0,
+      "fullScaleFraction": 0.0,
+      "longestConsecutiveFullScaleSamples": 0,
+      "eventTicks": 240,
+      "maxLiveVoices": 14,
+      "musicGainStates": [
+        0.105,
+        0.38
+      ],
+      "rageGainStates": [
+        0.065,
+        0.235
+      ]
+    },
+    {
+      "variant": "candidate-0.8.6",
+      "battleGain": 0.95,
+      "rageGain": 0.5875,
+      "sampleRate": 44100,
+      "framesRendered": 617400,
+      "channelSamplesRendered": 1234800,
+      "maximumPostCompressorSamplePeak": 0.9883156418800354,
+      "maximumPostCompressorSamplePeakDbfs": -0.10208662172276282,
+      "atOrAboveFullScale": 0,
+      "fullScaleFraction": 0.0,
+      "longestConsecutiveFullScaleSamples": 0,
+      "eventTicks": 240,
+      "maxLiveVoices": 14,
+      "musicGainStates": [
+        0.105,
+        0.95
+      ],
+      "rageGainStates": [
+        0.065,
+        0.5875
+      ]
+    }
+  ],
+  "identicalDeterministicEventClockAndCompressor": true,
+  "assessment": "All four affected browser suites passed. The deterministic same-buffer Gorruk baseline/candidate comparison rendered every sample and had no full-scale excursions at either gain setting. A separate dense real-time Gorruk stress capture recorded one sample at 1.0008583068847656 (+0.0074519613 dBFS); this observation is retained. These results do not demonstrate an audible or material regression, and do not justify changing the owner-approved gains, master or compressor. They also do not establish universal clip-free output.",
+  "remainingLimitations": [
+    "Physical listening, Android WebView/audio-device behavior and perceived loudness are not verified.",
+    "Real-time ScriptProcessor timestamp jitter limits proof of continuous capture; full-coverage evidence is from native OfflineAudioContext rendering.",
+    "Stress events are deliberately dense injected audio events using normal mixer caps/gaps/priorities, not naturally played matches.",
+    "Sample peaks do not establish intersample true peaks or absence of audible artifacts."
+  ],
+  "initialEnvironmentAndDiagnosticFailures": [
+    "System Chromium wrapper referenced a missing executable.",
+    "Installed Playwright CDN returned HTTP403 Site Unavailable; restored official Chrome for Testing through its independent official metadata/Google distribution as authorized, with verified TLS and no browser-policy changes.",
+    "Original page CSP blocked blob worklet module loading; CSP was retained and the diagnostic used native built-in audio observers instead."
+  ],
+  "mutations": "Only diagnostic scripts and evidence under verification/BB-017/audio-review were written. No product/source/test changes, signing/key access, Git changes, publication or feed updates.",
+  "evidenceSha256": {
+    "run-browser-checks.py": "09ad3ffe127c27be583eda85ee7849b5f45e26df0bc536b624aa5bf86d0750af",
+    "audio-browser-checks.json": "fbbef70d1a3ad5243e469871a3b611e8130158bc5bf3ca70ff503f61d0eca95c",
+    "restore-official-browser.py": "afb7b731eb0bf48e1f84a03204b2551011f2cabf48b71b76dd185f9034bac84a",
+    "official-browser-receipt.json": "c31b018b8ef6e901e110ff442c32b0b36497d84e71ea5f7bea313d62d43088d8",
+    "combat-mix.cjs": "a1cbf5a8a3be2faa9e8fdb7d6c5e06d3e7c97bd358e11bd538ac1710bc31bf04",
+    "combat-mix.json": "367e6057c46a54dbc7915cf7478231ed609f1412ea99f49221502913332fea2f",
+    "combat-mix-worklet-csp-error.json": "bbd224162a31d79f412ca368527a5129f74fba615c1da076c9908b71388ef7c8",
+    "combat-mix-offline-comparison.cjs": "b1912f75b63be5a96bc9aa0e43784ac7511d6493c3c529f0ebe114c2788f69ba",
+    "combat-mix-offline-comparison.json": "ca532c7cd4f964839eb52d0f980bd8561f6cc7a055b6c41ca02fa0e7d0a9dff1"
+  }
+}

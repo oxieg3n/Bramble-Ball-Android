@@ -1,5 +1,7 @@
 # Bramble Ball for Android
 
+**Latest installable release: [Bramble Ball 0.8.6](https://github.com/oxieg3n/Bramble-Ball-Android/releases/tag/v0.8.6). The automatic-update feed is live.**
+
 **Public source baseline: 0.7.2.** This version adds separate **Music** and **Sound Effects** sliders on the pause screen. Both remember your levels. Battles and bosses have louder music by default. The menu keeps its previous level.
 
 Drive your collector around the rim from a fixed view. Rivals and bosses move too. Defend your collector, knock the spike into rival gates and escort crystal carriers home. Play against bots offline in Quick Battle, eight missions, Sprint, a nine-round Gauntlet or Endless.
@@ -27,15 +29,15 @@ The battle uses the checked-in artwork under `game/art/cache/`. After changing c
 
 ## Project status and downloads
 
-Official project site: https://games.oxieg3n.com/BrambleBall (deployment and download destination require verification). [GitHub releases](https://github.com/oxieg3n/Bramble-Ball-Android/releases) now hosts the verified 0.8.5 Control Test prerelease. The initial 2026-12-14 audit had no releases; see current publication below. Do not treat source snapshots as published APKs.
+Official project site: https://games.oxieg3n.com/BrambleBall (deployment and download destination require verification). [GitHub releases](https://github.com/oxieg3n/Bramble-Ball-Android/releases) now hosts the verified 0.8.6 Control Test prerelease. The initial 2026-12-14 audit had no releases; see current publication below. Do not treat source snapshots as published APKs.
 
-The separate 0.8.1 Control Test preview is a private development build; lost 0.8.2 is superseded by [0.8.3 reconstruction](https://github.com/oxieg3n/Bramble-Ball-Android/tree/reconstruct-updater-0.8.3/reconstruction/0.8.3). BB-013 Android build/lint, signing and APK verification are complete; BB-014 in-app upgrade success is owner-reported, with detailed device/save/failure validation still pending; the 0.8.5 Control Test release/feed is now live; see [.project/RELEASES.md](.project/RELEASES.md) for version and signing details. Never uninstall an older game to resolve a signature mismatch. Screenshots and trailer exist in the owner's media kit but are not verified as published; no invented public links.
+The separate 0.8.1 Control Test preview is a private development build; lost 0.8.2 is superseded by [0.8.3 reconstruction](https://github.com/oxieg3n/Bramble-Ball-Android/tree/reconstruct-updater-0.8.3/reconstruction/0.8.3). BB-013 Android build/lint, signing and APK verification are complete; BB-014 in-app upgrade success is owner-reported, with detailed device/save/failure validation still pending; the 0.8.6 Control Test release/feed is now live; see [.project/RELEASES.md](.project/RELEASES.md) for version and signing details. Never uninstall an older game to resolve a signature mismatch. Screenshots and trailer exist in the owner's media kit but are not verified as published; no invented public links.
 
 ## Developer entry point
 
 Read [START-HERE.md](START-HERE.md), [AGENTS.md](AGENTS.md), and the authoritative [.project/HANDOFF.md](.project/HANDOFF.md). OPPS v1.0 governs every session. The public source, recovered private build evidence, and released artifacts are tracked separately.
 
-## Control Test 0.8.5 update is live
+## Previous Control Test 0.8.5 release
 
 [Public prerelease](https://github.com/oxieg3n/Bramble-Ball-Android/releases/tag/v0.8.5) and [fixed update feed](updates/control-test/latest.json) are live. Fully close and reopen installed 0.8.4 online to update. Version 0.8.5 uses the exact original crystal-carrying mint Runner on the loading bar, with small boot steps, bob and lean. Progress remains tied to real bytes. After installation, the existing first-launch version screen keeps the new ork visible in a static Ready pose.
 
@@ -46,6 +48,12 @@ Both release builds/lint and 71 independent APK checks pass; public APK checks 2
 Public main gameplay remains 0.7.2. The [verified 0.8.5 overlay](https://github.com/oxieg3n/Bramble-Ball-Android/tree/cdaa917b681966de763494fb85bc86aeea897cfd/reconstruction/0.8.5) and retained private source archive reproduce the current build. Source archives, masters and signing secrets remain private. BB-016 is complete; preserve published codes 14/15 and use 16+ for a changed future APK.
 
 
-## Current development: 0.8.6 battle music
+## Current Control Test 0.8.6 update is live
 
-[BB-017 source-only candidate](https://github.com/oxieg3n/Bramble-Ball-Android/tree/battle-music-0.8.6/reconstruction/0.8.6) raises maximum battle and boss music to 250% of its previous gain, preserving menus, sound effects, ducking and saved slider values. Source checks pass; Android build, signing and publication pending. **The public 0.8.5 update remains live.** See [.project/HANDOFF.md](.project/HANDOFF.md).
+[Install Bramble-Ball-0.8.6-Control-Test.apk](https://github.com/oxieg3n/Bramble-Ball-Android/releases/download/v0.8.6/Bramble-Ball-0.8.6-Control-Test.apk) · [Public prerelease](https://github.com/oxieg3n/Bramble-Ball-Android/releases/tag/v0.8.6)
+
+Maximum battle and enraged-boss music gains are now 250% of their previous level before the existing compressor. Menu/effects/ducking/saved sliders remain unchanged; the original crystal Runner remains on the loading bar. Close and reopen the installed Control Test game online to update, accept Android's prompt, and reopen if needed. Keep the current app/data.
+
+Both release builds/lint and same-signer v2/v3 verification pass. Independent APK 66/66, public APK 28/28, live feed 18/18, identities 11/11 and prior-release preservation 30/30 pass. Four affected browser suites and bounded mix comparison are complete, with the documented extreme transient qualification. No physical-device listening/save result is inferred. [Current handoff](.project/HANDOFF.md) and [BB-017 evidence](.project/evidence/BB-017.md) contain exact bytes and backups.
+
+Public game source remains 0.7.2. Use the [0.8.6 reconstruction overlay](https://github.com/oxieg3n/Bramble-Ball-Android/tree/4822aaa72d7950ee29c16325912a8779cf825ad8/reconstruction/0.8.6) and retained integrated source for this release. Preserve published 14/15/16; future changed APKs use 17+.
