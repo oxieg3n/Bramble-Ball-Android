@@ -1,5 +1,15 @@
 # Releases and update channels
 
+## Current BB-017 checkpoint — signed 0.8.6 verified; publication pending
+
+Both fresh 0.8.6/code16 Android release builds and lint passed with zero errors using the original pins (JDK21.0.2, Gradle8.13, AGP8.13.2, API36 rev2, Build Tools35.0.0). Lint reports 21 direct and six offline warnings; the additional version-availability advisory does not change the pinned build. The original Control Test identity signed the direct APK with verified v2/v3 signatures and alignment. Exact artifact: **Bramble-Ball-0.8.6-Control-Test.apk**, **38,298,369 bytes**, SHA-256 **`789e15e3e2ed8cc9a4478eadc71155a6d6ecaca2fce8771f9748f068b2a9746a`**. This exact APK is durably backed up privately.
+
+Independent input review passed37/37 and actual APK review passed66/66. The compiled package/version/permissions, private receiver, Back callback, backup/cleartext flags, bundled HTML and original artwork are verified. Both actual native DEX files exactly equal verified0.8.5; offline remains permissionless without updater assets or installer/network classes. Original0.8.3 policy accepts the exact candidate from13/14/15, ignores16/17, and verifies the full local APK stream with bounded monotonic progress. Fresh focused music regression passes; unchanged broad suites were not repeated. Existing volume/audio/layers/score browser checks all pass on the exact packaged HTML using official Chrome for Testing159.0.8154.59 and disposable profiles. Full decoded combat-mix peak observation is the remaining audio check; physical listening/device/save/failure tests are not claimed.
+
+An authenticated GitHub draft has the exact verified APK attached, correct v0.8.6 tag intent, battle-music-0.8.6 target and prerelease label. It is **not published** and the live feed remains0.8.5/code15. The public0.8.4/0.8.5 releases, asset IDs/digests and tag commits passed37/37 preservation checks. Next: finish the bounded mixed-audio observation, publish this exact staged APK, independently download/verify its public bytes, generate the feed with the existing publisher and activate main last; then verify actual fixed feed and synchronize final memory. Do not rebuild or replace the already verified candidate without a concrete failed gate.
+
+These fresh results supersede previous missing-toolchain/native-build/browser-pending statements below. Historical reports remain provenance; [BB-017 evidence](evidence/BB-017.md) is the current report.
+
 ## Candidate 0.8.6 / code 16 (NOT published)
 
 Owner reports 0.8.5 worked great and requests maximum in-game music volume 250% of its current level. BB-017 is a narrow battle-music change for candidate 0.8.6/code 16; normal battle base gain 0.38→0.95 and enraged boss music stem 0.235→0.5875 (2.5×, +7.96 dB before compression). Keep menu gain 0.31, ducked warning/result base 0.105 and rage 0.065, ambience, SFX, master gain/compressor and the saved 0–100 slider unchanged. At 40%, unducked battle gain equals the previous maximum. Existing runner, controls, all 212 recordings, game mechanics, save format and updater security remain unchanged.

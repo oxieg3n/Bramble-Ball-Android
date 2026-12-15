@@ -1,0 +1,50 @@
+{
+  "task": "BB-017",
+  "utc": "2026-12-15T13:35:30.886941+00:00",
+  "source_implementation_commit": "4822aaa72d7950ee29c16325912a8779cf825ad8",
+  "source_archive_sha256": "54f08144bc892a385cecd8bf60d039179c8a9dd037f93f0c9fb44884bcff8f5a",
+  "html_sha256": "b5653103fb2902ba724c94a61e6ea91976a15d934869c4f883fa83e70957b6f1",
+  "variants": {
+    "direct": {
+      "build_successful": true,
+      "lint": {
+        "Warning": 21
+      },
+      "unsigned_bytes": 38293149,
+      "unsigned_sha256": "85510e917519efbb933082ab29d17780bc2e0cf3a5733b4eab49b76d99a5c62c"
+    },
+    "offline": {
+      "build_successful": true,
+      "lint": {
+        "Warning": 6
+      },
+      "unsigned_bytes": 36895711,
+      "unsigned_sha256": "61212dbffc7a74277a79be1457726216f481381a3bdeccfd94d09c313dde6b0b"
+    }
+  },
+  "apk": {
+    "filename": "Bramble-Ball-0.8.6-Control-Test.apk",
+    "bytes": 38298369,
+    "sha256": "789e15e3e2ed8cc9a4478eadc71155a6d6ecaca2fce8771f9748f068b2a9746a",
+    "package": "com.oxieg3n.brambleball.controltest",
+    "versionName": "0.8.6",
+    "versionCode": 16,
+    "certificate_sha256": "7ff82a57154053eb5bfc5e44e37b565849739aabf47792efd664ba1a355e4935",
+    "v2": true,
+    "v3": true,
+    "aligned": true
+  },
+  "publisher_package_check": "PASS",
+  "public_asset_verified": false,
+  "feed_activated": false,
+  "independent_apk_review": "PASS 66/66",
+  "device_tests": "not performed",
+  "lint_warning_note": "The restored pinned toolchain reports 21 direct and 6 offline warnings, including the AndroidGradlePluginVersion notice that Gradle8.14.9 is available. Build pin remains8.13; zero errors. No warning suppression or dependency update was introduced.",
+  "browser_suites": {
+    "checks/volume.cjs": "PASS",
+    "checks/audio.cjs": "PASS",
+    "checks/layers.cjs": "PASS",
+    "checks/score.cjs": "PASS"
+  },
+  "signed_apk_privately_retained": true
+}

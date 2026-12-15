@@ -1,0 +1,59 @@
+{
+  "task": "BB-017",
+  "startedAtUtc": "2026-12-15T13:37:14.394378+00:00",
+  "status": "PASS",
+  "htmlBytes": 49145198,
+  "htmlSha256": "b5653103fb2902ba724c94a61e6ea91976a15d934869c4f883fa83e70957b6f1",
+  "browserExecutable": "official Chrome for Testing",
+  "tests": [
+    {
+      "test": "checks/volume.cjs",
+      "passed": true,
+      "returnCode": 0,
+      "elapsedSeconds": 7.344,
+      "browserPolicyBlocked": false,
+      "passMessages": [
+        "PASS independent volume, real previews, silence at zero, master mute and unchanged pause cursor",
+        "PASS controller and keyboard, interrupted drag, saved levels, unaffected run, menu, battle and boss gains"
+      ]
+    },
+    {
+      "test": "checks/audio.cjs",
+      "passed": true,
+      "returnCode": 0,
+      "elapsedSeconds": 14.161,
+      "browserPolicyBlocked": false,
+      "passMessages": [
+        "PASS touch unlock, persistent mute, Workshop theme and ambience, title output and 19 original effects",
+        "PASS battle loop, pause and resume, distinct collection and delivery, return to menu",
+        "PASS both mission warnings and campaign boss, warning resumed after Android pause event and real draft",
+        "PASS 50 distinct sampled gameplay cues offline, no page errors or HTTP requests"
+      ]
+    },
+    {
+      "test": "checks/layers.cjs",
+      "passed": true,
+      "returnCode": 0,
+      "elapsedSeconds": 12.667,
+      "browserPolicyBlocked": false,
+      "passMessages": [
+        "PASS 32 music, ambience and rage loops with native playback, no stale layers, synchronized after draft and pause",
+        "PASS returning home cancels queued result and restores the regular title volume"
+      ]
+    },
+    {
+      "test": "checks/score.cjs",
+      "passed": true,
+      "returnCode": 0,
+      "elapsedSeconds": 1.489,
+      "browserPolicyBlocked": false,
+      "passMessages": [
+        "PASS 91 score and announcement routes including 22 rivals, 8 boss powers, fallback and 3 synchronized rage layers"
+      ]
+    }
+  ],
+  "profileScope": "Each unchanged test launches and closes its own disposable Playwright browser/context; no owner profile is used.",
+  "scope": "volume/audio/layers use actual Chromium Web Audio and decoded original recordings. score is a browser dispatch fixture using small stand-in buffers and a non-rendering OfflineAudioContext; it is not sound-quality evidence.",
+  "updatedAtUtc": "2026-12-15T13:37:50.113706+00:00",
+  "htmlUnchangedAfterTests": true
+}

@@ -1,5 +1,15 @@
 # Authoritative handoff | OPPS v1.0
 
+## Current BB-017 checkpoint — signed 0.8.6 verified; publication pending
+
+Both fresh 0.8.6/code16 Android release builds and lint passed with zero errors using the original pins (JDK21.0.2, Gradle8.13, AGP8.13.2, API36 rev2, Build Tools35.0.0). Lint reports 21 direct and six offline warnings; the additional version-availability advisory does not change the pinned build. The original Control Test identity signed the direct APK with verified v2/v3 signatures and alignment. Exact artifact: **Bramble-Ball-0.8.6-Control-Test.apk**, **38,298,369 bytes**, SHA-256 **`789e15e3e2ed8cc9a4478eadc71155a6d6ecaca2fce8771f9748f068b2a9746a`**. This exact APK is durably backed up privately.
+
+Independent input review passed37/37 and actual APK review passed66/66. The compiled package/version/permissions, private receiver, Back callback, backup/cleartext flags, bundled HTML and original artwork are verified. Both actual native DEX files exactly equal verified0.8.5; offline remains permissionless without updater assets or installer/network classes. Original0.8.3 policy accepts the exact candidate from13/14/15, ignores16/17, and verifies the full local APK stream with bounded monotonic progress. Fresh focused music regression passes; unchanged broad suites were not repeated. Existing volume/audio/layers/score browser checks all pass on the exact packaged HTML using official Chrome for Testing159.0.8154.59 and disposable profiles. Full decoded combat-mix peak observation is the remaining audio check; physical listening/device/save/failure tests are not claimed.
+
+An authenticated GitHub draft has the exact verified APK attached, correct v0.8.6 tag intent, battle-music-0.8.6 target and prerelease label. It is **not published** and the live feed remains0.8.5/code15. The public0.8.4/0.8.5 releases, asset IDs/digests and tag commits passed37/37 preservation checks. Next: finish the bounded mixed-audio observation, publish this exact staged APK, independently download/verify its public bytes, generate the feed with the existing publisher and activate main last; then verify actual fixed feed and synchronize final memory. Do not rebuild or replace the already verified candidate without a concrete failed gate.
+
+These fresh results supersede previous missing-toolchain/native-build/browser-pending statements below. Historical reports remain provenance; [BB-017 evidence](evidence/BB-017.md) is the current report.
+
 ## Current execution checkpoint — 2026-12-15 BB-017 resumed
 
 The owner explicitly resumed BB-017 compilation, signing, verification and publication. Current remote heads were verified as main `10817f1f232bf74b83c5b0b3c0a1ec370d9c6c17` and active `61fe9470ed45063e91a14f486430403e88326a17`; all required startup memory was read. The provided 0.8.6 source archive exactly matches the retained 38,308,575-byte SHA-256 `54f08144bc892a385cecd8bf60d039179c8a9dd037f93f0c9fb44884bcff8f5a`. ZIP integrity and a fresh assembly pass; both pages are 49,145,198 bytes with SHA-256 `b5653103fb2902ba724c94a61e6ea91976a15d934869c4f883fa83e70957b6f1`. No implementation changes were required.
