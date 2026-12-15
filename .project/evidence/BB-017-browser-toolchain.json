@@ -1,0 +1,19 @@
+{
+  "task": "BB-017",
+  "restoredAtUtc": "2026-12-15T13:36:08.086089+00:00",
+  "source": "Official Chrome for Testing stable metadata and Google distribution",
+  "metadataUrl": "https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json",
+  "metadataSha256": "f0baa00f73f60d541a32089338515f8f39051c8ff39f4a2cdc351888c95bd2a3",
+  "downloadUrl": "https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.59/linux64/chrome-headless-shell-linux64.zip",
+  "version": "159.0.8154.59",
+  "archiveBytes": 131910365,
+  "archiveSha256": "175781202ddace36fc99c5f7ea3d610bb43a6e0bebe318ac61fd4480b0d3f693",
+  "googleStorageMd5Matched": false,
+  "executableSha256": "b133931445d6038cf0a929f82b9b8f10b67904366df54d294c09affcdd0bda61",
+  "versionCommand": "Google Chrome for Testing 159.0.8154.59",
+  "verifiedTls": true,
+  "browserPolicyChanges": false,
+  "tlsVerificationDisabled": false,
+  "priorAttempt": "System launcher had no Chromium binary. The installed Playwright CDN returned HTTP403 Site Unavailable; that CDN was not retried through another transport.",
+  "executableRelativePath": "official-browser/chrome-headless-shell-linux64/chrome-headless-shell"
+}

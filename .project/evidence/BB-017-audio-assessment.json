@@ -1,0 +1,23 @@
+{
+  "task": "BB-017",
+  "status": "COMPLETE_WITH_QUALIFICATION",
+  "browser_suites": "PASS: volume, audio, layers, score",
+  "real_time_observation": {
+    "max_abs_post_compressor": 1.0008583068847656,
+    "peak_dbfs": 0.00745,
+    "full_scale_samples": 1,
+    "fixture": "dense injected Gorruk combat",
+    "coverage": "ScriptProcessor callback continuity not established"
+  },
+  "deterministic_comparison": {
+    "method": "native OfflineAudioContext, identical240 event points, unchanged graph/compressor",
+    "samples_per_variant": 1234800,
+    "prior_peak": 0.9507169127464294,
+    "candidate_peak": 0.9883156418800354,
+    "prior_full_scale_samples": 0,
+    "candidate_full_scale_samples": 0
+  },
+  "disposition": "Retain D-024 gain and compressor settings; no demonstrated audible/material regression from bounded measurements. Continue publication with the qualification preserved. This is not a universal zero-clipping or human-listening claim.",
+  "source_or_apk_changed": false,
+  "physical_device_listening": "not performed"
+}
