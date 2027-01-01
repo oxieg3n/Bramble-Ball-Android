@@ -7,7 +7,7 @@ try {
     $env:BB_STORE_PASS = [Net.NetworkCredential]::new('', $secure).Password
     & .\gradlew.bat --no-daemon --no-configuration-cache --console=plain :app:playUpload
     if ($LASTEXITCODE) { throw 'Release build failed' }
-    $bundle = '..\delivery\Bramble-Ball-0.8.7-17.aab'
+    $bundle = '..\delivery\Bramble-Ball-0.8.8-18.aab'
     & "$env:JAVA_HOME\bin\jarsigner.exe" -verify -strict -keystore $env:BB_UPLOAD_STORE -storepass:env BB_STORE_PASS $bundle bramble-upload
     if ($LASTEXITCODE) { throw 'Upload signature verification failed' }
     Get-FileHash $bundle

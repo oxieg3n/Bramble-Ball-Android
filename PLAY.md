@@ -1,6 +1,6 @@
 # Bramble Ball on Google Play
 
-This branch builds 0.8.7 (17) from the integrated BB-017 game. Google Play handles installation and updates. The former direct channel and its immutable releases are historical. Do not update the feed, publish a GitHub binary or use the old debug guide for this build.
+This branch targets 0.8.8 (18) from the integrated BB-017 game. The BB-018 test report covers 0.8.7 (17) only. Build and verify the new bundle on the signing workstation before upload. Google Play handles installation and updates. The former direct channel and its immutable releases are historical. Do not update the feed, publish a GitHub binary or use the old debug guide for this build.
 
 ## Rebuild on the signing workstation
 
@@ -18,7 +18,7 @@ python -B checks/play.py '..\BrambleBall-Verify\bundletool.jar'
 if ($LASTEXITCODE) { throw 'Bundle checks failed' }
 ```
 
-Only **delivery/Bramble-Ball-0.8.7-17.aab** is the signed upload artifact. The raw Gradle bundle is unsigned. The script uses a private PKCS12 store and Windows DPAPI secret under the current user profile. Use the creating Windows account on the same machine. No credentials are required in Git, command arguments or local.properties. Back up the identity and recoverable password securely outside this tree. The public fingerprint in checks/play.py is the upload certificate. Google Play App Signing signs the installed app with its own key. Record both certificates separately in Console.
+Only **delivery/Bramble-Ball-0.8.8-18.aab** is the signed upload artifact. The raw Gradle bundle is unsigned. The script uses a private PKCS12 store and Windows DPAPI secret under the current user profile. Use the creating Windows account on the same machine. No credentials are required in Git, command arguments or local.properties. Back up the identity and recoverable password securely outside this tree. The public fingerprint in checks/play.py is the upload certificate. Google Play App Signing signs the installed app with its own key. Record both certificates separately in Console.
 
 The script runs **:app:playUpload** with configuration cache disabled. That task regenerates HTML, runs release lint, builds the Play bundle and calls jarsigner with the upload key. Strict verification uses the private trust anchor. checks/play.py independently verifies the upload certificate, signature, bundletool validation, final manifest, DEX, packaged game, offline policy, font notices and absence of native libraries. Use [bundletool 1.18.3](https://github.com/google/bundletool/releases/tag/1.18.3), whose checksum is pinned in that check. A fresh signature can change the file hash. Never reuse a version code already uploaded.
 
@@ -34,7 +34,7 @@ In an export-capable build choose **SAVES → Export** on the home screen. Use a
 
 ## Repeat tests
 
-Run all checks/*.js files with Node. For browser tests use Node 26, Playwright 1.66.1 and Chrome, with CHROME pointing to chrome.exe. Install test dependencies into a separate tools directory and set NODE_PATH to its node_modules. Reassemble an untouched BB-017 **copy** for upgrade.cjs and check the baseline hash in the evidence report.
+Run `node checks/privacy.cjs` from the repository root for the menu regression test. Run all checks/*.js files with Node. For browser tests use Node 26, Playwright 1.66.1 and Chrome, with CHROME pointing to chrome.exe. Install test dependencies into a separate tools directory and set NODE_PATH to its node_modules. Reassemble an untouched BB-017 **copy** for upgrade.cjs and check the baseline hash in the evidence report.
 
 ```powershell
 Get-ChildItem checks/*.js | ForEach-Object {
@@ -50,13 +50,14 @@ node checks/upgrade.cjs '..\BrambleBall-Verify\baseline\Bramble-Ball.html'
 
 Use a fresh disposable emulator, always selecting its exact adb serial. Generate connected-device APK sets from the upload AAB with bundletool build-apks and an explicit disposable non-debug QA key. Use the same QA key for lower-code fixtures. Never omit signing options or use a production key for QA splits. Install with bundletool install-apks or adb install-multiple -r using every generated device split. Verify the actual application label, package, version, permissions and APK signatures. Keep airplane mode on and Wi-Fi off.
 
-1. Seed a legacy-ID isolated fixture with Rig 2 and export. Seed a Play-ID code 16 fixture with Rig 3. Upgrade the latter in place to 17 and check Rig 3.
+1. Seed a legacy-ID isolated fixture with Rig 2 and export. Seed an isolated Play-ID code 17 fixture with Rig 3. Upgrade it in place to 18 and check Rig 3.
 2. Import the Rig 2 export through Android's picker. Check Workshop, start Quick Battle, fire, reload, draft upgrades and background the app. Check the pause screen, audio state and resume.
 3. Finish the match, record banked rewards, terminate only the disposable process and relaunch. Check progress, rig, volumes and absence of any installation prompt. Run a separate internal-track update after enrollment.
+4. From Home in airplane mode, open **PRIVACY**. Scroll to the contact address, close with OK and repeat with Android Back. Check **SAVES** still opens the separate transfer dialog. Confirm both controls work in landscape on a small screen and with a controller.
 
 ## Console handoff
 
-No listing or upload was created. Reconfirm package availability, version codes and app-signing enrollment before the first internal upload. Supply the store listing, support contact, public privacy policy, content rating, audience, ads declaration, app access and Data safety responses. See [Google's Data safety guidance](https://support.google.com/googleplay/android-developer/answer/10787469).
+Use the existing Bramble Ball entry in Powered by Oxieg3n. Confirm version code 18 is unused and verify Play App Signing settings. Check [the public policy](https://games.oxieg3n.com/BrambleBall/privacy) against the offline text in `android/app/src/main/res/values/bramble_privacy.xml`. Supply the store listing, support contact, public privacy policy, content rating, audience, ads declaration, app access and Data safety responses. See [Google's Data safety guidance](https://support.google.com/googleplay/android-developer/answer/10787469).
 
 The build has no accounts, ads, analytics, tracking SDKs, network permissions or in-app purchases. The game processes progress and preferences locally. A user may explicitly copy a save with Android's local document picker. The app performs no transmission to the developer or other services. Proposed Data safety answers are no data collected and none shared. Review against the final listing and any later SDK changes.
 

@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 root = Path(__file__).resolve().parents[1]
-bundle = root / 'delivery/Bramble-Ball-0.8.7-17.aab'
+bundle = root / 'delivery/Bramble-Ball-0.8.8-18.aab'
 bt = Path(sys.argv[1])
 signer = '4777FE3BD79280D143B253E370D45B755327594BB050378CCB45096E4E9A4B3E'
 
@@ -29,7 +29,7 @@ output('java', '-jar', bt, 'validate', '--bundle=' + str(bundle))
 manifest = ET.fromstring(output('java', '-jar', bt, 'dump', 'manifest', '--bundle=' + str(bundle)))
 a = '{http://schemas.android.com/apk/res/android}'
 require(manifest.get('package') == 'com.oxieg3n.brambleball' and
-        manifest.get(a+'versionName') == '0.8.7' and manifest.get(a+'versionCode') == '17',
+        manifest.get(a+'versionName') == '0.8.8' and manifest.get(a+'versionCode') == '18',
         'Package/version mismatch')
 sdk = manifest.find('uses-sdk')
 require(sdk.get(a+'minSdkVersion') == '26' and sdk.get(a+'targetSdkVersion') == '37', 'SDK mismatch')
@@ -56,6 +56,11 @@ with ZipFile(bundle) as archive:
     require(b"connect-src 'none'" in html and b'thornshift.profile.1' in html, 'Missing CSP/save key')
     dex = b''.join(archive.read(n) for n in names if n.endswith('.dex'))
     require(b'https://appassets.androidplatform.net/' in dex and b'thornshiftpause' in dex, 'Host mismatch')
+    require(b"button('PRIVACY'" in html and b"alert('bramble-privacy')" in html
+            and b'bramble-privacy' in dex, 'Missing offline privacy control')
+    resources = archive.read('base/resources.pb')
+    require(b'Bramble Ball Privacy Policy' in resources and b'oxiegen@oxieg3n.com' in resources,
+            'Missing privacy policy or contact')
     # Ignore only the exact embedded license texts. Both OFL copyright
     # notices include the font authors' GitHub project URLs.
     code = html

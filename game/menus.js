@@ -104,8 +104,10 @@ function homeView(){
   const w=min(.328*W,459),x=W-w-37;
   const icons=document.fullscreenEnabled?['help','sound','full']:['help','sound'];
   icons.forEach((name,i)=>icoButton(name,W-65-(icons.length-1-i)*80,505,name==='help'?()=>guide('home'):name==='sound'?toggleSound:fullScreen,32));
-  if(location.origin==='https://appassets.androidplatform.net')
+  if(location.origin==='https://appassets.androidplatform.net'){
+    button('PRIVACY',W-333,106,148,64,()=>alert('bramble-privacy'),'',29);
     button('SAVES',W-174,106,148,64,()=>alert('bramble-saves'),'',29);
+  }
   const gx=bW+68,gw=x-gx-28,cp=checkpoint();
   let on=hit(gx,574,gw,103,openRun,'Gauntlet');
   c.save();c.translate(gx,582);c.rotate(-.033);

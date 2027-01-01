@@ -1,0 +1,10 @@
+{
+  "name": "bramble-ball-privacy",
+  "main": "worker.mjs",
+  "compatibility_date": "2027-01-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {"pattern": "games.oxieg3n.com/BrambleBall/privacy", "zone_name": "oxieg3n.com"}
+  ]
+}

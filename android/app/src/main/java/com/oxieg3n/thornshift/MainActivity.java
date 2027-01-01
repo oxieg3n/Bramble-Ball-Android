@@ -304,7 +304,14 @@ public final class MainActivity extends Activity implements InputManager.InputDe
             @Override public boolean onJsAlert(WebView view, String url, String message,
                                                android.webkit.JsResult result) {
                 result.confirm();
-                if (game == view && ORIGIN.equals(url) && "bramble-saves".equals(message)) {
+                if (game != view || !ORIGIN.equals(url)) return true;
+                if ("bramble-privacy".equals(message)) {
+                    // The native message area scrolls even in landscape. No URL is opened.
+                    new AlertDialog.Builder(MainActivity.this)
+                            .setTitle(R.string.bramble_privacy_title)
+                            .setMessage(R.string.bramble_privacy_body)
+                            .setPositiveButton(android.R.string.ok, null).show();
+                } else if ("bramble-saves".equals(message)) {
                     new AlertDialog.Builder(MainActivity.this)
                             .setTitle("Transfer save")
                             .setMessage("Choose a private folder on this device. Your file includes all rigs, progress and any saved run.")

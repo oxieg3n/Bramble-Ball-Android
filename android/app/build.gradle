@@ -10,8 +10,8 @@ android {
         applicationId 'com.oxieg3n.brambleball'
         minSdk 26
         targetSdk 37
-        versionCode 17
-        versionName '0.8.7'
+        versionCode 18
+        versionName '0.8.8'
     }
     flavorDimensions += 'distribution'
     productFlavors {
@@ -44,7 +44,7 @@ tasks.named('preBuild') { dependsOn(assemblePage) }
 tasks.register('playUpload', Exec) {
     dependsOn 'lintPlayRelease', 'bundlePlayRelease'
     def bundle = layout.buildDirectory.file('outputs/bundle/playRelease/app-play-release.aab')
-    def output = rootProject.file('../delivery/Bramble-Ball-0.8.7-17.aab')
+    def output = rootProject.file('../delivery/Bramble-Ball-0.8.8-18.aab')
     doFirst {
         def store = System.getenv('BB_UPLOAD_STORE')
         if (!store || !System.getenv('BB_STORE_PASS')) {

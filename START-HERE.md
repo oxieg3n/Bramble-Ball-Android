@@ -1,8 +1,12 @@
 # Start here | Bramble Ball | OPPS v1.0
 
+## BB-019 | Google Play privacy update 0.8.8 (18) | 2027-01-01
+
+**Source only.** Home now includes PRIVACY beside SAVES. Build, sign and verify code 18 using [PLAY.md](PLAY.md) before uploading it to the existing Bramble Ball entry for worldwide production review. BB-018 evidence applies only to code 17. Preserve the original installation and the code 16 feed.
+
 ## BB-018 | Google Play candidate 0.8.7 (17) | 2027-01-01
 
-**Current on this branch.** Use the [Play build guide](PLAY.md) and [BB-018 verification](.project/evidence/BB-018.md). The signed bundle was built and tested locally. Owner upload to internal testing is pending. The Play app installs separately. Keep the former installation and saves. A real legacy export requires an original-signer helper. Private audio restoration is required before assembly.
+**Previous candidate.** Use the [Play build guide](PLAY.md) and [BB-018 verification](.project/evidence/BB-018.md). The signed bundle was built and tested locally. Superseded for production by BB-019 because code 17 lacks an in-app privacy policy. The Play app installs separately. Keep the former installation and saves. A real legacy export requires an original-signer helper. Private audio restoration is required before assembly.
 
 The earlier distribution and build instructions below describe historical versions. Preserve the live code 16 feed and releases. Do not publish or activate a GitHub updater for this branch.
 
