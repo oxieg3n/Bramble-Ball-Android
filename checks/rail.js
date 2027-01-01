@@ -45,11 +45,14 @@ test('Knockouts preserve the moving gate and reroute crews during both contracti
   assert.ok(s.supply.z<s.R)
  }
 });
-test('Rotated launcher and Burst use the local aim direction, including at the end stop',()=>{
+test('Rotated launcher and Burst track the off-center ball at the rail end stop',()=>{
  const s=make(),p=s.byId[0];repeat(180,()=>s.slide(p,1));
- s.tickPlayer(p,dt,{aim:0,fire:true,active:true});
- close(s.ball.vx,-16*Math.sin(p.a));close(s.ball.vz,-16*Math.cos(p.a));
- const shot=s.shots[0];close(shot.vx*shot.z,shot.vz*shot.x);
+ Object.assign(s.ball,{x:2,z:1});
+ const dx=s.ball.x-p.x,dz=s.ball.z-p.z,d=Math.hypot(dx,dz);
+ s.tickPlayer(p,dt,{aim:1.5,fire:true,active:true});
+ close(s.ball.vx,16*dx/d);close(s.ball.vz,16*dz/d);
+ const shot=s.shots[0],x=s.ball.x-shot.x,z=s.ball.z-shot.z;
+ close(shot.vx*z,shot.vz*x);assert.ok(shot.vx*x+shot.vz*z>0);
 });
 test('Drums, loaders, reserve and Quick Reload combine with the previous cooldown rules',()=>{
  const g=rig('pulse','drum','drum','loader','loader','reserve','cooler');

@@ -46,7 +46,12 @@ function shopBuy(){
     note='Quick Hands   /   Rank '+p.deck.Quick
   }
   run.shopNote=(id==='box'?'Crate   /   ':'')+note;
-  saveRun();sound('fit')
+  saveRun();cue('shop_buy');
+  const crate=id==='box',delay=crate?.92:.25;
+  if(crate)cue('crate_open',0,1,.22);
+  if(got==='core')cue('core_gain',0,1,delay);
+  if(got==='crew')cue('recruit',0,1,delay);
+  cue('vo_sprocket_buy',0,1,delay+.12)
 }
 // Sprocket's truck. Drawn into a reusable illustration at 2x.
 let truckInk;

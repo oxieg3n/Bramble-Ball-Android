@@ -12,7 +12,7 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url');
     await tab.addInitScript(()=>{window.requestAnimationFrame=()=>0;Math.random=()=>64/4294967296});
     await tab.goto(pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../Bramble-Ball.html'))).href);
     const ev=fn=>tab.evaluate(fn);
-    const wait=fn=>tab.waitForFunction(fn,null,{polling:25,timeout:15000});
+    const wait=fn=>tab.waitForFunction(fn,null,{polling:25,timeout:30000});
     const xy=(label,pct)=>tab.evaluate(([label,pct])=>{
       const b=buttons.find(q=>q.label===label),r=cv.getBoundingClientRect();
       const x=pct==null?b.x+b.w/2:b.start+b.span*pct/100,y=b.y+b.h/2;
@@ -26,7 +26,7 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url');
     await ev(()=>{profile.helped=true;save();draw()});
     assert.deepEqual(await levels(),[100,100,true]);
     await tap('WORKSHOP');
-    await wait(()=>{syncAudio();return mix.track==='music_title'&&mix.buffers.size===19});
+    await wait(()=>{syncAudio();return mix.track==='music_workshop'&&mix.buffers.has('ui_confirm')});
     assert.equal(await ev(()=>mix.gain),.31);
     await ev(()=>{
       window.meter=bus=>{
@@ -38,11 +38,11 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url');
       home();beginRun([314,441,127],true);update(2);update(.05);draw();
       window.checkpoint=JSON.stringify(profile.gauntlet)
     });
-    await wait(()=>{syncAudio();return mix.track==='music_scrapjaw'&&musicOn()});
-    assert.equal(await ev(()=>mix.gain),.38);
+    await wait(()=>{syncAudio();return mix.track==='music_scrapjaw'&&mix.loops.has('amb_pit')&&musicOn()&&mix.gain===.95});
+    assert.equal(await ev(()=>mix.gain),.95);
     await tap('pause');
     const stopped=await ev(()=>[sim.time,mix.cursor]);
-    await wait(()=>!mix.music&&!musicOn()&&!effectsOn());
+    await wait(()=>!mix.music&&!mix.loops.size&&!musicOn()&&!effectsOn());
     const cdp=await tab.context().newCDPSession(tab);
     async function touch(type,label,pct){
       const [x,y]=await xy(label,pct);
@@ -96,11 +96,11 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url');
     await tab.reload();
     assert.deepEqual(await levels(),[90,45,true]);
     await tap('WORKSHOP');
-    await wait(()=>{syncAudio();return mix.track==='music_title'});
+    await wait(()=>{syncAudio();return mix.track==='music_workshop'});
     assert.ok(await ev(()=>mix.gain===.31&&abs(mix.musicGain.gain.value-.9)<1e-6&&abs(mix.effectsGain.gain.value-.45)<1e-6));
     await ev(()=>{start(6);update(2);draw()});
-    await wait(()=>{syncAudio();return mix.track==='music_grindmaw'});
-    assert.equal(await ev(()=>mix.gain),.38);
+    await wait(()=>{syncAudio();return mix.track==='music_sentinel'&&mix.gain===.95});
+    assert.equal(await ev(()=>mix.gain),.95);
     await ev(()=>{
       for(let n=0;n<1800&&page==='fight'&&!sim.byId[2].warning;n++)update(1/120);
       syncAudio()

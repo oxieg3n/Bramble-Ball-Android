@@ -1,8 +1,8 @@
-// Pointer capture permits simultaneous targeting and active-power taps.
+// Pointer capture permits simultaneous movement, FIRE and active-power taps.
 // A draft always clears existing holds so it cannot choose itself.
-let dragging=null,pendingReload=false,trackId=null,aimId=null,aimInput=null,keyHeld=false,pending=false,aim=0;
+let dragging=null,pendingReload=false,fireId=null,keyHeld=false,pending=false;
 let countdown=0,acc=0,effects=[],flash=0,then=0,lastFrame=0,screenAt=0;
-const tracking=()=>keyHeld||trackId!==null||pad.track;
+const tracking=()=>keyHeld||fireId!==null||pad.fire;
 let volumeDrag=null;
 function dragVolume(x){
   const {channel,start,span}=volumeDrag;
@@ -23,7 +23,7 @@ function fullScreen(){
 }
 function resetInput(){
   endVolumeDrag();
-  dragging=null;trackId=aimId=aimInput=null;keyHeld=pending=pendingReload=false;
+  dragging=null;fireId=null;keyHeld=pending=pendingReload=false;
   resetRail();padReset();screenAt=clock
 }
 function handle(e) {
@@ -37,13 +37,11 @@ function handle(e) {
   }
   if(type==='enrage'){
     announce(sim.byId[id].name+' ENRAGED!',1.85);
-    note(138,32,.78,.23,'sawtooth');note(118,24,.62,.16,'triangle',.16)
   }
   if(type==='legend'){
     announce(PitSim.recipes[text][0].toUpperCase()+'!',1.74);
-    sound('draft');return
+    return
   }
-  if(type==='shock'){note(106,24,.35,.13,'sawtooth');}
   if(type==='ko'){
     announce(text.toUpperCase()+' OUT');
     if(!id){
@@ -131,35 +129,20 @@ function update(dt) {
   flash=max(0,flash-dt);
   if(page==='countdown'){
     countdown-=dt;
-    if(countdown<=0){page='fight';sound('fit')}
+    if(countdown<=0)page='fight'
     return
   }
   if(page!=='fight')return;
   acc+=dt;
   while(acc>=1/120&&sim.state==='play'){
-    const b=sim.ball,p=sim.players[0];
-    if(!p.alive){aimInput=null;pending=false;keyHeld=false;trackId=null}
-    if(aimInput){
-      const [wx,wz]=pointAt(aimInput.x,clamp(aimInput.y,camera.cy-203,H-4));
-      aim=clamp(bearingTo(p,wx,wz),-1.5,1.5);
-      let pos=P(b.x,b.z,b.r);
-      if(hypot(aimInput.x-pos[0],aimInput.y-pos[1])<pos[2]*.8)aim=bearingTo(p,b.x,b.z);
-    } else if(pad.aim!==null){
-      // Unproject the stick ray from the moving gate. The camera never orbits.
-      const [sx,sy]=P(p.x,p.z);
-      const [wx,wz]=pointAt(sx+10*sin(pad.aim),sy-10*cos(pad.aim));
-      aim=clamp(bearingTo(p,wx,wz),-1.5,1.5)
-    } else if(tracking()){
-      let lead=.255*hypot(b.x-p.x,p.z-b.z)/31;
-      aim=clamp(p.a?bearingTo(p,b.x+b.vx*lead,b.z+b.vz*lead):
-        atan2(b.x+b.vx*lead,max(.1,p.z-b.z-b.vz*lead)),-1.48,1.48)
-    }
-    sim.step(1/120,{move:railInput(),aim,active:pending,fire:tracking()||!!aimInput||pad.fire,reload:pendingReload});
+    const p=sim.players[0];
+    if(!p.alive){pending=false;keyHeld=false;fireId=null}
+    sim.step(1/120,{move:railInput(),active:pending,fire:tracking(),reload:pendingReload});
     pendingReload=false;
     pending=false;acc-=1/120;
     for(let e of sim.events)handle(e);sim.events.length=0
   }
-  if(sim.state==='draft'){acc=0;go('draft');sound('draft')}
+  if(sim.state==='draft'){acc=0;go('draft');cue('crew_level');cue('vo_level',0,1,.18)}
   else if(sim.state==='win'||sim.state==='loss')resolveMatch()
 }
 function openingWord(){return countdown>1.1?'READY':countdown>.53?'SET':'FIRE!'}
@@ -224,20 +207,18 @@ cv.addEventListener('pointerdown',e=>{
     if(b.act==='volume'){
       volumeDrag={...b,id:e.pointerId};dragVolume(xy.x)
     }else if(b.act==='move'){railPointer=e.pointerId;railTouch=railAxis(xy.x)}
-    else if(b.act==='track'){trackId=e.pointerId}
-    else{sound('tap');b.act()}
-  }else if(page==='fight'||page==='countdown'){
-    aimId=e.pointerId;aimInput=xy
+    else if(b.act==='fire'){fireId=e.pointerId}
+    else menuAction(b)
   }
   lastFrame=-1e6
 });
 cv.addEventListener('pointermove',e=>{
-  const xy=coords(e);if(e.pointerId===aimId)aimInput=xy;
+  const xy=coords(e);
   if(volumeDrag?.id===e.pointerId)dragVolume(xy.x);
   if(e.pointerId===railPointer)railTouch=railAxis(xy.x);
   if(dragging&&e.pointerId===dragging.id)dragging.xy=xy;
   hover=e.pointerType==='mouse'?xy:null;
-  cv.style.cursor=buttons.some(b=>inside(xy,b))?'pointer':page==='fight'?'crosshair':'default'
+  cv.style.cursor=buttons.some(b=>inside(xy,b))?'pointer':'default'
 });
 for(let event of ['pointerup','pointercancel','lostpointercapture']){
   cv.addEventListener(event,e=>{
@@ -256,8 +237,7 @@ for(let event of ['pointerup','pointercancel','lostpointercapture']){
       }
       dragging=null;
     }
-    if(e.pointerId===aimId){aimInput=null;aimId=null}
-    if(e.pointerId===trackId)trackId=null
+    if(e.pointerId===fireId)fireId=null
     if(e.pointerId===railPointer){railPointer=null;railTouch=0}
   })
 }
@@ -282,7 +262,7 @@ window.addEventListener('keydown',e=>{
     if(e.code==='Space'){e.preventDefault();keyHeld=true}
     if(e.code==='KeyE')cast();
     if(e.code==='KeyR')requestReload();
-    if(/^[123]$/.test(e.key))sim.focus=min(sim.players[0].routes.length-1,+e.key-1);
+    if(/^[123]$/.test(e.key))laneOrder(min(sim.players[0].routes.length-1,+e.key-1));
   }
 });
 window.addEventListener('keyup',e=>{if(e.code==='Space')keyHeld=false;railKeys.delete(e.code)});
@@ -290,7 +270,7 @@ function requestReload(){
   const p=sim.players[0];
   if(page==='fight'&&p.alive&&!sim.shrink&&!p.reloadLeft&&p.magazine<p.capacity)pendingReload=true
 }
-function park(){pause();quietAudio();then=0}
+function park(){pause(true);quietAudio();then=0}
 window.addEventListener('blur',park);
 window.addEventListener('thornshiftpause',park);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)park()});

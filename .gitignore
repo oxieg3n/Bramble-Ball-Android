@@ -33,3 +33,13 @@ signing.properties
 .vscode/
 .DS_Store
 Thumbs.db
+
+/.private-assets/
+*.ogg
+*.apks
+*.dpapi
+*.der
+*.crt
+*.save
+*.bramble
+node_modules/

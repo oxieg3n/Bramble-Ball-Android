@@ -15,7 +15,7 @@ function railInput(){
 }
 function bearingTo(p,x,z){
   const dx=x-p.x,dz=z-p.z,s=sin(p.a),k=cos(p.a);
-  return atan2(k*dx-s*dz,max(.02,-s*dx-k*dz))
+  return dx||dz?atan2(k*dx-s*dz,-s*dx-k*dz):0
 }
 // The line shows the gun axis through the playfield, not a predicted bounce.
 // Project its far endpoint on the rim and bracket the gate on that bearing.
@@ -29,7 +29,7 @@ function railSight(sim,p){
   c.save();
   c.setLineDash([7,10]);c.lineDashOffset=clock*60;
   line([start,to],p.reloadLeft?'#ffcb36bb':'#b4fff9ab',2.7);c.setLineDash([]);
-  if((moving||aimInput||pad.aim!==null||abs(p.a)>.001)&&stop>3){
+  if(stop>3){
     const radius=clamp(to[2]*.45,12,23);
     for(let i=0;i<4;i++){
       let a=PI*.5*i+.13;

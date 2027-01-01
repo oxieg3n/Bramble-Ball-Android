@@ -88,21 +88,21 @@ check('A Venom Lobber ignores Scatter, splashes once and leaves a timed poison f
   assert.deepEqual(s.players.map(p=>p.hp),hp);
 });
 
-check('Aimed venom reaches enemies off the ball line and cannot directly harm gates',()=>{
+check('Venom follows the ball despite an off-line enemy and cannot directly harm gates',()=>{
   const {s,p,enemies}=setup({2:'venom'});
   s.ball.x=7;
   const m=place(s,enemies[0],0,p.z-5);
   const hp=s.players.map(p=>p.hp);
-  s.tickPlayer(p,dt,{fire:true});
-  travel(s,s.shots.pop());
-  assert.equal(m.poison,2);
-  near(s.arsenal.pools[0].z,p.z-5);
-  s.minions=[];p.reload[2]=0;
-  s.tickPlayer(p,dt,{fire:true});
-  travel(s,s.shots.pop());
-  near(s.arsenal.pools[1].z,-s.R+.08);
+  s.tickPlayer(p,dt,{aim:0,fire:true});
+  const shell=s.shots.pop(),dx=s.ball.x-shell.x,dz=s.ball.z-shell.z;
+  near(shell.vx*dz,shell.vz*dx);
+  assert.ok(shell.vx*dx+shell.vz*dz>0);
+  travel(s,shell);
+  assert.equal(m.poison,0);near(m.hp,8);
+  assert.equal(s.ball.owner,0);
+  assert.equal(s.stats.hits,1);
+  assert.equal(s.arsenal.pools.length,1);
   assert.deepEqual(s.players.map(p=>p.hp),hp);
-  assert.equal(s.stats.hits,0);
 });
 
 check('Grenade impacts respect overload, hook and sudden-death impulse rules',()=>{
@@ -192,13 +192,18 @@ check('Contraction removes hazards. Save snapshots exclude elemental effects',()
   assert.equal(s.arsenal,null);
 });
 
-check('Combined loadout is deterministic across 30 and 120 Hz stepping',()=>{
+check('Combined loadout is deterministic across 30 and 120 Hz with draft pauses',()=>{
   const run=rate=>{
     const s=new PitSim({stage:1,seed:8167,grid:grid({0:'flame',1:'frost',3:'venom',4:'tesla'})});
-    for(let i=0;i<rate*10;i++){
+    // A draft deliberately discards the remainder of its frame. Compare
+    // equal simulation ticks, and change input at the same tick in each run.
+    for(let tick=0;tick<1200;tick=Math.round(s.time/dt)){
       if(s.state==='draft')s.choose(0);
-      s.step(1/rate,{move:i<5*rate?1:-1,fire:true,aim:.18});
+      assert.equal(s.state,'play');
+      const boundary=tick<600?600:1200;
+      s.step(Math.min(1/rate,(boundary-tick)*dt),{move:tick<600?1:-1,fire:true});
     }
+    near(s.time,10);
     return {ball:s.ball,stats:s.stats,effects:s.arsenal,shots:s.shots}
   };
   assert.deepEqual(run(120),run(30));

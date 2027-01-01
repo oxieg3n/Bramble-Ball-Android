@@ -34,22 +34,27 @@ const url=pathToFileURL(path.resolve(__dirname,'..','Bramble-Ball.html')).href;
     await tab.touchscreen.tap(...xy);
     if(want)assert.equal(await ev('page'),want,name)
   }
-  async function advance(time=900,fire=true){
-    return tab.evaluate(([time,fire])=>{
+  async function advance(time=900,fire=true,stop=''){
+    return tab.evaluate(([time,fire,stop])=>{
       const audio=ac;ac=null;
-      for(let i=0;i<18000;i++){
+      for(let i=0;i<120*901;i++){
         if(page==='draft')selectCard(0);
         if(page==='fight'&&!sim.players[0].alive){finishBots();break}
         if(!['countdown','fight'].includes(page)||sim.time>=time)break;
+        if(stop==='rage'&&sim.byId[2].enraged)break;
         keyHeld=fire;
-        // A held trigger now runs dry during Redline. Cover an incoming
-        // return with the same Burst input the player can tap mid-reload.
-        if(fire&&sim.stage===3&&sim.ball.vz>1&&sim.ball.z>sim.R-5)pending=true;
-        update(1/30)
+        // FIRE follows the ball. Cover a return aimed at our gate with the
+        // ordinary Burst input; the replay has no manual aiming channel.
+        const p=sim.byId[0],b=sim.ball,sx=Math.sin(p.a),sz=Math.cos(p.a);
+        const approach=b.vx*sx+b.vz*sz;
+        const eta=(sim.R-b.x*sx-b.z*sz)/Math.max(.01,approach);
+        const cross=b.x*sz-b.z*sx+eta*(b.vx*sz-b.vz*sx);
+        pending=fire&&b.owner!==0&&approach>3&&eta>0&&eta<.8&&Math.abs(cross)<3.8&&!p.cd;
+        update(1/120)
       }
       ac=audio;draw();
       return page
-    },[time,fire])
+    },[time,fire,stop])
   }
   await load();await shot('cover');
   await tap('Gauntlet','gauntlet');await shot('intro');
@@ -103,8 +108,8 @@ const url=pathToFileURL(path.resolve(__dirname,'..','Bramble-Ball.html')).href;
   await advance(5.9);await shot('raid');
   assert.ok(await ev("sim.byId[2].warning>0&&sim.byId[2].power==='RAID'"));
   await advance(7.25);await shot('raiders');assert.ok(await ev('sim.minions.some(m=>m.raider)'));
-  await advance(56.2);await shot('rage');assert.ok(await ev('sim.byId[2].enraged'));
-  await advance(63.2);await shot('rageRaid');
+  await advance(900,true,'rage');await shot('rage');assert.ok(await ev('sim.byId[2].enraged'));
+  await advance((await ev('sim.time'))+7);await shot('rageRaid');
   assert.equal(await advance(),'end');await shot('result');
   assert.ok(await ev('sim.stats.casts>0'));
   const final=await ev('snapshot(profile)');

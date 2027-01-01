@@ -4,15 +4,28 @@ plugins {
 
 android {
     namespace 'com.oxieg3n.thornshift'
-    compileSdk 36
-    buildToolsVersion '35.0.0'
-
+    compileSdk 37
+    buildToolsVersion '36.0.0'
     defaultConfig {
-        applicationId 'com.oxieg3n.thornshift'
+        applicationId 'com.oxieg3n.brambleball'
         minSdk 26
-        targetSdk 36
-        versionCode 9
-        versionName '0.7.2'
+        targetSdk 37
+        versionCode 17
+        versionName '0.8.7'
+    }
+    flavorDimensions += 'distribution'
+    productFlavors {
+        play {
+            dimension 'distribution'
+        }
+        // Separate, unsigned migration helper. Never use the Play key here.
+        legacyExport {
+            dimension 'distribution'
+            applicationIdSuffix '.controltest'
+        }
+    }
+    buildTypes {
+        release { debuggable false }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -20,13 +33,27 @@ android {
     }
 }
 
-def gamePage = layout.projectDirectory.file('src/main/assets/index.html')
-def checkGame = tasks.register('verifyGamePage') {
-    inputs.file(gamePage)
-    doLast {
-        if (gamePage.asFile.length() == 0) {
-            throw new GradleException('The packaged game page is empty.')
+def assemblePage = tasks.register('assemblePage', Exec) {
+    workingDir rootProject.projectDir.parentFile
+    commandLine providers.environmentVariable('PYTHON').getOrElse('python'), '-B', 'assemble.py'
+}
+tasks.named('preBuild') { dependsOn(assemblePage) }
+
+// Keep the standard unsigned bundle separate from the signed upload artifact.
+// jarsigner writes the manifest first for both streaming and random-access readers.
+tasks.register('playUpload', Exec) {
+    dependsOn 'lintPlayRelease', 'bundlePlayRelease'
+    def bundle = layout.buildDirectory.file('outputs/bundle/playRelease/app-play-release.aab')
+    def output = rootProject.file('../delivery/Bramble-Ball-0.8.7-17.aab')
+    doFirst {
+        def store = System.getenv('BB_UPLOAD_STORE')
+        if (!store || !System.getenv('BB_STORE_PASS')) {
+            throw new GradleException('Use tools/build-play.ps1 with the approved upload key.')
         }
+        output.parentFile.mkdirs()
+        commandLine new File(System.getProperty('java.home'), 'bin/jarsigner'),
+            '-keystore', store, '-storetype', 'PKCS12', '-storepass:env', 'BB_STORE_PASS',
+            '-sigalg', 'SHA256withRSA', '-digestalg', 'SHA-256', '-signedjar', output,
+            bundle.get().asFile, 'bramble-upload'
     }
 }
-tasks.matching { it.name == 'preBuild' }.configureEach { dependsOn(checkGame) }

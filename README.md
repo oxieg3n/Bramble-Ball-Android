@@ -1,5 +1,12 @@
 # Bramble Ball for Android
 
+## BB-018 | Google Play candidate 0.8.7 (17) | 2027-01-01
+
+**Current on this branch.** Use the [Play build guide](PLAY.md) and [BB-018 verification](.project/evidence/BB-018.md). The signed bundle was built and tested locally. Owner upload to internal testing is pending. The Play app installs separately. Keep the former installation and saves. A real legacy export requires an original-signer helper. Private audio restoration is required before assembly.
+
+The earlier distribution and build instructions below describe historical versions. Preserve the live code 16 feed and releases. Do not publish or activate a GitHub updater for this branch.
+
+
 **Latest installable release: [Bramble Ball 0.8.6](https://github.com/oxieg3n/Bramble-Ball-Android/releases/tag/v0.8.6). The automatic-update feed is live.**
 
 **Public source baseline: 0.7.2.** This version adds separate **Music** and **Sound Effects** sliders on the pause screen. Both remember your levels. Battles and bosses have louder music by default. The menu keeps its previous level.

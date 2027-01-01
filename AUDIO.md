@@ -1,5 +1,12 @@
 # Bramble Ball audio
 
+## BB-018 | Google Play candidate 0.8.7 (17) | 2027-01-01
+
+**Current on this branch.** Use the [Play build guide](PLAY.md) and [BB-018 verification](.project/evidence/BB-018.md). The signed bundle was built and tested locally. Owner upload to internal testing is pending. The Play app installs separately. Keep the former installation and saves. A real legacy export requires an original-signer helper. Private audio restoration is required before assembly.
+
+The earlier distribution and build instructions below describe historical versions. Preserve the live code 16 feed and releases. Do not publish or activate a GitHub updater for this branch.
+
+
 The first audio pack consists of 22 recordings supplied as 48 kHz, 16-bit PCM WAV sources. The release uses Ogg Opus copies, preserving stereo on music and results and mono on positional effects. The assembler embeds the compressed bytes directly in the HTML document. Playback requires a first tap or keypress. It makes no external requests.
 
 The 0.7.0 arsenal reuses the 22 original recordings with pitch changes and short synthesized accents. Arc Coil, Flame Jet, poison impacts, crate pickup and delivery have their own mixes. Stereo placement follows world X in the fixed view. The supply delivery cue is separate from crystal banking.

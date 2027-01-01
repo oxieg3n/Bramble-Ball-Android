@@ -1,5 +1,12 @@
 # Current state | 2026-12-15
 
+## BB-018 | Google Play candidate 0.8.7 (17) | 2027-01-01
+
+**Current on this branch.** Use the [Play build guide](../PLAY.md) and [BB-018 verification](../.project/evidence/BB-018.md). The signed bundle was built and tested locally. Owner upload to internal testing is pending. The Play app installs separately. Keep the former installation and saves. A real legacy export requires an original-signer helper. Private audio restoration is required before assembly.
+
+The earlier distribution and build instructions below describe historical versions. Preserve the live code 16 feed and releases. Do not publish or activate a GitHub updater for this branch.
+
+
 ## Current — BB-017 complete: 0.8.6/code 16 published and updater live
 
 **Install/update now:** fully close and reopen the installed Control Test game while online, accept Android installation confirmation, and reopen if needed. The Ready screen identifies **Bramble Ball 0.8.6**. Keep the existing installation and app data. [APK](https://github.com/oxieg3n/Bramble-Ball-Android/releases/download/v0.8.6/Bramble-Ball-0.8.6-Control-Test.apk) · [Release](https://github.com/oxieg3n/Bramble-Ball-Android/releases/tag/v0.8.6).

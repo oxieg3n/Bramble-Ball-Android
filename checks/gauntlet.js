@@ -35,7 +35,7 @@ check('Quick matches ignore stage perks. Stage one retains normal arena physics'
   }
   const quick=make(0),g=make(1);
   for(let i=0;i<320;i++){
-    const input={aim:.13,fire:true};
+    const input={move:.13,fire:true};
     quick.step(DT,input);
     g.step(DT,input);
   }
@@ -185,22 +185,26 @@ check('Grindmaw alternates two fully telegraphed powers, doubles raids and stren
   assert.equal(human(s).xp,0);
 });
 
-// Public input replay. Uses the actual stock rig and TRACK formula. This
+// Public input replay. Uses the actual stock rig, FIRE and defensive Burst. This
 // test never sets HP, XP, score, cards, minion stats, timing or boss phase.
-check('Rig 1 clears all three stages without a heal, perk, or injected reward',()=>{
+check('Rig 1 uses FIRE and defensive Burst to clear three stages without a heal, perk, or injected reward',()=>{
   let carry=null;
-  // TRACK replay against mobile rivals, with automatic reloads and no active power.
+  // Keep the original seeds. FIRE tracks the ball automatically; the collector
+  // stays in place and Burst is pressed only for an incoming shot at its gate.
   const seeds=[4,2,33], powers=[], phases=[];
   for(let stage=1;stage<=3;stage++) {
     const s=make(stage,{mode:'arena',seed:seeds[stage-1],carry});
     s.focus=1;
     if (carry) assert.deepEqual(s.crewState(),carry);
     const p=human(s), before=p.xp;
-    let spent=0,banked=0,refills=0;
+    let spent=0,banked=0,refills=0,casts=0;
     for(let frame=0;frame<120*300 && s.state==='play';frame++) {
-      const b=s.ball,t=.255*Math.hypot(b.x,p.z-b.z)/31;
-      const aim=Math.max(-1.48,Math.min(1.48,Math.atan2(b.x+b.vx*t,Math.max(.1,p.z-b.z-b.vz*t))));
-      s.step(DT,{aim,fire:true});
+      const b=s.ball,sx=Math.sin(p.a),sz=Math.cos(p.a);
+      const approach=b.vx*sx+b.vz*sz;
+      const eta=(s.R-b.x*sx-b.z*sz)/Math.max(.01,approach);
+      const cross=b.x*sz-b.z*sx+eta*(b.vx*sz-b.vz*sx);
+      const active=b.owner!==0 && approach>3 && eta>0 && eta<.8 && Math.abs(cross)<3.8;
+      s.step(DT,{fire:true,active});
       if(s.state==='draft') {
         spent+=p.need;
         assert.ok(s.choose(0));
@@ -208,6 +212,7 @@ check('Rig 1 clears all three stages without a heal, perk, or injected reward',(
       for(const e of s.events) {
         if(e.type==='deposit' && e.id===0)banked+=Number(e.text);
         if(e.type==='reloadend' && e.id===0)refills++;
+        if(e.type==='active' && e.id===0)casts++;
         if(e.type==='special')powers.push(e.text);
         if(e.type==='enrage')phases.push(e.id);
       }
@@ -215,6 +220,7 @@ check('Rig 1 clears all three stages without a heal, perk, or injected reward',(
     }
     assert.equal(s.state,'win');
     assert.ok(refills>0);
+    assert.ok(casts>0);
     assert.ok(p.alive && p.hp>0);
     assert.equal(s.players.filter(q=>q.alive).length,1);
     assert.equal(s.stats.crystals,banked);
@@ -222,7 +228,7 @@ check('Rig 1 clears all three stages without a heal, perk, or injected reward',(
     carry=clone(s.crewState());
     assert.ok(carry.level>1 && carry.evolved.includes('Brute'));
     console.log('Stage',stage,'seed',s.seed,'time',s.time.toFixed(1),'HP',carry.hp,
-      'level',carry.level,'banked',banked,'permanent orcs',carry.roster.length);
+      'level',carry.level,'banked',banked,'permanent orcs',carry.roster.length,'Bursts',casts);
   }
   assert.deepEqual(powers.slice(0,2),['REDLINE','RAID']);
   assert.deepEqual(phases,[2]);

@@ -69,7 +69,9 @@ function gauntletView(){
   for(let i=0;i<3;i++){
     const x=33+i*(w+gap),z=actPage*3+i+1;
     const cx=x+w*.5,t=fights[z-1][3],done=run&&z<r.stage;
-    button('ACT '+(i+1)+'    /    '+chapters[i],x,126,w,54,()=>{actPage=i},i===actPage?gold:'',26);
+    button('ACT '+(i+1)+'    /    '+chapters[i],x,126,w,54,()=>{
+      if(actPage!==i){actPage=i;cue('page_turn')}
+    },i===actPage?gold:'',26);
     panel(x+3,205,w,327,ink,ink,12,5);panel(x,198,w,326,ivory,ink,12,5);
     roundPoster(z,x+5,203,w-10,194);
     slab(x+12,214,130,35,ink,ink,8,2,2,false);
@@ -120,7 +122,7 @@ function pitView(){
   txt(r.mount?'MOUNT   /   '+kit[r.mount.id][0].toUpperCase():'STACKS FOR THIS RUN',R+rw,158,22,muted,'right','d',rw*.46);
   pitPerks.forEach(([id,name,body,art,color,cap],i)=>{
     const y=197+126*i,on=pitPick===i,n=r.perks[id],full=n>=cap;
-    const over=hit(R,y,rw,110,()=>{pitPick=i;saveRun();sound('fit')},name);
+    const over=hit(R,y,rw,110,()=>{pitPick=i;saveRun();cue('ui_confirm')},name);
     slab(R,y,rw,110,on?ivory:over?'#354673':'#202946',ink,18,4,4,false);
     poly([[R+18,y],[R+110,y],[R+90,y+110],[R,y+110],[R,y+18]],color,ink,4);
     if(i===1)c.drawImage(unitArt(art,p.evolved.includes('Dart'),mint),R+7,y+8,90,90);
@@ -132,7 +134,7 @@ function pitView(){
   });
   txt('HP  '+p.hp+'/'+p.maxHp+(r.heal?'   (+'+r.heal+' REPAIRED)':p.hp===p.maxHp?'   (FULL)':'')+'     /     CREW LV '+p.level,x+2,609,27,mint,'left','d',w-3);
   txt(!saved?'Session only. Storage unavailable.':r.scrap+' scrap    •    '+r.xp+' rank XP    •    '+r.legends+(r.legends===1?' legend':' legends'),x+2,654,21,muted,'left','p',w);
-  button(saved?'SAVE & EXIT':'HOME',R,592,rw*.34,84,home,'',27);
+  button(saved?'SAVE & EXIT':'HOME',R,592,rw*.34,84,saveExit,'',27);
   button(boss?'FACE '+roundNames[zone-1]:'FIGHT ROUND '+r.stage,R+rw*.34+15,592,rw*.66-15,84,takePerk,boss?gold:mint,36)
 }
 function relicView(){
@@ -142,7 +144,7 @@ function relicView(){
   txt('+100 SCRAP   /   +25 RANK XP   /   +1 CORE',W-36,77,22,mint,'right','d',W*.48);
   offers().forEach(([id,title,body,art],i)=>{
     const x=34+(w+21)*i,y=150,cx=x+w*.5,col=[mint,gold,violet][i],sel=i===relicPick,n=run.relics[id]||0;
-    const over=hit(x,y,w,405,()=>{relicPick=i;saveRun();sound('fit')},title);
+    const over=hit(x,y,w,405,()=>{relicPick=i;saveRun();cue('ui_confirm')},title);
     panel(x+3,y+5,w,405,ink,ink,14,6);
     panel(x,y,w,405,sel?ivory:over?'#354675':'#1f2345',sel?col:ink,14,5);
     const zone=[[x+9,y+23],[x+23,y+9],[x+w-9,y+9],[x+w-9,y+176],[x+9,y+195]];
@@ -190,5 +192,5 @@ function bookView(){
   if(!names.length)txt('Buy cores from the merchant or win them from bosses.',36,643,21,muted,'left','p',rw);
   else {txt('RELICS    '+names.slice(0,5).join('  •  '),36,632,21,mint,'left','d',rw);
     if(names.length>5)txt(names.slice(5).join('  •  '),36,660,21,mint,'left','d',rw)}
-  button(bookPage?'PREVIOUS   2 / 2':'NEXT   1 / 2',W-326,593,291,79,()=>{bookPage=1-bookPage},gold,30)
+  button(bookPage?'PREVIOUS   2 / 2':'NEXT   1 / 2',W-326,593,291,79,()=>{bookPage=1-bookPage;cue('page_turn')},gold,30)
 }

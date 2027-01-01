@@ -1,12 +1,14 @@
-// All recordings live inside the game page. Only a user gesture starts Web Audio.
-// Keep a single decoded music bed and short effects. Only preferences enter a save.
-const musicLevels={menu:.31,battle:.38,duck:.105};
+// All recordings live inside the game page. Only player input starts Web Audio.
+// Long tracks are decoded on demand. Only preferences enter a save.
+// BB-017: 2.5x battle ceiling; retain menu and warning/result duck levels.
+const musicLevels={menu:.31,battle:.95,duck:.105,rage:.5875,rageDuck:.065};
 let ac=null;
 const mix={
   context:null, master:null, music:null, track:'', loading:'', cached:null, cursor:0,
   target:'', parked:true, buffers:new Map(), pending:new Map(), live:new Set(),
   recent:new Map(), failed:new Set(), warning:null, warningBoss:null, resultUntil:0,
-  blockAt:-1, blockSim:null, pitchIndex:0, notes:new Set(),
+  pitchIndex:0, notes:new Set(), serial:0, warming:new Map(), loops:new Map(),
+  savedBattle:null, savedTrack:'', loopData:new Map(), scene:'', round:null,
   musicGain:null, effectsGain:null, preview:null
 };
 // These optional settings must leave old profiles unchanged until adjusted.
@@ -58,7 +60,7 @@ function previewVolume(channel){
 }
 // Gain, minimum interval (seconds), priority. A payoff or warning can take a
 // voice from a crowd effect. Extra orc hits never evict a player cue.
-const soundProfile={
+const primaryEffects={
   shot_pulse:[.63,.084,2], active_burst:[.71,.15,4], spike_hit:[.65,.064,3],
   spike_rail:[.47,.082,3], shield_block:[.78,.08,4], goal_enemy:[.91,.12,5],
   goal_home:[.82,.12,5], rig_ko:[.65,.16,5], orc_hit:[.70,.105,1],
@@ -66,6 +68,30 @@ const soundProfile={
   crystal_bank:[.61,.135,4], crew_level:[.95,.24,5], boss_warning:[.54,0,6],
   ui_tap:[1.85,.035,3], ui_confirm:[1.68,.055,4], win:[.79,.4,5], loss:[.78,.4,5]
 };
+const soundProfile={...primaryEffects};
+const spoken=id=>id.startsWith('vo_')||id.startsWith('rival_')&&id!=='rival_return';
+const payoff=new Set(['win','loss','round_clear','boss_fall','mission_clear','mission_missed',
+  'sprint_clear','endless_record','endless_start','crown','rival_return','boss_intro']);
+for(const name of Object.keys(recordings)){
+  if(name in soundProfile||/^(music_|rage_|amb_)/.test(name))continue;
+  soundProfile[name]=spoken(name)?[.83,.18,5]:name.endsWith('_warn')?[.58,0,7]:
+    name.endsWith('_cast')?[.57,.1,6]:payoff.has(name)?[.65,.35,5]:[.45,.14,3]
+}
+Object.assign(soundProfile,{
+  shot_repeater:[.39,.07,2],shot_hammer:[.56,.15,3],shot_sentry:[.26,.15,1],
+  ammo_scatter:[.27,.18,1],ammo_piercer:[.24,.18,1],orc_spawn:[.23,.45,1],
+  orc_hit:[.35,.12,1],orc_down:[.45,.16,1],crystal_drop:[.39,.16,1],
+  melee:[.26,.25,1],armor_hit:[.27,.24,1],chain_arc:[.32,.22,2],wisp_bolt:[.2,.22,1],
+  mech_bolt:[.22,.22,1],bot_step:[.24,.4,1],poison:[.32,.32,1],blast_core:[.34,.32,2],
+  spike_orc:[.28,.15,1],crystal_spill:[.3,.3,2],spike_danger:[.52,.3,6],
+  crystal_steal:[.38,.25,2],active_denied:[.54,.4,3],count_tick:[.44,0,4],
+  boss_rage:[.66,.25,6],pause:[.53,0,5],resume:[.51,0,5],lane_order:[.52,.15,3],
+  // These masters have much lower peaks than their neighboring cues.
+  // Compensate here so the source files and effect slider are unchanged.
+  mission_clear:[7.5,.35,5],mount_remove:[4,.14,3],recruit:[1.85,.14,3],
+  duel_start:[1.65,.14,4],legend_offer:[1.2,.14,4],
+  redline_warn:[1.15,0,7],cleave_warn:[.95,0,7],surge_warn:[.9,0,7],hive_warn:[.9,0,7]
+});
 const cueNames={fit:'ui_confirm',tap:'ui_tap',draft:'crew_level',shot:'shot_pulse',
   bounce:'spike_rail',deposit:'crystal_bank',active:'active_burst'};
 // A task boundary lets the WebView paint or process a touch between batches.
@@ -101,21 +127,30 @@ function decodingFailed(name){
   mix.failed.add(name);
   console.warn('Could not decode bundled audio',name)
 }
+// Short cues share one request per id. A late decode cannot play a stale
+// warning or a tap from a screen the player already left.
+function warmEffect(name){
+  if(mix.buffers.has(name)||mix.failed.has(name))return;
+  if(mix.warming.has(name))return mix.warming.get(name);
+  const promise=decodeRecording(name).then(buffer=>{
+    mix.buffers.set(name,buffer);
+    const req=mix.pending.get(name);
+    if(!req||!ac||mix.parked)return;
+    const delay=req.at-ac.currentTime;
+    if(delay>-(spoken(name)?.55:.3)&&sameScene(req))playEffect(name,req.x,req.scale,req.rate,0,max(0,delay))
+  }).catch(()=>decodingFailed(name)).finally(()=>{
+    mix.warming.delete(name);mix.pending.delete(name)
+  });
+  mix.warming.set(name,promise);
+  return promise
+}
 async function loadEffects(){
-  // Put taps and the first volley ahead of result sounds. Keep the
-  // gesture synchronous for unlocking audio, then yield every four cues.
-  const first=['ui_tap','ui_confirm','shot_pulse','boss_warning'];
-  const names=first.concat(Object.keys(soundProfile).filter(name=>!first.includes(name)));
-  for(let i=0;i<names.length;i++){
-    if(i&&i%4===0)await audioYield();
-    const name=names[i];
-    decodeRecording(name).then(buffer=>{
-      mix.buffers.set(name,buffer);
-      const request=mix.pending.get(name);
-      mix.pending.delete(name);
-      if(request&&performance.now()-request.time<300&&name!=='boss_warning')
-        sound(name,...request.args)
-    }).catch(()=>decodingFailed(name))
+  const first=['ui_tap','ui_confirm','count_tick','vo_ready','pause','vo_set','vo_fire','fight_start'];
+  const names=[...new Set([...first,...Object.keys(primaryEffects),
+    ...Object.keys(soundProfile).filter(n=>n.endsWith('_warn')),'gravity_hold','spike_roll'])];
+  for(let i=0;i<names.length;i+=4){
+    await Promise.all(names.slice(i,i+4).map(warmEffect));
+    await audioYield()
   }
 }
 function enableAudio(){
@@ -155,7 +190,7 @@ function clearVoices(){
 function stopMusic(remember=false){
   if(mix.music){
     const node=mix.music,t=mix.context.currentTime;
-    if(remember)mix.cursor=(t-mix.since)%node.buffer.duration;
+    if(remember){mix.cursor=(t-mix.since)%node.buffer.duration;mix.savedTrack=mix.track}
     mix.volume.gain.cancelScheduledValues(t);
     mix.volume.gain.setTargetAtTime(0,t,.018);
     node.stop(t+.08);
@@ -166,7 +201,7 @@ function stopMusic(remember=false){
 }
 function quietAudio(){
   mix.parked=true;
-  clearVoices();stopMusic(true);
+  clearVoices();stopMusic(true);stopLoops();
   if(ac)ac.suspend().catch(()=>{})
 }
 function toggleSound(){
@@ -174,17 +209,48 @@ function toggleSound(){
   if(profile.sound){enableAudio();sound('fit')}
   else quietAudio()
 }
-function sound(id,x=0,scale=1,rate=1,offset=0){
+function sameScene(item){
+  return item.sim===sim&&(item.page===page||(item.page==='countdown'&&page==='fight')||
+    (item.name==='boss_fall'&&['relic','end'].includes(page)))
+}
+function stopCue(name){
+  mix.pending.delete(name);
+  for(const v of mix.live)if(v.name===name)stopVoice(v)
+}
+function cue(name,x=0,scale=1,delay=0,rate=1){
+  return sound(name,x,scale,rate,0,delay)
+}
+function sound(id,x=0,scale=1,rate=1,offset=0,delay=0){
+  mix.serial++;
   if(!ac||mix.parked||!profile.sound)return;
   const name=cueNames[id]||id;
-  if(!soundProfile[name])return;
-  const buffer=mix.buffers.get(name);
-  if(!buffer){
-    if(!mix.failed.has(name))mix.pending.set(name,{time:performance.now(),args:[x,scale,rate,offset]});
+  if(!Object.prototype.hasOwnProperty.call(soundProfile,name)||mix.failed.has(name))return;
+  if(!mix.buffers.has(name)){
+    const prior=mix.pending.get(name);
+    if(!prior||!sameScene(prior))mix.pending.set(name,{name,page,sim,x,scale,rate,at:ac.currentTime+delay});
+    warmEffect(name);
     return
   }
-  const [gain,gap,priority]=soundProfile[name],t=ac.currentTime;
-  if(t-(mix.recent.get(name)??-10)<gap||offset>=buffer.duration)return;
+  return playEffect(name,x,scale,rate,offset,delay)
+}
+function linePriority(name){
+  if(name==='vo_haul'||name==='vo_wave')return 1;
+  if(name.endsWith('_rage')||name==='vo_legend'||name==='vo_crown')return 4;
+  return 3
+}
+function playEffect(name,x,scale,rate,offset,delay){
+  const buffer=mix.buffers.get(name);
+  const [gain,gap,priority]=soundProfile[name],t=ac.currentTime,start=t+delay;
+  if(start-(mix.recent.get(name)??-10)<gap||offset>=buffer.duration)return;
+  const speech=spoken(name);
+  if(speech){
+    if(mix.warning&&linePriority(name)<4)return;
+    for(const v of mix.live)if(v.speech&&v.until>start){
+      if(sameScene(v)&&linePriority(v.name)>linePriority(name))return;
+      if(v.start<start&&v.until<=start+.08)continue;
+      stopVoice(v)
+    }
+  }
   if(mix.live.size>=14){
     let oldest;
     for(const v of mix.live)if(!oldest||v.priority<oldest.priority)oldest=v;
@@ -192,28 +258,39 @@ function sound(id,x=0,scale=1,rate=1,offset=0){
     stopVoice(oldest)
   }
   const node=ac.createBufferSource(),amp=ac.createGain();
-  node.buffer=buffer;node.loop=false;
-  // Deterministic pitch rotation never consumes a simulation or UI seed.
-  if(['shot_pulse','spike_hit','orc_hit','orc_down','crystal_drop'].includes(name))
+  node.buffer=buffer;
+  // Pitch rotation never consumes a simulation or UI seed.
+  if(['shot_pulse','shot_repeater','spike_hit','orc_hit','orc_down','crystal_drop'].includes(name))
     rate*=[1,.968,1.032,1.013,.983][mix.pitchIndex++%5];
   node.playbackRate.value=rate;
   amp.gain.value=gain*scale;
   node.connect(amp);
+  let pan;
   if(x&&ac.createStereoPanner&&buffer.numberOfChannels===1){
-    const pan=ac.createStereoPanner();
+    pan=ac.createStereoPanner();
     pan.pan.value=clamp(x/15,-.72,.72);
     amp.connect(pan);pan.connect(mix.effectsGain)
   }else amp.connect(mix.effectsGain);
-  const voice={node,name,priority};
+  const voice={node,name,priority,speech,page,sim,start,until:start+(buffer.duration-offset)/rate};
   mix.live.add(voice);
-  node.onended=()=>{mix.live.delete(voice);node.disconnect();amp.disconnect()};
-  mix.recent.set(name,t);node.start(t,offset);
-  if(name==='win'||name==='loss')mix.resultUntil=t+buffer.duration;
+  node.onended=()=>{mix.live.delete(voice);node.disconnect();amp.disconnect();pan?.disconnect()};
+  mix.recent.set(name,start);node.start(start,offset);
+  if(payoff.has(name))mix.resultUntil=max(mix.resultUntil,voice.until);
   return voice
 }
 function playTrack(name){
   if(name!==mix.target){
-    stopMusic();mix.target=name;
+    // Draft music has its own loop. Preserve the exact interrupted battle
+    // position and its decoded buffer for immediate return after a pick.
+    if(page==='draft'&&mix.music&&mix.track===battleTrack()){
+      mix.savedBattle={sim,cache:mix.cached,cursor:(ac.currentTime-mix.since)%mix.music.buffer.duration}
+    }
+    const resume=(!mix.target&&mix.savedTrack===name)?mix.cursor:0;
+    stopMusic();mix.target=name;mix.cursor=resume;mix.savedTrack='';
+    if(mix.savedBattle?.sim===sim&&mix.savedBattle.cache.name===name){
+      mix.cached=mix.savedBattle.cache;mix.cursor=mix.savedBattle.cursor
+    }
+    if(page!=='draft')mix.savedBattle=null;
     if(mix.cached?.name!==name)mix.cached=null
   }
   if(mix.music||mix.loading||mix.failed.has(name))return;
@@ -234,45 +311,8 @@ function playTrack(name){
   mix.since=ac.currentTime-mix.cursor;mix.gain=-1;
   src.start(0,mix.cursor);mix.cursor=0
 }
-function syncAudio(){
-  if(mix.preview&&page!=='pause')stopVolumePreview();
-  if(!ac||mix.parked||!profile.sound)return;
-  const playing=['countdown','fight','draft'].includes(page);
-  const paused=page==='pause'||page==='leave'||(page==='army'&&armyFrom==='pause')||
-    (page==='book'&&bookFrom==='pause')||(page==='guide'&&helpFrom==='pause');
-  const boss=playing&&sim.byId[2]?.boss&&sim.byId[2];
-  const warning=page==='fight'&&boss?.alive&&boss.warning>0&&sim.players[0].alive;
-  if(mix.warningBoss&&(!warning||mix.warningBoss!==boss)){
-    stopVoice(mix.warning);mix.warning=mix.warningBoss=null
-  }
-  if(warning&&!mix.warningBoss&&mix.buffers.has('boss_warning')){
-    mix.warning=sound('boss_warning',0,1,1,max(0,1.5-boss.warning));
-    if(mix.warning)mix.warningBoss=boss
-  }
-  if(paused){
-    if(mix.music||mix.target)stopMusic(true);
-    for(const osc of mix.notes)osc.stop();
-    mix.notes.clear();
-    for(const v of mix.live)if(!v.name.startsWith('ui_'))stopVoice(v);
-    return
-  }
-  if(playing&&mix.resultUntil){
-    mix.resultUntil=0;
-    for(const v of mix.live)if(v.name==='win'||v.name==='loss')stopVoice(v)
-  }
-  const name=playing?(boss?'music_grindmaw':'music_scrapjaw'):'music_title';
-  if(!mix.target&&mix.cached?.name===name)mix.target=name;
-  playTrack(name);
-  if(mix.music){
-    const duck=page==='draft'||warning||ac.currentTime<mix.resultUntil;
-    const gain=duck ? musicLevels.duck : playing ? musicLevels.battle : musicLevels.menu;
-    if(gain!==mix.gain){
-      mix.volume.gain.setTargetAtTime(gain,ac.currentTime,gain<.2?.055:.18);
-      mix.gain=gain
-    }
-  }
-}
-// Extra short synthesized accents cover mechanics outside the P1 pack.
+
+// Short synthesized accents distinguish reloads and elemental gear.
 function note(a,b,t,vol,type='sine',delay=0){
   if(!ac||mix.parked||!profile.sound)return;
   const osc=ac.createOscillator(),env=ac.createGain(),now=ac.currentTime+delay;
@@ -282,40 +322,4 @@ function note(a,b,t,vol,type='sine',delay=0){
   mix.notes.add(osc);
   osc.onended=()=>{mix.notes.delete(osc);osc.disconnect();env.disconnect()};
   osc.connect(env);env.connect(mix.effectsGain);osc.start(now);osc.stop(now+t+.01)
-}
-function combatAudio(e){
-  const {type,x,id,text}=e,own=id===0;
-  switch(type){
-    case 'shot':
-      if(text==='tesla'){sound('spike_hit',x,.58,1.7);note(1250,89,.155,.047,'sawtooth')}
-      else if(text==='flame'){sound('active_burst',x,.38,1.6);note(151,34,.2,.045,'triangle')}
-      else if(text==='venom'){sound('shot_pulse',x,1,.57);note(108,44,.17,.12,'triangle')}
-      else sound('shot_pulse',x,own?1:.22,text==='frost'?1.54:own?1:.86);
-      return true;
-    case 'acid':sound('orc_hit',x,.66,.64);note(230,68,.26,.043,'triangle');return true;
-    case 'crate':sound('ui_tap',x,.66,.65);return true;
-    case 'resupply':sound('ui_confirm',x,1.15,1.36);note(264,719,.16,.074,'triangle');return false;
-    case 'spikehit':sound('spike_hit',x,own?1:.54);return true;
-    case 'orchit':sound('orc_hit',x,own?1:.56);return true;
-    case 'crystaldrop':sound('crystal_drop',x);return true;
-    case 'crystalpickup':if(own)sound('crystal_pickup',x);return true;
-    case 'reloadstart':sound('ui_tap',0,1.3,.52);note(220,54,.21,.15,'triangle');return true;
-    case 'reloadend':sound('ui_confirm',0,1.2,.84);note(215,540,.14,.11,'triangle');return true;
-    case 'kill':sound('orc_down',x,own?1:.62);break;
-    case 'goal':sound(own?'goal_home':'goal_enemy',x);break;
-    case 'ko':sound('rig_ko',x);break;
-    case 'block':
-      mix.blockAt=sim.time;mix.blockSim=sim;
-      sound('shield_block',x,own?1:.75);break;
-    case 'bounce':
-      if(mix.blockSim!==sim||sim.time!==mix.blockAt)sound('spike_rail',x);
-      break;
-    case 'deposit':if(own)sound('crystal_bank');break;
-    case 'active':
-      if(text==='Burst')sound('active_burst',x,own?1:.5);
-      else note(180,680,.38,.09,'triangle');
-      break;
-    case 'special':note(205,58,.3,.12,'triangle');break
-  }
-  return false
 }

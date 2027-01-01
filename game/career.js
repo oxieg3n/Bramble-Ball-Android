@@ -23,7 +23,7 @@ const kit={
   standard:['Solid',1,0,'Full impact on a single target.'],
   split:['Scatter',2,60,'Fire three lighter shots in a fan.'],
   pierce:['Piercer',4,90,'Pass through the first enemy orc.'],
-  burst:['Burst',1,0,'Launch a nearby spike along your aim.'],
+  burst:['Burst',1,0,'Push a nearby ball away from your collector.'],
   repair:['Repair',3,70,'Recover 1 HP and restore the crew.'],
   haste:['Haste',2,55,'Double your fire rate for 3 seconds.'],
   quick:['Quick Reload',1,30,'Fill the magazine instantly, even mid-reload. Base cooldown 13s.'],
@@ -134,14 +134,14 @@ function item(){return tab?profile[fields[tab]]:profile.grid[slot]}
 function selectRig(i){
   if(i===profile.rig)return;
   save();profile.rig=i;Object.assign(profile,copyRig(profile.rigs[i]));
-  undoGrid=null;slot=2;partPick=profile.grid[slot]||'pulse';placingPart=false;save();sound('fit')
+  undoGrid=null;slot=2;partPick=profile.grid[slot]||'pulse';placingPart=false;save();cue('ui_confirm')
 }
 function changeGrid(newGrid,j,undo=true){
   const reason=validateGrid(newGrid,profile.xp);
   if(reason)return tip(reason);
   if(undo)undoGrid=[...profile.grid];
   profile.grid=newGrid;slot=j;placingPart=false;if(newGrid[j])partPick=newGrid[j];
-  save();sound('fit')
+  save();cue(undo&&newGrid[j]?'mount_fit':'mount_remove')
 }
 function swapCells(i,j){
   if(i===j)return;
@@ -170,9 +170,12 @@ function equip(id,j=slot,fromDrag=false) {
     if(profile.points<cost)return tip('Earn '+(cost-profile.points)+' more scrap');
     profile.points-=cost;profile.owned.push(id)
   }
-  if(tab){profile[fields[tab]]=id;save();sound('fit')}
+  if(tab){profile[fields[tab]]=id;save();cue('ui_confirm')}
   else if(load[j]!==profile.grid[j])changeGrid(load,j);
-  if(!own)tip(name+' unlocked and fitted')
+  if(!own){
+    tip(name+' unlocked and fitted',false);
+    cue('scrap_spend',0,1,.2);cue('unlock',0,.8,.55)
+  }
 }
 function complete(champion=false){
   if(result)return;
@@ -187,41 +190,73 @@ function complete(champion=false){
   profile.points+=scrap;profile.xp+=xp;profile.games++;if(win)profile.wins++;
   if(first)profile.done.push(mission);
   result={win,success,first,scrap,xp,award,old,rank:rank()};
-  if(!run)save();
-  sound(win?'win':'loss')
+  if(!run)save()
 }
 let profile=read(),result=null,mission=-1,selected=0,slot=2,tab=0;
 let partPick=profile.grid[slot]||'pulse',placingPart=false,undoGrid=null,preview=false,armyFrom='home',branchPick=profile.branch;
 let page='home',sim=new ThornSim(profile),homeSim=sim,backTo='home',helpFrom='home';
 let banner='',bannerEnd=0,menuNotice='',menuUntil=0;
-function tip(text){menuNotice=text;menuUntil=clock+1.5}
-function go(name){page=name;buttons.length=0;menuNotice='';resetInput()}
-function home(){
-  run=null;sim=homeSim=new ThornSim(profile);result=null;go('home')
+// Use one shared fallback for touch and controller. An action with a
+// specific response (including a rejection) already has its own feedback.
+function menuAction(b){
+  const serial=mix.serial,inBattle=page==='fight'||page==='countdown';
+  b.act();
+  if(!inBattle&&mix.serial===serial)cue('ui_tap')
+}
+function tip(text,denied=true){
+  menuNotice=text;menuUntil=clock+1.5;
+  if(denied)cue('ui_denied')
+}
+function go(name,quiet=false){
+  const from=page;
+  page=name;buttons.length=0;menuNotice='';resetInput();
+  if(quiet)return;
+  if(name==='draft'){
+    if(sim.cards.some(card=>card.tag==='LEGEND'))cue('legend_offer',0,.85,.36)
+  }else if(name==='shop')cue('vo_sprocket_in');
+  else if((from==='pause'||from==='leave')&&(name==='fight'||name==='countdown'))cue('resume');
+  else if(name==='home'||from==='book'||from==='shop'||from==='army'||(from==='guide'&&name!=='countdown')||
+          (from==='garage'&&name==='jobs')||(from==='leave'&&name==='pause'))cue('ui_back')
+}
+function home(quiet=false){
+  run=null;sim=homeSim=new ThornSim(profile);result=null;go('home',quiet)
+}
+function saveExit(){
+  // A checkpoint was already written at the start of this round or pit stop.
+  const ok=saved&&profile.gauntlet;
+  home(true);cue(ok?'save_exit':'ui_back')
 }
 function garage(from){backTo=from;tab=0;preview=placingPart=false;partPick=profile.grid[slot]||'pulse';go('garage')}
 function army(from){armyFrom=from;branchPick=from==='pause'?sim.players[0].branch:profile.branch;go('army')}
-function exitArmy(){if(armyFrom==='home')home();else go(armyFrom)}
-function assignBranch(){profile.branch=branchPick;save();sound('fit');exitArmy()}
+function exitArmy(quiet=false){if(armyFrom==='home')home(quiet);else go(armyFrom,quiet)}
+function assignBranch(){profile.branch=branchPick;save();exitArmy(true);cue('army_assign')}
 function guide(from){helpFrom=from;go('guide')}
 function start(j=-1){
   run=null;mission=j;result=null;
   sim=new ThornSim({...profile,mode:jobs[j]?.[1]||'arena'});
   sim.focus=sim.players[0].routes.length===3?1:0;
-  effects=[];banner='';aim=0;acc=0;countdown=1.85;
+  effects=[];banner='';acc=0;countdown=1.85;
   if(!profile.helped)guide('countdown');else go('countdown')
 }
 function launch(){profile.helped=true;save();go(helpFrom)}
 function announce(msg,t=1.1){banner=msg;bannerEnd=clock+t}
 function selectCard(i){
-  const card=sim.cards[i];
+  const card=sim.cards[i],fusions=sim.stats.fusions,cores=sim.cores;
   if(sim.choose(i)){
-    if(card.tag==='LEGEND')recordLegend(card.kind);
-    go('fight');sound('fit')
+    go('fight');
+    if(card.tag==='LEGEND'){
+      if(sim.cores>=cores)return;
+      recordLegend(card.kind);
+      cue('forge_legend');cue('vo_legend',0,1,.48)
+    }else if(sim.stats.fusions>fusions)cue('evolve');
+    else cue(card.tag==='RECRUIT'?'recruit':'card_take')
   }
 }
-function pause(){
-  if(page==='fight'||page==='countdown'){backTo=page;go('pause')}
+function pause(silent=false){
+  if(page==='fight'||page==='countdown'){
+    backTo=page;go('pause');
+    if(!silent)cue('pause')
+  }
   resetInput()
 }
 function abandon(){if(run){delete profile.gauntlet;save()}home()}

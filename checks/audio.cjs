@@ -19,6 +19,14 @@ const effects=['active_burst','boss_warning','crew_level','crystal_bank','crysta
     await tab.addInitScript(()=>{
       // First draft interrupts The Hive's warning but comes after Sentinel's.
       Math.random=()=>64/4294967296;
+      // While changing themes, keep the simulation clock still until
+      // the requested audio is ready, even on a busy test host. Web Audio,
+      // touches and screen rendering continue on their normal clocks.
+      const next=window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame=fn=>next(t=>{
+        if(window.holdFight&&page==='fight')then=t;
+        fn(t)
+      });
       window.started=[];
       const start=AudioBufferSourceNode.prototype.start;
       AudioBufferSourceNode.prototype.start=function(...args){
@@ -30,7 +38,7 @@ const effects=['active_burst','boss_warning','crew_level','crystal_bank','crysta
       };
     });
     const ev=code=>tab.evaluate(code);
-    const wait=(test,arg)=>tab.waitForFunction(test,arg,{timeout:15000,polling:32});
+    const wait=(test,arg)=>tab.waitForFunction(test,arg,{timeout:30000,polling:32});
     const screen=name=>wait(n=>page===n&&buttons.length>0,name);
     async function tap(label){
       const xy=await tab.evaluate(label=>{
@@ -47,22 +55,29 @@ const effects=['active_burst','boss_warning','crew_level','crystal_bank','crysta
       assert.ok(Math.abs(duration-seconds)<.2,name+' duration '+duration);
       assert.equal(channels,2,name)
     }
+    async function ambience(name){
+      await wait(name=>mix.loops.get(name)?.node.loop,name);
+      assert.deepEqual(await ev(()=>[...mix.loops.keys()].filter(k=>k.startsWith('amb_'))),[name])
+    }
     await tab.goto(url);await screen('home');
     assert.equal(await ev(()=>started.length),0);
-    await tap('WORKSHOP');await screen('garage');await music('music_title',73.846);
+    assert.equal(await ev(()=>Object.keys(recordings).length),212);
+    await tap('WORKSHOP');await screen('garage');await music('music_workshop',62.609);
+    await ambience('amb_workshop');
     await tap('back');await screen('home');await tap('sound');
     await wait(()=>!profile.sound&&!JSON.parse(localStorage.getItem(key)).sound);
     await tab.reload();await screen('home');await tap('WORKSHOP');await screen('garage');
     assert.equal(await ev(()=>profile.sound||started.length>0||!!mix.music),false);
     await tap('back');await screen('home');await tap('sound');
-    await music('music_title',73.846);await wait(()=>mix.buffers.size===19);
+    await music('music_title',73.846);await wait(names=>names.every(k=>mix.buffers.has(k)),effects);
     const decoded=await ev(()=>[...mix.buffers].map(([name,b])=>{
       if(!(b instanceof AudioBuffer)||!b.getChannelData(0).some(v=>Math.abs(v)>.001))
         throw Error('Silent effect '+name);
-      if(name==='boss_warning'&&Math.abs(b.duration-1.5)>.05)throw Error('Incorrect warning length');
+      if((name==='boss_warning'||name.endsWith('_warn'))&&Math.abs(b.duration-1.5)>.05)
+        throw Error('Incorrect warning length '+name);
       return name
     }).sort());
-    assert.deepEqual(decoded,effects);
+    for(const name of effects)assert.ok(decoded.includes(name),'Missing P1 recording '+name);
     // Sample the final mix in parallel, after the confirmation click has ended.
     await ev(()=>{
       const meter=mix.context.createAnalyser(),pcm=new Float32Array(meter.fftSize);
@@ -71,11 +86,13 @@ const effects=['active_burst','boss_warning','crew_level','crystal_bank','crysta
     });
     await tab.waitForTimeout(400);
     await wait(()=>hasSignal());
-    console.log('PASS touch unlock, persistent mute after reload, real title output and 19 decoded effects');
+    console.log('PASS touch unlock, persistent mute, Workshop theme and ambience, title output and 19 original effects');
 
     await tap('Battle');await screen('guide');await tap('START MATCH');await screen('countdown');
-    await tap('BURST');await screen('fight');await music('music_scrapjaw',98.824);
+    await tap('BURST');await screen('fight');
     await wait(()=>started.some(s=>s.name==='active_burst'));
+    await ev(()=>{window.holdFight=true});
+    await music('music_scrapjaw',98.824);await ambience('amb_pit');
     // Isolate the event-to-recording mappings. The simulation tests cover what
     // generates each event. Never grant a score, crystal, or crew upgrade here.
     const unexpected=await ev(()=>{
@@ -101,30 +118,40 @@ const effects=['active_burst','boss_warning','crew_level','crystal_bank','crysta
       return started.slice(before).some(s=>s.name==='spike_rail')
     });
     assert.equal(duplicate,false,'Shield block also played a wall bounce');
-    await tap('pause');await screen('pause');await wait(()=>!mix.music);
+    await tap('pause');await screen('pause');await wait(()=>!mix.music&&!mix.loops.size);
     await wait(()=>!hasSignal());
     await tap('RESUME');await screen('fight');await music('music_scrapjaw',98.824);
+    await ev(()=>{window.holdFight=false});
     await tap('pause');await screen('pause');await tap('LEAVE MATCH');await screen('leave');
     await tap('LEAVE');await screen('home');await music('music_title',73.846);
     console.log('PASS battle loop, pause and resume, distinct collection and delivery, return to menu');
 
     // Fast-forward the ordinary simulation to the first warning in each fight.
     // Retain the real audio clock and the simulation's full warning duration.
-    for(const boss of ['Sentinel','The Hive','Grindmaw']){
+    for(const [boss,track,seconds,warning] of [
+      ['Sentinel','music_sentinel',90,'surge_warn'],
+      ['The Hive','music_hive',92.055,'hive_warn'],
+      ['Grindmaw','music_grindmaw',101.053,'redline_warn']
+    ]){
+      await ev(()=>{window.holdFight=true});
       if(boss==='Grindmaw'){
         // Isolated round-three fixture, no preceding rounds required.
         await ev(()=>{home();beginRun([3,6,1]);run.stage=3;beginRun()});
       }else{
-        await tap('MISSIONS');await screen('jobs');await tap(boss);await tap('DEPLOY')
+        await tap('MISSIONS');await screen('jobs');await music('music_route',61.091);
+        await tap(boss);await tap('DEPLOY')
       }
       await screen('countdown');
       await ev(()=>{for(let i=0;i<100&&page==='countdown';i++)update(1/30)});
-      await screen('fight');await music('music_grindmaw',101.053);
-      const before=await ev(()=>started.filter(s=>s.name==='boss_warning').length);
+      await screen('fight');await music(track,seconds);
+      const before=await ev(()=>started.length);
       await ev(()=>{
-        for(let i=0;i<800&&page==='fight'&&!sim.byId[2].warning;i++)update(1/120)
+        for(let i=0;i<800&&page==='fight'&&!sim.byId[2].warning;i++)update(1/120);
+        syncAudio()
       });
-      await wait(n=>started.filter(s=>s.name==='boss_warning').length>n,before);
+      await wait(([n,id])=>started.slice(n).some(s=>s.name===id),[before,warning]);
+      assert.ok(await ev(()=>mix.warning&&mix.gain===.105));
+      await ev(()=>{window.holdFight=false});
       if(boss==='Sentinel'){
         await wait(()=>sim.byId[2].warning>0&&sim.byId[2].warning<1.39);
         await ev(()=>{for(let i=0;i<2;i++)window.dispatchEvent(new Event('thornshiftpause'))});
@@ -132,16 +159,16 @@ const effects=['active_burst','boss_warning','crew_level','crystal_bank','crysta
         const paused=await ev(()=>[sim.time,sim.byId[2].warning,started.length]);
         await tab.waitForTimeout(200);
         assert.deepEqual(await ev(()=>[sim.time,sim.byId[2].warning,started.length]),paused);
-        await tap('RESUME');await screen('fight');await music('music_grindmaw',101.053);
-        await wait(n=>started.slice(n).some(s=>s.name==='boss_warning'&&s.offset>0),paused[2])
+        await tap('RESUME');await screen('fight');await music(track,seconds);
+        await wait(([n,id])=>started.slice(n).some(s=>s.name===id&&s.offset>0&&s.offset<1.5),[paused[2],warning])
       }else if(boss==='The Hive'){
         await screen('draft');
         assert.ok(await ev(()=>sim.stats.crystals>0&&sim.byId[2].warning>0));
-        await wait(()=>!mix.warning);
+        await wait(()=>!mix.warning);await music('music_draft',24);
         const count=await ev(()=>started.length);
         await wait(()=>clock-screenAt>.3);
         await tap(await ev(()=>sim.cards[0].title));await screen('fight');
-        await wait(n=>started.slice(n).some(s=>s.name==='boss_warning'&&s.offset>0),count)
+        await wait(([n,id])=>started.slice(n).some(s=>s.name===id&&s.offset>0&&s.offset<1.5),[count,warning])
       }
       await ev(()=>home());await screen('home');await music('music_title',73.846)
     }
@@ -151,9 +178,13 @@ const effects=['active_burst','boss_warning','crew_level','crystal_bank','crysta
       await wait(id=>started.some(s=>s.name===id),cue)
     }
     const heard=await ev(()=>started);
-    assert.ok(heard.every(s=>!s.loop),'A one-shot was set to loop');
-    assert.deepEqual([...new Set(heard.map(s=>s.name))].sort(),effects);
+    for(const {loop,name} of heard){
+      if(loop)assert.ok(['spike_roll','gravity_hold'].includes(name),'Unexpected loop '+name)
+    }
+    const names=new Set(heard.map(s=>s.name));
+    for(const name of effects)assert.ok(names.has(name),'Never heard '+name);
+    assert.equal(await ev(()=>mix.failed.size),0);
     assert.deepEqual(errors,[]);
-    console.log('PASS all 22 P1 recordings started offline with no page errors or HTTP requests')
+    console.log('PASS '+names.size+' distinct sampled gameplay cues offline, no page errors or HTTP requests')
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

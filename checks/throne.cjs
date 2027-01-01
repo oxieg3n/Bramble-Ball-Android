@@ -36,7 +36,7 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.resolve(__dirname,'..
   async function next(t=900,stop=''){
     return tab.evaluate(([t,stop])=>{
       const audio=ac;ac=null;
-      for(let i=0;i<22000;i++){
+      for(let i=0;i<120*901;i++){
         if(page==='draft'){
           const j=sim.cards.findIndex(c=>c.tag==='LEGEND'||c.fusion?.startsWith('Recipe for'));
           if(stop==='legend'&&sim.cards.some(c=>c.tag==='LEGEND'))break;
@@ -45,11 +45,14 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.resolve(__dirname,'..
         if(!['countdown','fight'].includes(page)||sim.time>=t)break;
         if(stop==='rage'&&sim.byId[2].enraged)break;
         if(!sim.byId[0].alive){finishBots();break}
-        // Hold Track through reloads. From Rustbone Fortress onward, use
-        // the starter rig's Burst when a rival sends the spike toward us.
-        const b=sim.ball;
-        if(sim.stage>=5 && b.z>3 && b.vz>3 && b.owner!==0 && !sim.byId[0].cd)pending=true;
-        keyHeld=true;update(1/30)
+        // Keep the opening FIRE-only replay, then add a defensive Burst
+        // from Grindmaw onward. Tracking is automatic, without manual aim.
+        const p=sim.byId[0],b=sim.ball,sx=Math.sin(p.a),sz=Math.cos(p.a);
+        const approach=b.vx*sx+b.vz*sz;
+        const eta=(sim.R-b.x*sx-b.z*sz)/Math.max(.01,approach);
+        const cross=b.x*sz-b.z*sx+eta*(b.vx*sz-b.vz*sx);
+        pending=sim.stage>=3&&b.owner!==0&&approach>3&&eta>0&&eta<.8&&Math.abs(cross)<3.8&&!p.cd;
+        keyHeld=true;update(1/120)
       }
       ac=audio;draw();
       return page
@@ -60,7 +63,8 @@ const url=pathToFileURL(path.resolve(process.argv[2]||path.resolve(__dirname,'..
   await tap('ACT 2    /    BADLANDS');await shot('act2');
   await tap('ACT 3    /    THE THRONE');await shot('act3');
   await tap('LEGENDS','book');await shot('book1');await tap('NEXT   1 / 2');await shot('book2');await tap('back','gauntlet');
-  const seeds=[3,6,1,2,5,6,7,8,4];
+  // Re-record Grindmaw with mandatory ball tracking and the earned crew.
+  const seeds=[3,6,2,2,5,6,7,8,4];
   await tab.evaluate(seq=>{
     window.origRand=Math.random;
     Math.random=()=>seq.length?seq.shift()/4294967296:origRand()

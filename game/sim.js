@@ -425,7 +425,7 @@
       const origin={...at,team:p.id,kind:'Prism'};
       this.zap(origin,target,1);
       p.reload[i]=1;
-      this.event('shot',at,p.id);
+      this.event('shot',at,p.id,'prism');
     }
 
     event(type, target, id, text) {
@@ -540,6 +540,7 @@
       }
       this.upgrade(m,p);
       this.minions.push(m);
+      if (unit && !atStart && !p.id) this.event('respawn',m,p.id);
       return m;
     }
 
@@ -558,6 +559,7 @@
     push(m,p,enemy) {
       // Successful lane pushes create a brief opening for the ball.
       // Staggered arrivals cannot lock out the same collector indefinitely.
+      if (m.kind==='Rider') this.event('charge',m,m.team,m.legendary?'Mammoth':'Rider');
       if (m.kind==='Rider' && m.evolved) {
         for (const foe of this.minions) if (foe.team!==m.team && foe.hp>0 && dist2(foe,enemy)<sq(4.5))
           this.wound(foe,3,m.team);
@@ -602,7 +604,7 @@
       const nearby=this.crystals.find(q=>dist2(m,q)<sq(.72));
       if (nearby) nearby.value+=value;
       else this.crystals.push({x:m.x,z:m.z,value,ready:this.time+.24,mask:0});
-      this.event('crystaldrop',nearby||m,m.team??-1);
+      this.event('crystaldrop',nearby||m,m.team??-1,m.cargo?'Spill':undefined);
       this.scanIn=0;
     }
 
@@ -611,10 +613,11 @@
     collect(m,i) {
       const q=this.crystals[i];
       if (!q || !q.value) return;
+      const sweep=m.cargo>0;
       m.cargo+=q.value;
       q.value=0;
       this.crystals.splice(i,1);
-      this.event('crystalpickup',q,m.team);
+      this.event('crystalpickup',q,m.team,sweep?'Sweep':undefined);
     }
 
     // Reserve per team, never globally. Rivals can race for the same loot.
@@ -929,6 +932,7 @@
 
     cast(p) {
       if (p.cd>0) return;
+      if (!p.id) this.trackBall(p);
       const b=this.ball;
       switch (p.active) {
         case 'quick':
@@ -967,15 +971,30 @@
       if (!p.id) this.stats.casts++;
     }
 
+    trackBall(p) {
+      const dx=this.ball.x-p.x,dz=this.ball.z-p.z,s=sin(p.a),c=cos(p.a);
+      // The collector's position sets the shot angle. Input cannot steer it
+      // away from the ball, including at either end of the movement rail.
+      p.aim=dx||dz ? atan2(c*dx-s*dz,-s*dx-c*dz) : 0;
+    }
+
     shoot(p,slot,weapon) {
+      if (!p.id) this.trackBall(p);
       const aim=p.aim-p.a;
       let {x,z}=this.mount(p,slot);
       // Compensate for hardpoint offsets at the core's current distance.
-      const dist=max(1,sqrt(dist2(this.ball,p)));
+      const distance=sqrt(dist2(this.ball,p)),dist=max(1,distance);
       // Pull the launch origin inward for a point-blank save. Otherwise a
       // front mount beyond the spike can fire back into its own scoring gate.
-      if (!p.id && dist<3) { x=p.x+(x-p.x)*dist/3; z=p.z+(z-p.z)*dist/3; }
-      const theta = atan2(p.x+sin(aim)*dist-x,z-p.z+cos(aim)*dist);
+      if (!p.id) {
+        const mx=x-p.x,mz=z-p.z,s=sin(p.a),c=cos(p.a);
+        const gap=max(0,-(this.ball.x-p.x)*s-(this.ball.z-p.z)*c);
+        const inset=max(0,-mx*s-mz*c);
+        const scale=min(1,distance/(sqrt(mx*mx+mz*mz)+.25),gap/(inset+.25));
+        x=p.x+mx*scale; z=p.z+mz*scale;
+      }
+      const theta = !p.id ? atan2(this.ball.x-x,z-this.ball.z) :
+        atan2(p.x+sin(aim)*dist-x,z-p.z+cos(aim)*dist);
       if (p.mounts[slot]==='venom') return Arsenal.lob(this,p,slot,weapon,theta,{x,z});
       const split = p.ammo==='split';
       for (let i=split?-1:0; i<=(split?1:0); ++i) {
@@ -988,7 +1007,7 @@
         };
         if (p.mounts[slot]==='frost') s.frost=true;
         this.shots.push(s);
-        if (!i) this.event('shot',s,p.id,s.frost?'frost':undefined);
+        if (!i) this.event('shot',s,p.id,p.mounts[slot]);
       }
       p.reload[slot] += weapon.delay;
     }
@@ -1009,7 +1028,7 @@
     tickPlayer(p,dt,keys) {
       if (p.id) this.think(p,dt);
       else {
-        p.aim=clamp(keys.aim || 0,-1.5,1.5);
+        this.trackBall(p);
         if (p.reloadLeft>0) {
           p.reloadLeft-=dt;
           if (p.reloadLeft<=1e-9) this.finishReload(p);
@@ -1075,14 +1094,18 @@
       return unit;
     }
 
-    wound(m,dam,by) {
+    wound(m,dam,by,protectedCargo=false) {
       if (m.hp<=0) return;
+      const carapace=m.kind==='Mech' && m.path===0;
+      const aboveHalf=m.hp>=m.maxHp*.5;
       if (m.armored) dam*=.65;
-      if (m.kind==='Mech' && m.path===0) dam*=.6;
+      if (carapace) dam*=.6;
       if (m.cover) dam*=.7;
       m.hp=max(0,m.hp-dam);
       if (m.hp>0) {
-        if (dam>0) this.event('orchit',m,by);
+        if (dam>0) this.event('orchit',m,by,m.armored||carapace||m.cover||protectedCargo?'Armor':undefined);
+        if (aboveHalf && m.hp<m.maxHp*.5 && m.kind==='Brute' && m.path===0)
+          this.event('frenzy',m,m.team);
         this.event('spark',m,by);
         return;
       }
@@ -1098,7 +1121,10 @@
 
     poison(m,team) {
       if (m.hp<=0) return;
-      if (m.poison<=0) m.poisonIn=.5;
+      if (m.poison<=0) {
+        m.poisonIn=.5;
+        this.event('poison',m,team);
+      }
       m.poison=2;
       m.poisonBy=team;
     }
@@ -1107,6 +1133,7 @@
       const dist=sqrt(dist2(foe,m)), speed=14;
       const t=dist/speed*.68;
       const angle=atan2(foe.x-m.x+foe.vx*t,foe.z-m.z+foe.vz*t)+spread;
+      if (!spread && m.kind!=='Prism') this.event('bolt',m,m.team,m.kind);
       this.shots.push({
         x:m.x,z:m.z,vx:speed*sin(angle),vz:speed*cos(angle),r:.115,team:m.team,
         damage:m.kind==='Mech' ? 2 : 1,drone:true,splash:(m.kind==='Wisp' || m.kind==='Mech') && m.evolved,
@@ -1179,10 +1206,14 @@
         if (foe) {
           point.x=foe.x; point.z=foe.z;
           if (m.action<=0 && dist2(m,foe)<=sq(1.36)) {
+            this.event('melee',m,team);
             this.wound(foe,2,team);
             if (path===1) {
               const second=this.nearest(foe,team,2.5,foe);
-              if (second) this.wound(second,1.6,team);
+              if (second) {
+                this.event('melee',second,team,'Cleave');
+                this.wound(second,1.6,team);
+              }
             }
             if (evolved) this.heal(m);
             m.action=.94;
@@ -1205,6 +1236,7 @@
       if (kind==='Rider') {
         if (path===1 && m.action<=0) {
           for (const foe of this.minions) if (foe.team!==team && foe.hp>0 && dist2(m,foe)<sq(1.46)) {
+            if (m.action<=0) this.event('charge',m,team,m.legendary?'Mammoth':'Rider');
             this.wound(foe,2,team);
             m.action=.61;
           }
@@ -1336,11 +1368,15 @@
           if (foe) {
             x=foe.x; z=foe.z;
             if (m.action<=0 && dist2(foe,m)<sq(foe.r+m.r+.38)) {
+              this.event('melee',m,m.team);
               this.wound(foe,1+(p.deck.Spark||0),m.team);
               m.action=.93;
               if (m.evolved) {
                 const other=this.nearest(foe,m.team,4.8,foe);
-                if (other) this.wound(other,1.5,m.team);
+                if (other) {
+                  this.event('chain',other,m.team);
+                  this.wound(other,1.5,m.team);
+                }
               }
               m.vx=(m.x-foe.x)*10;
               m.vz=(m.z-foe.z)*10;
@@ -1421,9 +1457,13 @@
         if (s.venom) this.poison(m,s.team);
         if (s.electric) {
           const other=this.nearest(m,s.team,4.2,m);
-          if (other) this.wound(other,1.5,s.team);
+          if (other) {
+            this.event('chain',other,s.team);
+            this.wound(other,1.5,s.team);
+          }
         }
         if (s.splash) {
+          this.event('blast',m,s.team);
           for (const n of this.minions) {
             if (n!==m && n.hp>0 && n.team!==s.team && dist2(n,m)<sq(2.45)) this.wound(n,1.4,s.team);
           }
@@ -1455,9 +1495,10 @@
         b.hot=m.evolved ? 0.24:.12;
         if (b.redline) b.redline=0;
         if (b.hook||b.gravity) b.hook=b.gravity=0;
-        this.event('block',m,m.team);
+        this.event('block',m,m.team,m.legendary&&m.kind==='Ward'?'Crusher':'Guard');
         if (!m.team) this.stats.blocks++;
       } else {
+        this.event('trample',m,by);
         const f=-dot/max(.01,dx*dx+dz*dz) * (b.hot>0 || b.overload ? 0.07:.35);
         b.vx+=dx*f;
         b.vz+=dz*f;
@@ -1751,7 +1792,7 @@
 
     tick(keys) {
       this.time+=STEP;
-      if (this.shrink>0) { this.contract(STEP); this.spaceCrew(); return; }
+      if (this.shrink>0) { this.contract(STEP); this.trackBall(this.players[0]); this.spaceCrew(); return; }
       const pilot=this.players[0];
       let changed=false;
       if (pilot.alive && (keys.move || pilot.drive)) changed=this.slide(pilot,Number.isFinite(keys.move)?keys.move:0,true);
@@ -1778,6 +1819,9 @@
       for (const s of this.shots) if (this.tickShot(s,STEP)) this.shots[keep++]=s;
       this.shots.length=keep;
       this.tickBall(STEP);
+      // Keep the visible barrel and guide on the ball's latest position,
+      // including when the player releases FIRE or waits for a reload.
+      if (pilot.alive) this.trackBall(pilot);
       keep=0;
       for (const m of this.minions) if (m.hp>0 && m.ttl>0) this.minions[keep++]=m;
       this.minions.length=keep;
@@ -1785,7 +1829,8 @@
     }
 
     // Call once per fixed tick or pass a small elapsed interval in seconds.
-    // Inputs are relative aim in radians, held fire and one-tick active/reload commands.
+    // Inputs are rail movement, held fire and one-tick active/reload commands.
+    // Player aim always follows the ball; a supplied aim value is ignored.
     // Draft and terminal states are true freezes, with no accumulated debt.
     step(dt,keys={}) {
       if (this.state!=='play' || dt<=0) return;

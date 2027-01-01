@@ -125,9 +125,10 @@ class PitSim extends ThornSim {
  }
  wound(m,amount,by){
    if(m.hp<=0)return;
-   if(!m.team&&m.cargo&&this.loot.hide)amount*=.60**this.loot.hide;
+   const protectedCargo=!!(!m.team&&m.cargo&&this.loot.hide);
+   if(protectedCargo)amount*=.60**this.loot.hide;
    const prev=this.stats.kills;
-   super.wound(m,amount,by);
+   super.wound(m,amount,by,protectedCargo);
    if(this.loot.heart&&this.stats.kills>prev&&this.stats.kills%10===0){
      this.event('shock',m,0,'Furnace');
      for(let n of this.minions)if(n.team&&n.hp>0&&d2(n,m)<12)this.wound(n,3+this.loot.heart,0)
@@ -151,6 +152,7 @@ class PitSim extends ThornSim {
      if(k==='Brute'||k==='Rider'){
        const area=k==='Rider'?2.05:2.55;
        for(let n of this.minions)if(n.team&&n.hp>0&&d2(n,m)<area**2){
+         if(m.legendTimer<=0)this.event(k==='Brute'?'slam':'charge',m,0,k==='Rider'?'Mammoth':undefined);
          this.wound(n,k==='Brute'?3:2,0);m.legendTimer=k==='Brute'?1.4:.75
        }
      }
@@ -159,7 +161,10 @@ class PitSim extends ThornSim {
        if(n){
          const a=m.action;
          this.zap(m,n,1);this.shots[this.shots.length-1].damage=k==='Dart'?3:2;
-         if(k==='Wisp'){const second=this.nearest(n,0,5,n);if(second)this.zap(m,second,1)}
+         if(k==='Wisp'){
+           const second=this.nearest(n,0,5,n);
+           if(second){this.event('chain',second,0);this.zap(m,second,1)}
+         }
          m.action=a;m.legendTimer=k==='Dart'?1.12:.92
        }
      }

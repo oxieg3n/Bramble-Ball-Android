@@ -16,9 +16,9 @@ const rivals={
  scout:['LOOT SQUAD','All those shiny rocks? Mine this time!','Faster carriers and a Wisp.'],
  shock:['RAPID FIRE','Hide behind that wall. I brought more guns!','Faster launcher fire.']
 };
-function checkpoint(){
-  const r=profile.gauntlet;
-  if(!r||![1,2].includes(r.version)||!Number.isSafeInteger(r.stage)||r.stage<1||!validRig(r.kit,profile)||
+function checkpoint(owner=profile){
+  const r=owner.gauntlet;
+  if(!r||![1,2].includes(r.version)||!Number.isSafeInteger(r.stage)||r.stage<1||!validRig(r.kit,owner)||
     !Array.isArray(r.seeds)||!r.seeds.every(Number.isSafeInteger)||r.seeds.length<Math.min(r.stage,9)||
     !r.stats||!r.perks||!['pit','ready','relic'].includes(r.phase))return null;
   if(r.stage===1)return r.phase==='ready'?r:null;
@@ -58,19 +58,21 @@ function beginRun(seeds=null,sprint=false){
   sim=new PitSim({...kitCopy,stage:run.stage,seed:stageSeed(run),rival:run.rival,relics:run.relics,
     cores:run.cores,rolls:run.rolls,carry:snapshot(run.carry),perks:{...run.perks}});
   sim.focus=1;
-  effects=[];banner='';flash=0;aim=0;acc=0;countdown=run.rival?2.63:1.85;
+  effects=[];banner='';flash=0;acc=0;countdown=run.rival?2.63:1.85;
   if(!profile.helped)guide('countdown');else go('countdown')
 }
 const stageSeed=r=>r.stage<=9?r.seeds[r.stage-1]:r.endSeed;
 function takePerk(){
   if(page!=='pit'||!run||run.phase!=='pit')return;
   const [id,,,,,cap]=pitPerks[pitPick];
-  if(run.perks[id]>=cap)run.bolts+=25;
+  const refund=run.perks[id]>=cap;
+  if(refund)run.bolts+=25;
   else{
     run.perks[id]++;
     if(id==='plates'){run.carry.hp++;run.carry.maxHp++}
   }
-  run.carry.perks={...run.perks};run.phase='ready';saveRun();sound('fit');beginRun()
+  run.carry.perks={...run.perks};run.phase='ready';saveRun();beginRun();
+  cue(refund?'bolts_earn':'perk_take')
 }
 function rememberRival(){
   if(run.sprint||!sim.lastOut||sim.zone%3===0)return;
@@ -101,6 +103,35 @@ function nextPit(){
 }
 function resolveMatch(){
   if(result||!['win','loss'].includes(sim.state))return;
+  const priorBest=profile.endlessBest||9;
+  bankMatch();
+  resultSounds(priorBest)
+}
+// Queue each result once on the screen that received the payout. Restoring
+// a saved pit or relic choice must not trigger another round of awards.
+function resultSounds(priorBest){
+  const {win,success,rank,old}=result;
+  const outcome=win?'win':'loss';
+  if(page==='end'){
+    if(run&&win)cue('sprint_clear',0,1,.8);
+    else cue(outcome);
+    cue('vo_'+sim.players[0].branch.toLowerCase()+'_'+outcome,0,1,1.08);
+    // A mission can succeed on a loss or fail on a win.
+    if(jobs[mission])cue(success?'mission_clear':'mission_missed',0,1,win?4:3)
+  }else{
+    // Boss victories already have a dedicated impact and riff.
+    if(page==='pit')cue('round_clear');
+    else cue('core_gain',0,.85,.79);
+    cue('bolts_earn',0,.8,.18);
+    if(sim.stage>9&&sim.stage>priorBest)cue('endless_record',0,1,page==='pit'?2:2.5)
+  }
+  cue('scrap_earn',0,.68,page==='end'?.22:.54);
+  if(rank>old){
+    cue('rank_up',0,.75,page==='end'?.63:1.04);
+    if(Object.values(kit).some(part=>part[1]>old&&part[1]<=rank))cue('unlock',0,.64,1.97)
+  }
+}
+function bankMatch(){
   if(!run){complete();go('end');return}
   const won=sim.state==='win',boss=won&&run.stage%3===0;
   complete(boss);
@@ -136,24 +167,28 @@ function offers(){return PitSim.relics.slice(zoneOf(run.stage)-3,zoneOf(run.stag
 function takeRelic(){
   if(page!=='relic'||run.phase!=='relic')return;
   const [id]=offers()[relicPick];
-  if((run.relics[id]||0)>=3)run.bolts+=60;
+  const refund=(run.relics[id]||0)>=3;
+  if(refund)run.bolts+=60;
   else run.relics[id]=(run.relics[id]||0)+1;
-  sound('fit');
+  const unlockEndless=!profile.throne;
   if(run.stage===9){
     profile.crowns=(profile.crowns||0)+1;
     profile.throne=snapshot(run);
     result=snapshot(run.receipt);
-    finishRun()
-  }else nextPit()
+    finishRun();
+    cue('crown',0,1,.48);cue('vo_crown',0,1,1.14);
+    if(unlockEndless)cue('unlock',0,.8,2.64)
+  }else nextPit();
+  cue(refund?'bolts_earn':'relic_take')
 }
 function startEndless(){
   if(!profile.throne||profile.gauntlet)return;
   run=snapshot(profile.throne);
   Object.assign(run,{seconds:0,scrap:0,xp:0,stats:{},clears:0,bonus:0,earned:0});
-  nextPit()
+  nextPit();cue('endless_start')
 }
 function openBook(from){bookFrom=from;bookPage=0;go('book')}
 function recordLegend(kind){
   const list=profile.discovered||=[];
-  if(!list.includes(kind)){list.push(kind);save()}
+  if(!list.includes(kind)){list.push(kind);save();cue('unlock',0,.7,1.28)}
 }

@@ -161,5 +161,5 @@ function openingStrip(word){
     txt(r.name.toUpperCase()+' RETURNS    /    '+rivals[r.counter][0]+' '+r.tier,mid,497,29,ivory,'center','i',510);return
   }
   slab(mid-244,474,488,45,ivory,ink,13,4,4);
-  txt(sim.stage?'ROUND '+sim.stage+'   /   '+locales[sim.zone-1]:'Drag to aim or hold TRACK',mid,495,22,ink,'center','b',452)
+  txt(sim.stage?'ROUND '+sim.stage+'   /   '+locales[sim.zone-1]:'Move to aim. Hold FIRE.',mid,495,22,ink,'center','b',452)
 }

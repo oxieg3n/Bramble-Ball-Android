@@ -106,8 +106,12 @@ check('Sentry, shields, aim, Burst, crew and bots remain independent of the maga
   p.shields[0]=dt;
   p.magazine=9;
   const oldX=target.x,oldZ=target.z;
+  Object.assign(s.ball,{x:3,z:0,vx:0,vz:0});
   s.step(dt,{reload:true,fire:true,active:true,aim:.45});
-  assert.equal(p.aim,.45);
+  const dx=s.ball.x-p.x,dz=s.ball.z-p.z,a=p.aim-p.a;
+  assert.ok(Math.abs(Math.sin(a)*dz+Math.cos(a)*dx)<1e-9,'Reload interrupted ball tracking');
+  assert.ok(Math.sin(a)*dx-Math.cos(a)*dz>0,'Reload aimed away from the ball');
+  assert.notEqual(p.aim,.45,'Manual aim input still controlled the collector');
   assert.equal(p.shields[0],0);
   assert.equal(events(s,'active').length,1);
   assert.equal(events(s,'shot').length,1);

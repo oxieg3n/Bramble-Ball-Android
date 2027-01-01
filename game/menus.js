@@ -104,6 +104,8 @@ function homeView(){
   const w=min(.328*W,459),x=W-w-37;
   const icons=document.fullscreenEnabled?['help','sound','full']:['help','sound'];
   icons.forEach((name,i)=>icoButton(name,W-65-(icons.length-1-i)*80,505,name==='help'?()=>guide('home'):name==='sound'?toggleSound:fullScreen,32));
+  if(location.origin==='https://appassets.androidplatform.net')
+    button('SAVES',W-174,106,148,64,()=>alert('bramble-saves'),'',29);
   const gx=bW+68,gw=x-gx-28,cp=checkpoint();
   let on=hit(gx,574,gw,103,openRun,'Gauntlet');
   c.save();c.translate(gx,582);c.rotate(-.033);
@@ -176,7 +178,7 @@ function guideView(){
   header('FIELD GUIDE',first?home:()=>go(helpFrom));
   const left=38, w=(W-106)*.51,right=left+w+31;
   const notes=[
-    ['HOLD YOUR GATE','Hold TRACK or drag to fire. Only the spike damages rigs. Use MOVE or A / D to slide along the rim.'],
+    ['MOVE TO AIM','Hold FIRE to shoot at the bramble ball. Your launchers always follow it. Use MOVE to slide along the rim and change the shot angle.'],
     ['PICK YOUR MOMENT','Tap RELOAD between volleys. In Workshop, fit an Ammo Orc to bring supplies or try a Venom Lobber.'],
     ['BRING CRYSTALS HOME','Pick a lane to reinforce. Escort crystal carriers to earn cards. A breach jams launchers. Red spikes break shields.']
   ];
@@ -195,9 +197,9 @@ function guideView(){
     txt(['BULWARK TANK','TEMPEST BOT','NOVA WALKER'][i],right+113,y+20,30,paper,'left','i',rw-131)
   });
   txt('Specialists follow a branch path.',right+21,531,21,mint,'left','p',rw-36);
-  txt('PAD     L  MOVE      R  AIM      RT  FIRE      A  TRACK',left,605,23,gold,'left','d',w-1);
+  txt('PAD     L  MOVE      RT / A  FIRE',left,605,23,gold,'left','d',w-1);
   txt('X  RELOAD     B  POWER     LB / RB  LANE     START  PAUSE',left,638,21,paper,'left','d',w-1);
-  txt('KEYS     A / D  MOVE     SPACE  TRACK     R  RELOAD     E  POWER',left,670,19,muted,'left','d',w-1);
+  txt('KEYS     A / D  MOVE     SPACE  FIRE     R  RELOAD     E  POWER',left,670,19,muted,'left','d',w-1);
   button(first?'START MATCH':'GOT IT',right,595,rw,77,launch,mint,35)
 }
 function draft(){
@@ -245,7 +247,7 @@ function draft(){
     txt('Battle paused   /   '+sim.cores+' cores',mid-145,678,21,paper,'center','b');
     button('REROLL   /   '+sim.rolls,mid+28,652,275,56,()=>{
       if(!sim.reroll())return tip('All available cards are already shown');
-      go('draft');sound('fit')
+      go('draft');cue('reroll')
     },gold,26)
   }else txt(run?'Battle paused   /   '+sim.cores+(sim.cores===1?' legend core':' legend cores'):'Battle paused during the pick',mid,679,21,paper,'center','b')
 }
@@ -309,7 +311,7 @@ function paused(){
       button('FINISH MATCH',x,506,w,76,()=>{go(backTo);finishBots()},gold);
       hint='Your collector is out. Finish to bank rewards.'
     }else{
-      button('SAVE & EXIT',x,506,half,76,home,'',28);
+      button('SAVE & EXIT',x,506,half,76,saveExit,'',28);
       button('END RUN',x+half+16,506,half,76,()=>go('leave'),'',28);
       hint='Resume from the start of round '+run.stage+'.'
     }
@@ -374,10 +376,10 @@ function crystal(x,y,r){
 }
 function cast(){
   const p=sim.players[0];
-  if(p.cd>0||sim.shrink)return;
-  if(p.active==='quick'&&p.magazine>=p.capacity){announce('MAGAZINE FULL',.75);return}
+  if(p.cd>0||sim.shrink)return denyPower();
+  if(p.active==='quick'&&p.magazine>=p.capacity){announce('MAGAZINE FULL',.75);return denyPower()}
   if(p.active==='burst'&&hypot(sim.ball.x-p.x,sim.ball.z-p.z)>sim.R+1){
-    announce('SPIKE OUT OF RANGE',.83);return
+    announce('SPIKE OUT OF RANGE',.83);return denyPower()
   }
   pending=true
 }
@@ -460,7 +462,7 @@ function combatHud(){
   txt('REINFORCE    /    WAVE IN '+Math.ceil(sim.wave)+'s',mid,643,18,paper,'center','d');
   for(let i=0;i<n;i++){
     let sel=i===sim.focus;
-    hit(x+w*i,651,w,66,()=>{sim.focus=i;sound('fit')},'Lane '+i);
+    hit(x+w*i,651,w,66,()=>laneOrder(i),'Lane '+i);
     slab(x+w*i,655,w,52,sel?mint:'#273151',ink,10,3,2);
     txt(i===0?'LEFT':i===n-1?'RIGHT':'MID',x+w*(i+.5),681,25,sel?ink:paper,'center','d')
   }
@@ -484,11 +486,7 @@ function combatHud(){
   pad(bx,p.active==='quick'?'QUICK':kit[p.active][0].toUpperCase(),p.cd>0?Math.ceil(p.cd)+'s':full?'FULL':p.active==='quick'?'RELOAD':inReach?'TAP':'TOO FAR',p.cd>0||!inReach||full?muted:gold,'key',p.haste>0,cast);
   railHud(p,bx);
   magazineHud(p,fx);
-  pad(fx,'TRACK',p.reloadLeft>0?'RELOADING':'HOLD',p.reloadLeft>0?gold:mint,'track',tracking()&&!p.reloadLeft,'track');
-  if(aimInput) {
-    let {x,y}=aimInput;
-    icon('track',x,y,22,paper)
-  }
+  pad(fx,'FIRE',p.reloadLeft>0?'RELOADING':'HOLD',p.reloadLeft>0?gold:mint,'track',tracking()&&!p.reloadLeft,'fire');
   let note=p.jam>0?'LAUNCHERS JAMMED':clock<bannerEnd?banner:'';
   if(note) {
     let width=min(440,note.length*15+66);

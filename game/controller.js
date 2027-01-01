@@ -1,25 +1,26 @@
 // One player, one controller. Both the native host and standard browser
-// gamepads use the W3C button order. The right stick points along a screen-space ray.
+// gamepads use the W3C button order. Move the collector to change the shot angle;
+// the simulation keeps every player-fired launcher trained on the ball.
 const {pad,padPoll,padDraw,padReset}=(()=>{
   const A=1,B=2,X=4,LB=16,RB=32,RT=128,START=512;
   const UP=4096,DOWN=8192,LEFT=16384,RIGHT=32768;
-  const pad={move:0,aim:null,fire:false,track:false};
+  const pad={move:0,fire:false};
   let android=false,native=null,taps=0,browserId=null,disabled=false;
   let active=false,keyboard=false,last=0,locked=0,heldDir=0,again=0,focus=-1;
-  let leftHeld=false,rightHeld=false,lockLeft=false,lockRight=false;
+  let leftHeld=false,lockLeft=false;
 
   function clear(){
-    pad.move=0;pad.aim=null;pad.fire=pad.track=false
+    pad.move=0;pad.fire=false
   }
   // A held button must never pick a card, resume play or buy a part.
   function padReset(){
-    clear();taps=0;locked=last;lockLeft=leftHeld;lockRight=rightHeld;
+    clear();taps=0;locked=last;lockLeft=leftHeld;
     if(keyboard)active=keyboard=false;
     focus=-1;heldDir=0;again=0
   }
   function disconnect(){
     const wasActive=active;
-    browserId=null;native=null;active=false;last=0;leftHeld=rightHeld=false;
+    browserId=null;native=null;active=false;last=0;leftHeld=false;
     padReset();
     if(wasActive&&(page==='fight'||page==='countdown'))pause()
   }
@@ -32,9 +33,9 @@ const {pad,padPoll,padDraw,padReset}=(()=>{
     // Some Android devices report the same hardware to the WebView. Once
     // native input has arrived use only that path, including after reconnect.
     android=true;
-    const [bits,x,y,u,v]=a;
+    const [bits,x,y]=a;
     taps|=bits&~(native?native.bits:last);
-    native={bits,x:x/1000,y:y/1000,u:u/1000,v:v/1000}
+    native={bits,x:x/1000,y:y/1000}
   });
   window.addEventListener('gamepaddisconnected',e=>{
     if(!android&&browserId===e.gamepad?.index)disconnect()
@@ -55,16 +56,16 @@ const {pad,padPoll,padDraw,padReset}=(()=>{
     for(const g of list){
       if(!g||g.connected===false||(browserId!==null&&g.index!==browserId))continue;
       const axis=i=>clamp(Number(g.axes[i])||0,-1,1);
-      const x=axis(0),y=axis(1),u=axis(2),v=axis(3);
+      const x=axis(0),y=axis(1);
       let bits=0;
       for(const i of [0,1,2,4,5,7,9,12,13,14,15]){
         const b=g.buttons[i];
         if(b&&(b.pressed||(b.value??b)>(i===7 ? .35:.5)))bits|=1<<i
       }
       // Ignore idle pads, including their small center drift.
-      if(browserId===null&&!bits&&hypot(x,y)<=.2&&hypot(u,v)<=.2)continue;
+      if(browserId===null&&!bits&&hypot(x,y)<=.2)continue;
       browserId=g.index;
-      return {bits,x,y,u,v}
+      return {bits,x,y}
     }
     if(browserId!==null)disconnect();
     return null
@@ -129,7 +130,7 @@ const {pad,padPoll,padDraw,padReset}=(()=>{
     }
     if(edge&A&&b.act==='volume')previewVolume(b.channel);
     if(edge&A&&typeof b.act==='function'&&(page!=='draft'||clock-screenAt>=.27)){
-      sound('tap');b.act()
+      menuAction(b)
     }
   }
 
@@ -148,14 +149,13 @@ const {pad,padPoll,padDraw,padReset}=(()=>{
     clear();
     const state=sample();
     if(!state)return;
-    const {bits,x,y,u,v}=state;
+    const {bits,x,y}=state;
     const edge=((bits&~last)|taps)&~locked;
     taps=0;last=bits;locked&=bits;
     const down=bits&~locked;
-    leftHeld=hypot(x,y)>.2;rightHeld=hypot(u,v)>.21;
+    leftHeld=hypot(x,y)>.2;
     if(!leftHeld)lockLeft=false;
-    if(!rightHeld)lockRight=false;
-    if(volumeDrag||(!down&&!edge&&!leftHeld&&!rightHeld)){heldDir=0;return}
+    if(volumeDrag||(!down&&!edge&&!leftHeld)){heldDir=0;return}
     if(!active||edge){enableAudio();lastFrame=-1e6}
     active=true;keyboard=false;
     if(page!=='fight'&&page!=='countdown'){
@@ -168,14 +168,12 @@ const {pad,padPoll,padDraw,padReset}=(()=>{
       return
     }
     if(!lockLeft&&abs(x)>.2)pad.move=Math.sign(x)*(abs(x)-.2)/.8;
-    if(!lockRight&&rightHeld)pad.aim=atan2(u,-v);
-    pad.track=!!((down|edge)&A);
-    pad.fire=!!((down|edge)&RT);
+    pad.fire=!!((down|edge)&(RT|A));
     if(page!=='fight')return;
     if(edge&X)requestReload();
     if(edge&B)cast();
     if(edge&(LB|RB)&&p.routes.length){
-      sim.focus=(sim.focus+p.routes.length+(edge&RB?1:-1))%p.routes.length;sound('fit')
+      laneOrder((sim.focus+p.routes.length+(edge&RB?1:-1))%p.routes.length)
     }
   }
   function padDraw(){
@@ -195,7 +193,7 @@ const {pad,padPoll,padDraw,padReset}=(()=>{
       const hint=home?'D-PAD   MOVE     A   SELECT     B   BACK':
         keyboard?'TAB   SELECT      LEFT / RIGHT   VOLUME      ENTER   CONFIRM      ESC   RESUME':
         current().act==='volume'?'LEFT / RIGHT   VOLUME      UP / DOWN   SELECT      A   PREVIEW      START   RESUME':
-        'L   MOVE     R   AIM     RT   FIRE     A   TRACK     B   POWER     X   RELOAD     LB / RB   LANE';
+        'L   MOVE     RT / A   FIRE     B   POWER     X   RELOAD     LB / RB   LANE';
       txt(hint,X,Y-1,home?22:24,paper,'center','d',w-28)
     }
     if(page==='garage'&&label.startsWith('slot ')&&profile.grid[slot]&&label!=='slot '+slot){

@@ -1,5 +1,12 @@
 # Architecture
 
+## BB-018 | Google Play candidate 0.8.7 (17) | 2027-01-01
+
+**Current on this branch.** Use the [Play build guide](../PLAY.md) and [BB-018 verification](../.project/evidence/BB-018.md). The signed bundle was built and tested locally. Owner upload to internal testing is pending. The Play app installs separately. Keep the former installation and saves. A real legacy export requires an original-signer helper. Private audio restoration is required before assembly.
+
+The earlier distribution and build instructions below describe historical versions. Preserve the live code 16 feed and releases. Do not publish or activate a GitHub updater for this branch.
+
+
 Committed baseline 0.7.2: no engine/framework migration; vanilla JavaScript deterministic simulation plus Canvas rendering and Web Audio, single self-contained HTML asset in native Java Android WebView. Source order is explicit in assemble.py; Python embeds fonts, Ogg Opus recordings, cached WebP art and JS with no runtime web connection. Generated Bramble-Ball.html and android/app/src/main/assets/index.html are ignored and must be identical. 0.8.1 recovered uses same architecture with 212 Oggs and forced ball targeting.
 
 | Path | Responsibility |

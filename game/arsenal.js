@@ -40,8 +40,8 @@
     if(!pools.length&&!flashes.length)sim.arsenal=null;
   }
 
-  // One lob even with Scatter. Aim sets the line. The fuse ranges to the
-  // spike or, when deliberately aiming away, the first enemy on that line.
+  // One lob even with Scatter. Player launchers lock to the spike. The fuse
+  // ranges along that line; bots can also use an enemy on their chosen line.
   function lob(sim,p,slot,w,theta,origin=sim.mount(p,slot)) {
     const {x,z}=origin,dx=sin(theta),dz=-cos(theta);
     const along=q=>(q.x-x)*dx+(q.z-z)*dz;
@@ -50,7 +50,7 @@
     const rail=max(.01,Math.sqrt(max(0,(sim.R-.08)**2-x*x-z*z+axial*axial))-axial);
     let range=rail;
     if(along(b)>0&&side(b)<RADIUS) {
-      // Adjust for range only. The requested lateral aim is never changed.
+      // Adjust the fuse range without changing the firing direction.
       const lead=(b.vx*dx+b.vz*dz)*min(.64,along(b)/w.speed);
       range=min(range,max(.35,along(b)+max(0,lead)));
     } else {
